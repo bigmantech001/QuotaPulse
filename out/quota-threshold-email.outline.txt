@@ -1,0 +1,160 @@
+Email 600px: background #f7f6f0
+  Section 600px
+    Column 576px: background #0b0f19
+      Row 528px: 2 side by side
+        Column 352px
+          Text 352px "/ QUOTAPULSE FINOPS · VANGUARD AI LABS INC."
+          Text 352px "ENTERPRISE COMMITTED · ANNUAL · CYCLE 01 NOV 2026 TO 30 NOV 2026 · WORKSPACE ws…"
+        Column 176px
+          Text 176px "THRESHOLD BREACH // >85% CAP"
+          Text 176px "ALERT FIN-2026-8841 · DAY 19/30"
+    Column 576px: background #dc2626
+      Row 528px: 2 side by side
+        Column 369px
+          Text 369px "CRITICAL THRESHOLD BREACH · +24.73 SIGMA BURN ANOMALY"
+          Heading h2 369px "90.3% OF MONTHLY CAP USED ($45,165 / $50,000)"
+        Column 147px: background #0b0f19
+          Text 123px "CAP EXHAUSTS IN"
+          Text 123px "25.1 HOURS"
+      Text 528px "Root Cause: API key ak_live_eval_swarm_04 (CC-204 / Autonomous Eval Pipeline) b…"
+    Column 576px: background #ffffff
+      Column 532px
+        Row 532px: 2 side by side
+          Column 355px
+            Text 355px "[01] QUOTA UTILIZATION & BURN VELOCITY TELEMETRY"
+          Column 177px
+            Text 177px "CAP $50,000"
+      Column 532px
+        Row 532px: 2 side by side
+          Column 355px
+            Text 355px "CYCLE QUOTA METER: $45,165.00 / $50,000.00 (90.3%)"
+          Column 177px
+            Text 177px "REMAINING: $4,835.00"
+        Table 532px
+          TableRow 528px
+            TableCell 27px: background #3730a3
+            TableCell 27px: background #3730a3
+            TableCell 27px: background #3730a3
+            TableCell 27px: background #3730a3
+            TableCell 27px: background #3730a3
+            TableCell 27px: background #3730a3
+            TableCell 27px: background #3730a3
+            TableCell 27px: background #3730a3
+            TableCell 26px: background #3730a3
+            TableCell 26px: background #3730a3
+            TableCell 26px: background #3730a3
+            TableCell 26px: background #3730a3
+            TableCell 26px: background #3730a3
+            TableCell 26px: background #dc2626
+            TableCell 26px: background #dc2626
+            TableCell 26px: background #dc2626
+            TableCell 26px: background #dc2626
+            TableCell 26px: background #dc2626
+            TableCell 26px: background #e2e8f0
+            TableCell 26px: background #e2e8f0
+        Row 532px: 3 side by side
+          Column 178px
+            Text 178px "■ BASELINE (DAYS 1-16): $31,295"
+          Column 177px
+            Text 177px "■ 72H EVAL SPIKE (DAYS 17-19): $13,870"
+          Column 177px
+            Text 177px "□ HEADROOM: $4,835"
+      Row 532px: 3 side by side, stacked on phones
+        Column 171px: background #faf9f4
+          Column 145px
+            Text 145px "72H BURN VELOCITY"
+            Text 145px "$4,623/d"
+            Text 145px "2.36x vs $1,956/d base"
+        Column 171px: background #faf9f4
+          Column 145px
+            Text 145px "30-DAY PROJECTION"
+            Text 145px "$96,022"
+            Text 145px "+$46,022 (192%)"
+        Column 170px: background #faf9f4
+          Column 144px
+            Text 144px "PROMPT CACHE SAVED"
+            Text 144px "$10,340"
+            Text 144px "90% cached input discount"
+      Column 532px: background #eef2ff
+        Text 502px "AUTOMATED FINOPS MITIGATION RECOMMENDATION"
+        Text 502px "Migrate eval_swarm_04 to 50%-off Async Batch API and enforce 120 RPM token-buck…"
+      Row 532px: 2 side by side, stacked on phones
+        Column 260px
+          Button: background #dc2626 "Throttle Key eval_swarm_04" → https://quotapulse.vanguard.example/keys/ak_live_eval_swarm_04/throttle
+        Column 260px
+          Button: background #0b0f19 "Adjust Monthly Spend Cap" → https://quotapulse.vanguard.example/workspaces/ws_prod_vanguard_09/cap
+    Column 576px: background #ffffff
+      Column 532px
+        Row 532px: 2 side by side
+          Column 355px
+            Text 355px "[02] MODEL & GPU CLUSTER METER BREAKDOWN (DAYS 1-19)"
+          Column 177px
+            Text 177px "NET $45,165"
+      Table 532px
+        TableRow 528px: background #0b0f19
+          TableCell 132px "MODEL / CLUSTER"
+          TableCell 132px "VOLUME"
+          TableCell 132px "CACHE HIT"
+          TableCell 132px "NET SPEND"
+        TableRow 528px: background #ffffff
+          TableCell 132px "claude-4-opus-202608 LLM INFERENCE · us-east-1"
+          TableCell 132px "1280M in / 319M out"
+          TableCell 132px "58% (-$5,820)"
+          TableCell 132px "$19,670 (43.4%)"
+        TableRow 528px: background #faf9f4
+          TableCell 132px "H100-80GB-SXM5 (8x Node) GPU CLUSTER · us-east-1"
+          TableCell 132px "4,120 GPU-h"
+          TableCell 132px "N/A"
+          TableCell 132px "$13,840 (30.5%)"
+        TableRow 528px: background #ffffff
+          TableCell 132px "gpt-5-turbo-preview LLM INFERENCE · us-east-1"
+          TableCell 132px "1840M in / 421M out"
+          TableCell 132px "65.8% (-$3,180)"
+          TableCell 132px "$7,765 (17.1%)"
+        TableRow 528px: background #faf9f4
+          TableCell 132px "claude-4-sonnet-fast LLM INFERENCE · eu-central-1"
+          TableCell 132px "2190M in / 510M out"
+          TableCell 132px "72.1% (-$1,340)"
+          TableCell 132px "$3,170 (7%)"
+        TableRow 528px: background #ffffff
+          TableCell 132px "text-embedding-v4-large EMBEDDINGS · us-east-1"
+          TableCell 132px "8420M in / 0M out"
+          TableCell 132px "N/A"
+          TableCell 132px "$880 (1.9%)"
+    Column 576px: background #ffffff
+      Column 532px
+        Row 532px: 2 side by side
+          Column 355px
+            Text 355px "[03] API KEY ANOMALY & COST-CENTER ATTRIBUTION"
+          Column 177px
+            Text 177px "PEAK +24.73 SIGMA"
+      Table 532px
+        TableRow 530px: background #faf9f4
+          TableCell 133px "API KEY / OWNER"
+          TableCell 133px "COST CENTER"
+          TableCell 132px "72H BURN"
+          TableCell 132px "STATUS"
+        TableRow 530px: background #fef2f2
+          TableCell 133px "ak_live_eval_swarm_04 M. Chen (Eval Infra) · Peak 1480 RPM"
+          TableCell 133px "CC-204"
+          TableCell 132px "$8,845"
+          TableCell 132px "SPIKE_DETECTED"
+        TableRow 530px: background #ffffff
+          TableCell 133px "ak_live_prod_orchestrator_01 S. Kovács (Core Platform) · Peak 620 RPM"
+          TableCell 133px "CC-101"
+          TableCell 132px "$3,435"
+          TableCell 132px "NOMINAL"
+        TableRow 530px: background #ffffff
+          TableCell 133px "ak_live_zendesk_copilot_02 L. Okafor (CX Ops) · Peak 210 RPM"
+          TableCell 133px "CC-302"
+          TableCell 132px "$945"
+          TableCell 132px "NOMINAL"
+        TableRow 530px: background #ffffff
+          TableCell 133px "ak_test_research_sandbox_07 D. Lindqvist (Applied AI) · Peak 95 RPM"
+          TableCell 133px "CC-409"
+          TableCell 132px "$645"
+          TableCell 132px "NOMINAL"
+    Column 576px: background #0b0f19
+      Text 540px "TELEMETRY DIGEST: FIN-2026-8841 · TRIGGERED 2026-11-19T22:15:00Z · SLA UPTIME 9…"
+      Divider 540px
+      Text 540px "QuotaPulse Enterprise FinOps Governance. Download CFO Chargeback PDF (https://q…"

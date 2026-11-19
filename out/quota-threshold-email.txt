@@ -1,0 +1,95 @@
+/ QUOTAPULSE FINOPS · VANGUARD AI LABS INC.
+
+ENTERPRISE COMMITTED · ANNUAL · CYCLE 01 NOV 2026 TO 30 NOV 2026 · WORKSPACE ws_prod_vanguard_09 (us-east-1 (N. Virginia))
+
+THRESHOLD BREACH // >85% CAP
+
+ALERT FIN-2026-8841 · DAY 19/30
+
+CRITICAL THRESHOLD BREACH · +24.73 SIGMA BURN ANOMALY
+
+90.3% OF MONTHLY CAP USED ($45,165 / $50,000)
+
+CAP EXHAUSTS IN
+
+25.1 HOURS
+
+Root Cause: API key ak_live_eval_swarm_04 (CC-204 / Autonomous Eval Pipeline) burned $13,870 in 72h (2.36x baseline velocity). Hard cap exhausts on 2026-11-20 23:21 UTC.
+
+[01] QUOTA UTILIZATION & BURN VELOCITY TELEMETRY
+
+CAP $50,000
+
+CYCLE QUOTA METER: $45,165.00 / $50,000.00 (90.3%)
+
+REMAINING: $4,835.00
+
+ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+
+■ BASELINE (DAYS 1-16): $31,295
+
+■ 72H EVAL SPIKE (DAYS 17-19): $13,870
+
+□ HEADROOM: $4,835
+
+72H BURN VELOCITY
+
+$4,623/d
+
+2.36x vs $1,956/d base
+
+30-DAY PROJECTION
+
+$96,022
+
++$46,022 (192%)
+
+PROMPT CACHE SAVED
+
+$10,340
+
+90% cached input discount
+
+AUTOMATED FINOPS MITIGATION RECOMMENDATION
+
+Migrate eval_swarm_04 to 50%-off Async Batch API and enforce 120 RPM token-bucket cap. Estimated cycle savings: -$47,482 (brings 30-day projection to $48,540).
+
+Throttle Key eval_swarm_04 (https://quotapulse.vanguard.example/keys/ak_live_eval_swarm_04/throttle)
+
+Adjust Monthly Spend Cap (https://quotapulse.vanguard.example/workspaces/ws_prod_vanguard_09/cap)
+
+[02] MODEL & GPU CLUSTER METER BREAKDOWN (DAYS 1-19)
+
+NET $45,165
+
+MODEL / CLUSTER | VOLUME | CACHE HIT | NET SPEND
+claude-4-opus-202608
+LLM INFERENCE · us-east-1 | 1280M in / 319M out | 58% (-$5,820) | $19,670 (43.4%)
+H100-80GB-SXM5 (8x Node)
+GPU CLUSTER · us-east-1 | 4,120 GPU-h | N/A | $13,840 (30.5%)
+gpt-5-turbo-preview
+LLM INFERENCE · us-east-1 | 1840M in / 421M out | 65.8% (-$3,180) | $7,765 (17.1%)
+claude-4-sonnet-fast
+LLM INFERENCE · eu-central-1 | 2190M in / 510M out | 72.1% (-$1,340) | $3,170 (7%)
+text-embedding-v4-large
+EMBEDDINGS · us-east-1 | 8420M in / 0M out | N/A | $880 (1.9%)
+
+[03] API KEY ANOMALY & COST-CENTER ATTRIBUTION
+
+PEAK +24.73 SIGMA
+
+API KEY / OWNER | COST CENTER | 72H BURN | STATUS
+ak_live_eval_swarm_04
+M. Chen (Eval Infra) · Peak 1480 RPM | CC-204 | $8,845 | SPIKE_DETECTED
+ak_live_prod_orchestrator_01
+S. Kovács (Core Platform) · Peak 620 RPM | CC-101 | $3,435 | NOMINAL
+ak_live_zendesk_copilot_02
+L. Okafor (CX Ops) · Peak 210 RPM | CC-302 | $945 | NOMINAL
+ak_test_research_sandbox_07
+D. Lindqvist (Applied AI) · Peak 95 RPM | CC-409 | $645 | NOMINAL
+
+TELEMETRY DIGEST: FIN-2026-8841 · TRIGGERED 2026-11-19T22:15:00Z · SLA UPTIME 99.92% (5% CREDIT APPLIED)
+
+---
+
+QuotaPulse Enterprise FinOps Governance. Download CFO Chargeback PDF (https://quotapulse.vanguard.example/statements/2026-11) or configure webhook threshold rules (https://quotapulse.vanguard.example/alerts/policies).

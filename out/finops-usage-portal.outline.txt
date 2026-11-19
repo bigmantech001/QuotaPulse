@@ -1,0 +1,208 @@
+Page 1140px: background #f7f6f0
+  Section 1140px
+    Column 1092px: background #0b0f19
+      Row 1044px: 2 side by side
+        Column 696px
+          Text 696px "/ QUOTAPULSE FINOPS · VANGUARD AI LABS INC."
+          Text 696px "ENTERPRISE COMMITTED · ANNUAL · BILLING CYCLE 01 NOV 2026 TO 30 NOV 2026 · WORK…"
+        Column 348px
+          Text 348px "QUOTAPULSE // FINOPS COST EXPLORER & ANOMALY PORTAL"
+          Text 348px "ALERT FIN-2026-8841 · DAY 19/30"
+    Column 1092px: background #dc2626
+      Row 1044px: 2 side by side
+        Column 756px
+          Text 756px "CRITICAL THRESHOLD BREACH · +24.73 SIGMA BURN ANOMALY"
+          Heading h2 756px "90.3% OF MONTHLY CAP USED ($45,165 / $50,000)"
+        Column 276px: background #0b0f19
+          Text 252px "CAP EXHAUSTS IN"
+          Text 252px "25.1 HOURS"
+      Text 1044px "Root Cause: API key ak_live_eval_swarm_04 (CC-204 / Autonomous Eval Pipeline) b…"
+    Row 1092px: 2 side by side, stacked on phones
+      Column 697px: background #ffffff
+        Column 645px
+          Row 645px: 2 side by side
+            Column 430px
+              Text 430px "[01] WORKSPACE CYCLE-TO-DATE METRICS & BURN FORECAST"
+            Column 215px
+              Text 215px "DAY 19 OF 30 · HARD CAP $50,000"
+        Column 645px: background #faf9f4
+          Row 611px: 4 side by side, stacked on phones
+            Column 143px
+              Column 143px
+                Text 143px "NET CYCLE SPEND"
+                Text 143px "$45,165"
+                Text 143px "90.3% of $50,000 cap"
+            Column 142px
+              Column 142px
+                Text 142px "72H BURN VELOCITY"
+                Text 142px "$4,623/d"
+                Text 142px "2.36x vs $1,956/d mean"
+            Column 142px
+              Column 142px
+                Text 142px "30-DAY FORECAST"
+                Text 142px "$96,022"
+                Text 142px "+$46,022 overage (192%)"
+            Column 142px
+              Column 142px
+                Text 142px "CACHE DISCOUNTS"
+                Text 142px "-$10,340"
+                Text 142px "Gross usage $55,665"
+        Row 645px: 2 side by side, background #eef2ff
+          Column 446px
+            Text 446px "BATCH API & PROMPT-CACHE ARBITRAGE SIMULATOR"
+            Text 446px "Switching ak_live_eval_swarm_04 to Async Batch Inference (50% discount) + 120 R…"
+          Column 149px
+            Button: background #3730a3 "Apply Policy Now" → https://quotapulse.vanguard.example/remediate/batch-policy
+      Column 375px: background #0b0f19
+        Column 323px
+          Text 323px "ROOT-CAUSE ANOMALY SIGNATURE"
+          Heading h2 323px "ak_live_eval_swarm_04"
+          Text 323px "CC-204 / Autonomous Eval Pipeline · m.chen@vanguard-ai.example"
+        Column 323px: background #1e293b
+          Row 293px: 2 side by side
+            Column 147px
+              Text 147px "ANOMALY Z-SCORE"
+              Text 147px "+24.73 sigma"
+            Column 146px
+              Text 146px "72H SPIKE BURN"
+              Text 146px "$8,845"
+          Text 293px "Autonomous Multi-Agent SWE-Bench Evaluation Loop (Unbounded Retry)"
+        Button: background #dc2626 "Throttle Key to 120 RPM" → https://quotapulse.vanguard.example/keys/ak_live_eval_swarm_04/throttle
+    Column 1092px: background #ffffff
+      Column 1040px
+        Row 1040px: 2 side by side
+          Column 693px
+            Text 693px "[02] 30-DAY DAILY BURN BARS & CUMULATIVE CAP EXHAUSTION TRAJECTORY"
+          Column 347px
+            Text 347px "BASELINE MEAN $1,956/D (SIGMA $128) · PEAK DAY 19: $5,130"
+      Svg 1040px (69 shapes)
+      Row 1040px: 3 side by side
+        Column 347px
+          Text 347px "■ INDIGO BARS: Days 1-16 Nominal Daily Burn ($1,760 - $2,160/d)"
+        Column 347px
+          Text 347px "■ CRIMSON BARS: Days 17-19 Eval Swarm Surge ($4,120 - $5,130/d)"
+        Column 346px
+          Text 346px "─ BLACK / AMBER CURVE: Cumulative Spend vs $50,000 Cap Ceiling"
+    Column 1092px: background #ffffff
+      Column 1040px
+        Row 1040px: 2 side by side
+          Column 693px
+            Text 693px "[03] METERED LLM INFERENCE & DEDICATED GPU CLUSTER LEDGER"
+          Column 347px
+            Text 347px "GROSS $55,665 − CACHE $10,340 = NET $45,165"
+      Table 1040px
+        TableRow 1036px: background #0b0f19
+          TableCell 148px "MODEL / GPU RESOURCE"
+          TableCell 148px "PROVIDER / REGION"
+          TableCell 148px "INPUT / CACHED"
+          TableCell 148px "OUTPUT / HOURS"
+          TableCell 148px "GROSS COST"
+          TableCell 148px "CACHE SAVED"
+          TableCell 148px "NET SPEND"
+        TableRow 1036px: background #ffffff
+          TableCell 148px "claude-4-opus-202608"
+          TableCell 148px "Anthropic Direct · us-east-1"
+          TableCell 148px "1280.4M (58% hit)"
+          TableCell 148px "318.6M tok"
+          TableCell 148px "$25,490.00"
+          TableCell 148px "-$5,820.00"
+          TableCell 148px "$19,670.00 (43.4%)"
+        TableRow 1036px: background #faf9f4
+          TableCell 148px "H100-80GB-SXM5 (8x Node)"
+          TableCell 148px "QuotaPulse Dedicated GPU · us-east-1"
+          TableCell 148px "8x H100 SXM5"
+          TableCell 148px "4,120.0 GPU-h"
+          TableCell 148px "$13,840.00"
+          TableCell 148px "$0.00"
+          TableCell 148px "$13,840.00 (30.5%)"
+        TableRow 1036px: background #ffffff
+          TableCell 148px "gpt-5-turbo-preview"
+          TableCell 148px "OpenAI Enterprise · us-east-1"
+          TableCell 148px "1840.0M (65.8% hit)"
+          TableCell 148px "420.5M tok"
+          TableCell 148px "$10,945.00"
+          TableCell 148px "-$3,180.00"
+          TableCell 148px "$7,765.00 (17.1%)"
+        TableRow 1036px: background #faf9f4
+          TableCell 148px "claude-4-sonnet-fast"
+          TableCell 148px "Anthropic Direct · eu-central-1"
+          TableCell 148px "2190.0M (72.1% hit)"
+          TableCell 148px "510.0M tok"
+          TableCell 148px "$4,510.00"
+          TableCell 148px "-$1,340.00"
+          TableCell 148px "$3,170.00 (7%)"
+        TableRow 1036px: background #ffffff
+          TableCell 148px "text-embedding-v4-large"
+          TableCell 148px "OpenAI Enterprise · us-east-1"
+          TableCell 148px "8420.0M (0% hit)"
+          TableCell 148px "0.0M tok"
+          TableCell 148px "$880.00"
+          TableCell 148px "$0.00"
+          TableCell 148px "$880.00 (1.9%)"
+    Row 1092px: 2 side by side, stacked on phones
+      Column 536px: background #ffffff
+        Column 484px
+          Row 484px: 2 side by side
+            Column 323px
+              Text 323px "[04] DEPARTMENT COST-CENTER CHARGEBACK LEDGER"
+            Column 161px
+              Text 161px "4 ENGINEERING UNITS"
+        Table 484px
+          TableRow 482px: background #faf9f4
+            TableCell 121px "CODE / DEPT"
+            TableCell 121px "BUDGET"
+            TableCell 120px "ACTUAL"
+            TableCell 120px "UTIL %"
+          TableRow 482px: background #ffffff
+            TableCell 121px "CC-101 · Core Product Inference"
+            TableCell 121px "$24,000"
+            TableCell 120px "$19,855"
+            TableCell 120px "82.7%"
+          TableRow 482px: background #fef2f2
+            TableCell 121px "CC-204 · Autonomous Eval Pipeline"
+            TableCell 121px "$12,000"
+            TableCell 120px "$16,370"
+            TableCell 120px "136.4%"
+          TableRow 482px: background #ffffff
+            TableCell 121px "CC-302 · Customer Support Copilot"
+            TableCell 121px "$8,000"
+            TableCell 120px "$5,390"
+            TableCell 120px "67.4%"
+          TableRow 482px: background #ffffff
+            TableCell 121px "CC-409 · Applied AI R&D Sandbox"
+            TableCell 121px "$6,000"
+            TableCell 120px "$3,550"
+            TableCell 120px "59.2%"
+      Column 536px: background #ffffff
+        Column 484px
+          Row 484px: 2 side by side
+            Column 323px
+              Text 323px "[05] API KEY TELEMETRY & RATE-LIMIT GOVERNANCE"
+            Column 161px
+              Text 161px "4 ACTIVE KEYS"
+        Table 484px
+          TableRow 482px: background #faf9f4
+            TableCell 121px "KEY ID"
+            TableCell 121px "PEAK RPM"
+            TableCell 120px "CYCLE SPEND"
+            TableCell 120px "STATE"
+          TableRow 482px: background #fef2f2
+            TableCell 121px "ak_live_eval_swarm_04"
+            TableCell 121px "1480"
+            TableCell 120px "$16,365"
+            TableCell 120px "SPIKE_DETECTED"
+          TableRow 482px: background #ffffff
+            TableCell 121px "ak_live_prod_orchestrator_01"
+            TableCell 121px "620"
+            TableCell 120px "$19,855"
+            TableCell 120px "NOMINAL"
+          TableRow 482px: background #ffffff
+            TableCell 121px "ak_live_zendesk_copilot_02"
+            TableCell 121px "210"
+            TableCell 120px "$5,395"
+            TableCell 120px "NOMINAL"
+          TableRow 482px: background #ffffff
+            TableCell 121px "ak_test_research_sandbox_07"
+            TableCell 121px "95"
+            TableCell 120px "$3,550"
+            TableCell 120px "NOMINAL"
