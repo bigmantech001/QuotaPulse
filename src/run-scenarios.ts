@@ -6,6 +6,7 @@
  *   npm run check                       # validate every scenario, then the agent guardrail suite
  */
 import { spawnSync } from "node:child_process";
+import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { SCENARIOS } from "./scenarios";
@@ -19,9 +20,10 @@ if (only && !SCENARIOS[only]) {
 }
 const scenarios = only ? [only] : Object.keys(SCENARIOS);
 
+// Each scenario runs through tsx's own CLI rather than `node --import tsx`, which needs Node 20.6 or newer.
+const tsxCli = createRequire(import.meta.url).resolve("tsx/cli");
 const run = (script: string, args: string[] = []) =>
-  spawnSync(process.execPath, ["--import", "tsx", join(root, "src", script), ...args], { stdio: "inherit", cwd: root })
-    .status ?? 1;
+  spawnSync(process.execPath, [tsxCli, join(root, "src", script), ...args], { stdio: "inherit", cwd: root }).status ?? 1;
 
 let failed = 0;
 for (const id of scenarios) {
