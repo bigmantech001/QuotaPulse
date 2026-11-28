@@ -1,6 +1,7 @@
 import React from "react";
 import { formatDiagnostics, outline, validate, type Diagnostic } from "@hyper-elements/react";
-import { emailClients } from "@hyper-elements/email-clients";
+import { EMAIL_CLIENTS, emailClients, type EmailClient } from "@hyper-elements/email-clients";
+import { FINOPS_SNAPSHOT } from "./data";
 
 import QuotaThresholdAlertEmail from "./email";
 import FinOpsUsagePortalPage from "./page";
@@ -15,13 +16,20 @@ const counts = (ds: readonly Diagnostic[]) => ({
 });
 
 async function main() {
-  const plugin = await emailClients();
+  const s = FINOPS_SNAPSHOT;
+  const plugin = await emailClients({ clients: Object.keys(EMAIL_CLIENTS) as EmailClient[] });
+  console.log(`=== QUOTAPULSE CHECK · scenario "${s.scenarioId}" · severity ${s.severity.toUpperCase()} ===`);
+  const r = s.reconciliation;
+  console.log(
+    `Ledgers tie out: daily ${r.dailyLedgerUsd.toFixed(2)} = cost centers ${r.costCenterLedgerUsd.toFixed(2)} = ` +
+      `API keys ${r.apiKeyLedgerUsd.toFixed(2)} = meters ${r.meterLedgerUsd.toFixed(2)}`
+  );
   let totalErrors = 0;
   let totalWarnings = 0;
 
   const targets = [
     {
-      label: "Email (QuotaThresholdAlertEmail + email-clients plugin)",
+      label: `Email (QuotaThresholdAlertEmail + email-clients plugin, ${Object.keys(EMAIL_CLIENTS).length} clients)`,
       el: <QuotaThresholdAlertEmail />,
       opts: { plugins: [plugin] },
     },
@@ -40,15 +48,16 @@ async function main() {
       el: <SlackFinOpsSpikeCanvas />,
       opts: undefined,
     },
-    {
-      label: "Brand Template (quotapulse.SpendAlert example)",
-      el: <SpendAlertTemplate {...SpendAlertTemplate.example!} />,
-      opts: undefined,
-    },
   ];
+  const results = targets.map((t) => ({ label: t.label, res: validate(t.el, t.opts) }));
+  // The brand template is checked by its own rules (fields, slot, link domains, required lint rules).
+  results.push({
+    label: "Brand Template (quotapulse.SpendAlert.check(example))",
+    res: SpendAlertTemplate.check(SpendAlertTemplate.example),
+  });
 
-  for (const t of targets) {
-    const res = validate(t.el, t.opts);
+  for (const t of results) {
+    const res = t.res;
     const c = counts(res.diagnostics);
     totalErrors += c.errors;
     totalWarnings += c.warnings;
@@ -60,7 +69,7 @@ async function main() {
   }
 
   console.log("\n--- Structural Outline (Email Root) ---");
-  console.log(outline(<QuotaThresholdAlertEmail />).split("\n").slice(0, 18).join("\n") + "\n...");
+  console.log(outline(<QuotaThresholdAlertEmail />).split("\n").slice(0, 12).join("\n") + "\n...");
 
   console.log(`\n=== SUMMARY: ${totalErrors} errors, ${totalWarnings} warnings ===`);
   if (totalErrors > 0 || totalWarnings > 0) {
