@@ -9,11 +9,16 @@ import {
 } from "@hyper-elements/react";
 import { COLORS, FONTS, quotapulseTheme } from "./theme";
 import { FINOPS_SNAPSHOT } from "./data";
-import { DailyBurnTrajectorySvgChart, formatUsd } from "./components";
+import { DailyBurnTrajectorySvgChart, formatUsd, tone } from "./components";
+import { alertCopy, shortKey } from "./copy";
 
 export default function SlackFinOpsSpikeCanvas() {
   const s = FINOPS_SNAPSHOT;
   const m = s.metrics;
+  const c = alertCopy();
+  const over = m.projectedOverageUsd > 0;
+  const mit = s.mitigation;
+  const fk = mit.focusKey;
 
   return (
     <Canvas
@@ -51,7 +56,7 @@ export default function SlackFinOpsSpikeCanvas() {
           >
             <Span
               style={{
-                backgroundColor: COLORS.crimson,
+                backgroundColor: tone().accent,
                 color: COLORS.white,
                 fontFamily: FONTS.mono,
                 fontWeight: 600,
@@ -69,7 +74,7 @@ export default function SlackFinOpsSpikeCanvas() {
         <Column
           style={{
             flex: 1,
-            backgroundColor: COLORS.crimson,
+            backgroundColor: tone().accent,
             padding: [8, 14],
             alignItems: "center",
           }}
@@ -83,7 +88,7 @@ export default function SlackFinOpsSpikeCanvas() {
               letterSpacing: 1,
             }}
           >
-            +{m.peakZScore} SIGMA SPIKE · EXHAUSTS IN {m.hoursUntilExhaustion}H
+            {c.severityLabel} · {c.eta ? `EXHAUSTS IN ${c.eta}` : `FORECAST ${m.projectedUtilizationPct}% OF CAP`}
           </Text>
         </Column>
       </Row>
@@ -92,25 +97,25 @@ export default function SlackFinOpsSpikeCanvas() {
       <Row stackOnMobile={false} style={{ gap: 24, alignItems: "stretch" }}>
         <Column style={{ width: 760, gap: 14, justifyContent: "space-between" }}>
           <Row stackOnMobile={false} style={{ alignItems: "center" }}>
-            <Column style={{ flex: 1, gap: 2 }}>
+            <Column style={{ flex: 1.1, gap: 2 }}>
               <Text style={{ fontFamily: FONTS.mono, fontSize: 11, color: "#94A3B8" }}>
                 NET SPEND (DAY {s.workspace.currentDay}/{s.workspace.totalDaysInCycle})
               </Text>
-              <Heading level={1} style={{ fontSize: 54, fontWeight: 900, color: COLORS.white }}>
+              <Heading level={1} style={{ fontSize: 46, fontWeight: 900, color: COLORS.white }}>
                 {formatUsd(m.currentNetSpendUsd, 0)}
               </Heading>
-              <Text style={{ fontFamily: FONTS.mono, fontSize: 13, color: "#F87171", fontWeight: 600 }}>
+              <Text style={{ fontFamily: FONTS.mono, fontSize: 13, color: tone().onDark, fontWeight: 600 }}>
                 {m.utilizationPct}% OF {formatUsd(s.workspace.monthlyCapUsd, 0)} CAP
               </Text>
             </Column>
 
-            <Column style={{ flex: 1, alignItems: "center", gap: 4 }}>
+            <Column style={{ flex: 0.8, alignItems: "center", gap: 4 }}>
               <Text
                 style={{
                   fontFamily: FONTS.mono,
                   fontSize: 11,
                   fontWeight: 600,
-                  color: "#F87171",
+                  color: tone().onDark,
                 }}
               >
                 72H VELOCITY ({m.velocityMultiplier}X BASE)
@@ -139,15 +144,17 @@ export default function SlackFinOpsSpikeCanvas() {
               </Text>
             </Column>
 
-            <Column style={{ flex: 1, alignItems: "end", gap: 2 }}>
+            <Column style={{ flex: 1.1, alignItems: "end", gap: 2 }}>
               <Text style={{ fontFamily: FONTS.mono, fontSize: 11, color: "#94A3B8", textAlign: "right" }}>
-                30-DAY UNMITIGATED EOM
+                {s.workspace.totalDaysInCycle}-DAY FORECAST (NO ACTION)
               </Text>
-              <Heading level={1} style={{ fontSize: 54, fontWeight: 900, color: "#F87171", textAlign: "right" }}>
+              <Heading level={1} style={{ fontSize: 46, fontWeight: 900, color: over ? "#F87171" : "#34D399", textAlign: "right" }}>
                 {formatUsd(m.projectedEndOfMonthUsd, 0)}
               </Heading>
               <Text style={{ fontFamily: FONTS.mono, fontSize: 13, color: "#FBBF24", textAlign: "right" }}>
-                +{formatUsd(m.projectedOverageUsd, 0)} OVERAGE ({m.projectedUtilizationPct}%)
+                {over
+                  ? `+${formatUsd(m.projectedOverageUsd, 0)} OVERAGE (${m.projectedUtilizationPct}%)`
+                  : `${m.projectedUtilizationPct}% OF CAP`}
               </Text>
             </Column>
           </Row>
@@ -163,7 +170,7 @@ export default function SlackFinOpsSpikeCanvas() {
             color: COLORS.ink,
             padding: 22,
             justifyContent: "space-between",
-            border: { width: 2, style: "solid", color: COLORS.crimson },
+            border: { width: 2, style: "solid", color: tone().accent },
           }}
         >
           <Column style={{ gap: 6 }}>
@@ -172,17 +179,17 @@ export default function SlackFinOpsSpikeCanvas() {
                 fontFamily: FONTS.mono,
                 fontSize: 11,
                 fontWeight: 600,
-                color: COLORS.crimson,
+                color: tone().accent,
                 letterSpacing: 1,
               }}
             >
-              OFFENDING API KEY · CC-204
+              {s.offendingKey ? "OFFENDING API KEY" : "BATCH CANDIDATE"} · {fk.costCenterCode}
             </Text>
             <Heading level={2} style={{ fontSize: 22, fontWeight: 900, color: COLORS.ink }}>
-              eval_swarm_04
+              {shortKey(fk.keyId)}
             </Heading>
             <Text style={{ fontFamily: FONTS.mono, fontSize: 11, color: COLORS.indigo, fontWeight: 600 }}>
-              claude-4-opus + 8x H100 SXM5
+              {fk.resources}
             </Text>
           </Column>
 
@@ -195,15 +202,15 @@ export default function SlackFinOpsSpikeCanvas() {
             }}
           >
             <Column style={{ flex: 1, gap: 2 }}>
-              <Text style={{ fontFamily: FONTS.mono, fontSize: 10, color: COLORS.muted }}>72H SPIKE</Text>
-              <Text style={{ fontFamily: FONTS.heading, fontSize: 24, fontWeight: 900, color: COLORS.crimson }}>
-                $8,845
+              <Text style={{ fontFamily: FONTS.mono, fontSize: 10, color: COLORS.muted }}>72H BURN</Text>
+              <Text style={{ fontFamily: FONTS.heading, fontSize: 24, fontWeight: 900, color: tone().accent }}>
+                {formatUsd(fk.spend72hUsd, 0)}
               </Text>
             </Column>
             <Column style={{ flex: 1, gap: 2 }}>
               <Text style={{ fontFamily: FONTS.mono, fontSize: 10, color: COLORS.muted }}>PEAK RPM</Text>
               <Text style={{ fontFamily: FONTS.heading, fontSize: 24, fontWeight: 900, color: COLORS.ink }}>
-                1,480
+                {fk.rpmPeak.toLocaleString("en-US")}
               </Text>
             </Column>
           </Row>
@@ -217,13 +224,14 @@ export default function SlackFinOpsSpikeCanvas() {
             }}
           >
             <Text style={{ fontFamily: FONTS.mono, fontSize: 10, fontWeight: 600, color: COLORS.emerald }}>
-              ASYNC BATCH API MITIGATION
+              {mit.recommended.label.toUpperCase()}
             </Text>
             <Text style={{ fontFamily: FONTS.heading, fontSize: 22, fontWeight: 900, color: COLORS.emerald }}>
-              -{formatUsd(s.incidentSummary.projectedRemediationSavingsUsd, 0)} SAVED
+              -{formatUsd(mit.recommended.savingsUsd, 0)} SAVED
             </Text>
             <Text style={{ fontFamily: FONTS.mono, fontSize: 10, color: COLORS.inkSecondary }}>
-              Mitigated EOM: {formatUsd(m.postRemediationProjectedUsd, 0)} (Under Cap)
+              With policy: {formatUsd(mit.recommended.eomUsd, 0)} ({mit.recommended.capPct}% of cap)
+              {mit.capIncreaseUsd > 0 ? ` · raise cap ${formatUsd(mit.capIncreaseUsd, 0)}` : ""}
             </Text>
           </Column>
         </Column>
@@ -243,8 +251,9 @@ export default function SlackFinOpsSpikeCanvas() {
           </Text>
         </Column>
         <Column style={{ flex: 2 }}>
-          <Text style={{ fontFamily: FONTS.mono, fontSize: 11, color: "#F87171", fontWeight: 600, textAlign: "right" }}>
-            SLA UPTIME {s.workspace.slaActualPct}% (-{formatUsd(m.slaCreditUsd, 0)} CREDIT) · NET {formatUsd(m.totalPayableUsd, 0)}
+          <Text style={{ fontFamily: FONTS.mono, fontSize: 11, color: tone().onDark, fontWeight: 600, textAlign: "right" }}>
+            SLA UPTIME {s.workspace.slaActualPct}% ({m.slaMissed ? `-${formatUsd(m.slaCreditUsd, 0)} CREDIT` : "MET"}) · NET PAYABLE{" "}
+            {formatUsd(m.totalPayableUsd, 0)}
           </Text>
         </Column>
       </Row>
