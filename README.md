@@ -108,7 +108,7 @@ flowchart TB
 
 **One process per scenario.** A scenario is chosen when `src/data.ts` loads, so [`src/run-scenarios.ts`](src/run-scenarios.ts) runs `render.tsx` or `check.tsx` once per scenario in its own Node process. The default scenario, `breach`, writes to `out/`, and the others write to `out/scenarios/<id>/`. Only the default scenario renders the 22 client previews (about 700 KB each).
 
-**Deterministic output.** Fonts are bundled WOFF (Web Open Font Format) files in `assets/fonts/`, and nothing reads the clock or the network. Two consecutive builds produce byte-identical files in `out/`. The browser findings that `npm run screenshots` collects are kept in `out/email-clients/findings.json`, and each build folds them back into `COMPATIBILITY.md`.
+**Deterministic output.** Fonts are bundled WOFF (Web Open Font Format) files in `assets/fonts/`, and nothing reads the clock or the network. Two consecutive builds on the same Node version produce byte-identical files in `out/`. Across Node versions the PDFs' compressed bytes differ, but their decompressed content is identical. The browser findings that `npm run screenshots` collects are kept in `out/email-clients/findings.json`, and each build folds them back into `COMPATIBILITY.md`.
 
 ### Who can change what
 
@@ -163,7 +163,7 @@ sequenceDiagram
   participant O as out/
 
   N->>S: build every scenario
-  S->>R: node --import tsx render.tsx --scenario=breach
+  S->>R: tsx render.tsx --scenario=breach, own process
   R->>D: load scenario, build snapshot
   Note over D: throws if the 4 ledgers disagree
   R->>H: validate() each root with emailClients(26 clients)
