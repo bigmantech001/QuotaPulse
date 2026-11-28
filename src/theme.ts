@@ -15,9 +15,19 @@ export const COLORS = {
   indigoSoft: "#EEF2FF",
   emerald: "#047857",
   emeraldSoft: "#ECFDF5",
-  amber: "#D97706",
+  amber: "#B45309",
   amberSoft: "#FFFBEB",
   white: "#FFFFFF",
+} as const;
+
+/**
+ * Severity tones: the engine's severity (src/data.ts) picks one, and every root takes its banner, accents,
+ * gauge and primary button from it. `accent` carries white text at >= 4.5:1.
+ */
+export const SEVERITY_TONES = {
+  critical: { accent: COLORS.crimson, soft: COLORS.crimsonSoft, onDark: "#F87171", button: "default" },
+  warning: { accent: COLORS.amber, soft: COLORS.amberSoft, onDark: "#FBBF24", button: "amber" },
+  nominal: { accent: COLORS.emerald, soft: COLORS.emeraldSoft, onDark: "#34D399", button: "emerald" },
 } as const;
 
 export const FONTS = {
@@ -87,6 +97,14 @@ export const quotapulseTheme = defineTheme({
         },
         indigo: {
           backgroundColor: COLORS.indigo,
+          color: COLORS.white,
+        },
+        amber: {
+          backgroundColor: COLORS.amber,
+          color: COLORS.white,
+        },
+        emerald: {
+          backgroundColor: COLORS.emerald,
           color: COLORS.white,
         },
       },
