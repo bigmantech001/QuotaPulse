@@ -1,0 +1,173 @@
+Email 600px: background #f7f6f0
+  Section 600px
+    Column 576px: background #0b0f19
+      Row 528px: 2 side by side
+        Column 352px
+          Text 352px "/ QUOTAPULSE FINOPS · TALLIS LEARNING GMBH"
+          Text 352px "ENTERPRISE · ANNUAL · CYCLE 01 NOV 2026 TO 30 NOV 2026 · WORKSPACE ws_prod_tall…"
+        Column 176px
+          Text 176px "WEEKLY SPEND DIGEST // ON TRACK"
+          Text 176px "ALERT FIN-2026-5120 · DAY 19/30"
+    Column 576px: background #047857
+      Row 528px: 2 side by side
+        Column 369px
+          Text 369px "ON TRACK · NO BURN ANOMALIES DETECTED"
+          Heading h2 369px "53.5% OF MONTHLY CAP USED ($21,395 / $40,000)"
+        Column 147px: background #0b0f19
+          Text 123px "FORECAST END OF CYCLE"
+          Text 123px "85.8% OF CAP"
+      Text 528px "72h burn velocity $1,175/day (1.05x baseline). Forecast end of cycle $34,320 (8…"
+    Column 576px: background #ffffff
+      Column 532px
+        Row 532px: 2 side by side
+          Column 355px
+            Text 355px "[01] QUOTA UTILIZATION & BURN VELOCITY TELEMETRY"
+          Column 177px
+            Text 177px "CAP $40,000"
+      Column 532px
+        Row 532px: 2 side by side
+          Column 355px
+            Text 355px "CYCLE QUOTA METER: $21,395.00 / $40,000.00 (53.5%)"
+          Column 177px
+            Text 177px "REMAINING: $18,605.00"
+        Table 532px
+          TableRow 528px
+            TableCell 27px: background #3730a3
+            TableCell 27px: background #3730a3
+            TableCell 27px: background #3730a3
+            TableCell 27px: background #3730a3
+            TableCell 27px: background #3730a3
+            TableCell 27px: background #3730a3
+            TableCell 27px: background #3730a3
+            TableCell 27px: background #3730a3
+            TableCell 26px: background #3730a3
+            TableCell 26px: background #6366f1
+            TableCell 26px: background #6366f1
+            TableCell 26px: background #e2e8f0
+            TableCell 26px: background #e2e8f0
+            TableCell 26px: background #e2e8f0
+            TableCell 26px: background #e2e8f0
+            TableCell 26px: background #e2e8f0
+            TableCell 26px: background #e2e8f0
+            TableCell 26px: background #e2e8f0
+            TableCell 26px: background #e2e8f0
+            TableCell 26px: background #e2e8f0
+        Column 532px
+          Text 532px "■ BASELINE (DAYS 1-16): $17,870"
+          Text 532px "■ LAST 72H (DAYS 17-19): $3,525"
+          Text 532px "□ HEADROOM: $18,605"
+      Row 532px: 3 side by side, stacked on phones
+        Column 171px: background #faf9f4
+          Column 145px
+            Text 145px "72H BURN VELOCITY"
+            Text 145px "$1,175/d"
+            Text 145px "1.05x vs $1,117/d base"
+        Column 171px: background #faf9f4
+          Column 145px
+            Text 145px "30-DAY PROJECTION"
+            Text 145px "$34,320"
+            Text 145px "85.8% of cap"
+        Column 170px: background #faf9f4
+          Column 144px
+            Text 144px "PROMPT CACHE SAVED"
+            Text 144px "$5,895"
+            Text 144px "57.7% hit · 90% off cached"
+      Column 532px: background #eef2ff
+        Text 502px "OPTIONAL SAVINGS SIMULATOR · ak_live_grading_batch_02"
+        Text 502px "Optional: move ak_live_grading_batch_02 (Nightly Essay Grading) to the Async Ba…"
+      Table 532px
+        TableRow 530px: background #0b0f19
+          TableCell 133px "OPTION"
+          TableCell 133px "KEY $/DAY"
+          TableCell 132px "END OF CYCLE"
+          TableCell 132px "SAVES"
+        TableRow 530px: background #ffffff
+          TableCell 133px "No action"
+          TableCell 133px "$300"
+          TableCell 132px "$34,320 (85.8%)"
+          TableCell 132px "-"
+        TableRow 530px: background #eef2ff
+          TableCell 133px "> Async Batch API (50% off 100% of calls)"
+          TableCell 133px "$150"
+          TableCell 132px "$32,670 (81.7%)"
+          TableCell 132px "-$1,650"
+        TableRow 530px: background #ffffff
+          TableCell 133px "240 RPM token-bucket cap"
+          TableCell 133px "$300"
+          TableCell 132px "$34,320 (85.8%)"
+          TableCell 132px "-"
+        TableRow 530px: background #ffffff
+          TableCell 133px "Batch API + 240 RPM cap"
+          TableCell 133px "$150"
+          TableCell 132px "$32,670 (81.7%)"
+          TableCell 132px "-$1,650"
+      Row 532px: 2 side by side, stacked on phones
+        Column 260px
+          Button: background #047857 "Open Cost Explorer" → https://tallis.quotapulse.example/workspaces/ws_prod_tallis_01/explorer
+        Column 260px
+          Button: background #0b0f19 "Enable Batch for grading_batch_02" → https://tallis.quotapulse.example/keys/ak_live_grading_batch_02/batch
+    Column 576px: background #ffffff
+      Column 532px
+        Row 532px: 2 side by side
+          Column 355px
+            Text 355px "[02] MODEL & GPU CLUSTER METER BREAKDOWN (DAYS 1-19)"
+          Column 177px
+            Text 177px "NET $21,395"
+      Table 532px
+        TableRow 528px: background #0b0f19
+          TableCell 132px "MODEL / CLUSTER"
+          TableCell 132px "VOLUME"
+          TableCell 132px "CACHE HIT"
+          TableCell 132px "NET SPEND"
+        TableRow 528px: background #ffffff
+          TableCell 132px "claude-4-sonnet-fast LLM INFERENCE · eu-central-1"
+          TableCell 132px "9800M in / 1450M out"
+          TableCell 132px "62.2% (-$5,490)"
+          TableCell 132px "$16,260 (76%)"
+        TableRow 528px: background #faf9f4
+          TableCell 132px "claude-4-haiku LLM INFERENCE · eu-central-1"
+          TableCell 132px "3900M in / 620M out"
+          TableCell 132px "46.2% (-$405)"
+          TableCell 132px "$3,425 (16%)"
+        TableRow 528px: background #ffffff
+          TableCell 132px "text-embedding-v4-large EMBEDDINGS · eu-central-1"
+          TableCell 132px "14200M in / 0M out"
+          TableCell 132px "N/A"
+          TableCell 132px "$1,710 (8%)"
+    Column 576px: background #ffffff
+      Column 532px
+        Row 532px: 2 side by side
+          Column 355px
+            Text 355px "[03] API KEY ANOMALY & COST-CENTER ATTRIBUTION"
+          Column 177px
+            Text 177px "ALL KEYS NOMINAL"
+      Table 532px
+        TableRow 530px: background #faf9f4
+          TableCell 133px "API KEY / OWNER"
+          TableCell 133px "COST CENTER"
+          TableCell 132px "72H BURN"
+          TableCell 132px "STATUS"
+        TableRow 530px: background #ffffff
+          TableCell 133px "ak_live_tutor_chat_01 K. Weber (Learning Product) · Peak 410 RPM"
+          TableCell 133px "CC-100"
+          TableCell 132px "$1,870"
+          TableCell 132px "NOMINAL"
+        TableRow 530px: background #ffffff
+          TableCell 133px "ak_live_grading_batch_02 N. Silva (Assessment) · Peak 220 RPM"
+          TableCell 133px "CC-200"
+          TableCell 132px "$900"
+          TableCell 132px "NOMINAL"
+        TableRow 530px: background #ffffff
+          TableCell 133px "ak_live_content_gen_03 E. Novak (Curriculum) · Peak 90 RPM"
+          TableCell 133px "CC-300"
+          TableCell 132px "$545"
+          TableCell 132px "NOMINAL"
+        TableRow 530px: background #ffffff
+          TableCell 133px "ak_test_research_04 H. Ito (Research) · Peak 40 RPM"
+          TableCell 133px "CC-400"
+          TableCell 132px "$210"
+          TableCell 132px "NOMINAL"
+    Column 576px: background #0b0f19
+      Text 540px "TELEMETRY DIGEST: FIN-2026-5120 · TRIGGERED 2026-11-19T07:00:00Z · SLA UPTIME 9…"
+      Divider 540px
+      Text 540px "QuotaPulse Enterprise FinOps Governance. Download CFO Chargeback PDF (https://t…"

@@ -1,0 +1,601 @@
+{
+  "scenarioId": "healthy",
+  "scenarioLabel": "Healthy month",
+  "alertId": "FIN-2026-5120",
+  "triggeredAtUtc": "2026-11-19T07:00:00Z",
+  "workspace": {
+    "id": "ws_prod_tallis_01",
+    "organization": "TALLIS LEARNING GMBH",
+    "tier": "ENTERPRISE · ANNUAL",
+    "primaryRegion": "eu-central-1 (Frankfurt)",
+    "billingCycleLabel": "01 NOV 2026 TO 30 NOV 2026",
+    "currentDay": 19,
+    "totalDaysInCycle": 30,
+    "monthlyCapUsd": 40000,
+    "softAlertThresholdPct": 85,
+    "slaTargetPct": 99.95,
+    "slaActualPct": 99.99,
+    "slaCreditRatePct": 5,
+    "taxLabel": "VAT",
+    "taxRatePct": 19,
+    "cacheDiscountPct": 90,
+    "appBaseUrl": "https://tallis.quotapulse.example"
+  },
+  "severity": "nominal",
+  "computedDaily": [
+    {
+      "day": 1,
+      "dateLabel": "Nov 01",
+      "spend": {
+        "CC-100": 505,
+        "CC-200": 245,
+        "CC-300": 155,
+        "CC-400": 60
+      },
+      "totalUsd": 965,
+      "cumulativeUsd": 965,
+      "zScore": -1.63,
+      "isAnomaly": false
+    },
+    {
+      "day": 2,
+      "dateLabel": "Nov 02",
+      "spend": {
+        "CC-100": 645,
+        "CC-200": 315,
+        "CC-300": 185,
+        "CC-400": 65
+      },
+      "totalUsd": 1210,
+      "cumulativeUsd": 2175,
+      "zScore": 1,
+      "isAnomaly": false
+    },
+    {
+      "day": 3,
+      "dateLabel": "Nov 03",
+      "spend": {
+        "CC-100": 630,
+        "CC-200": 290,
+        "CC-300": 180,
+        "CC-400": 70
+      },
+      "totalUsd": 1170,
+      "cumulativeUsd": 3345,
+      "zScore": 0.57,
+      "isAnomaly": false
+    },
+    {
+      "day": 4,
+      "dateLabel": "Nov 04",
+      "spend": {
+        "CC-100": 610,
+        "CC-200": 305,
+        "CC-300": 190,
+        "CC-400": 70
+      },
+      "totalUsd": 1175,
+      "cumulativeUsd": 4520,
+      "zScore": 0.62,
+      "isAnomaly": false
+    },
+    {
+      "day": 5,
+      "dateLabel": "Nov 05",
+      "spend": {
+        "CC-100": 650,
+        "CC-200": 310,
+        "CC-300": 170,
+        "CC-400": 70
+      },
+      "totalUsd": 1200,
+      "cumulativeUsd": 5720,
+      "zScore": 0.89,
+      "isAnomaly": false
+    },
+    {
+      "day": 6,
+      "dateLabel": "Nov 06",
+      "spend": {
+        "CC-100": 595,
+        "CC-200": 295,
+        "CC-300": 185,
+        "CC-400": 75
+      },
+      "totalUsd": 1150,
+      "cumulativeUsd": 6870,
+      "zScore": 0.36,
+      "isAnomaly": false
+    },
+    {
+      "day": 7,
+      "dateLabel": "Nov 07",
+      "spend": {
+        "CC-100": 525,
+        "CC-200": 265,
+        "CC-300": 150,
+        "CC-400": 60
+      },
+      "totalUsd": 1000,
+      "cumulativeUsd": 7870,
+      "zScore": -1.25,
+      "isAnomaly": false
+    },
+    {
+      "day": 8,
+      "dateLabel": "Nov 08",
+      "spend": {
+        "CC-100": 535,
+        "CC-200": 240,
+        "CC-300": 145,
+        "CC-400": 60
+      },
+      "totalUsd": 980,
+      "cumulativeUsd": 8850,
+      "zScore": -1.47,
+      "isAnomaly": false
+    },
+    {
+      "day": 9,
+      "dateLabel": "Nov 09",
+      "spend": {
+        "CC-100": 615,
+        "CC-200": 305,
+        "CC-300": 185,
+        "CC-400": 70
+      },
+      "totalUsd": 1175,
+      "cumulativeUsd": 10025,
+      "zScore": 0.62,
+      "isAnomaly": false
+    },
+    {
+      "day": 10,
+      "dateLabel": "Nov 10",
+      "spend": {
+        "CC-100": 655,
+        "CC-200": 300,
+        "CC-300": 180,
+        "CC-400": 70
+      },
+      "totalUsd": 1205,
+      "cumulativeUsd": 11230,
+      "zScore": 0.95,
+      "isAnomaly": false
+    },
+    {
+      "day": 11,
+      "dateLabel": "Nov 11",
+      "spend": {
+        "CC-100": 590,
+        "CC-200": 290,
+        "CC-300": 175,
+        "CC-400": 70
+      },
+      "totalUsd": 1125,
+      "cumulativeUsd": 12355,
+      "zScore": 0.09,
+      "isAnomaly": false
+    },
+    {
+      "day": 12,
+      "dateLabel": "Nov 12",
+      "spend": {
+        "CC-100": 630,
+        "CC-200": 310,
+        "CC-300": 185,
+        "CC-400": 70
+      },
+      "totalUsd": 1195,
+      "cumulativeUsd": 13550,
+      "zScore": 0.84,
+      "isAnomaly": false
+    },
+    {
+      "day": 13,
+      "dateLabel": "Nov 13",
+      "spend": {
+        "CC-100": 620,
+        "CC-200": 305,
+        "CC-300": 180,
+        "CC-400": 70
+      },
+      "totalUsd": 1175,
+      "cumulativeUsd": 14725,
+      "zScore": 0.62,
+      "isAnomaly": false
+    },
+    {
+      "day": 14,
+      "dateLabel": "Nov 14",
+      "spend": {
+        "CC-100": 505,
+        "CC-200": 245,
+        "CC-300": 150,
+        "CC-400": 55
+      },
+      "totalUsd": 955,
+      "cumulativeUsd": 15680,
+      "zScore": -1.74,
+      "isAnomaly": false
+    },
+    {
+      "day": 15,
+      "dateLabel": "Nov 15",
+      "spend": {
+        "CC-100": 540,
+        "CC-200": 260,
+        "CC-300": 155,
+        "CC-400": 60
+      },
+      "totalUsd": 1015,
+      "cumulativeUsd": 16695,
+      "zScore": -1.09,
+      "isAnomaly": false
+    },
+    {
+      "day": 16,
+      "dateLabel": "Nov 16",
+      "spend": {
+        "CC-100": 625,
+        "CC-200": 300,
+        "CC-300": 180,
+        "CC-400": 70
+      },
+      "totalUsd": 1175,
+      "cumulativeUsd": 17870,
+      "zScore": 0.62,
+      "isAnomaly": false
+    },
+    {
+      "day": 17,
+      "dateLabel": "Nov 17",
+      "spend": {
+        "CC-100": 610,
+        "CC-200": 295,
+        "CC-300": 175,
+        "CC-400": 70
+      },
+      "totalUsd": 1150,
+      "cumulativeUsd": 19020,
+      "zScore": 0.36,
+      "isAnomaly": false
+    },
+    {
+      "day": 18,
+      "dateLabel": "Nov 18",
+      "spend": {
+        "CC-100": 640,
+        "CC-200": 305,
+        "CC-300": 185,
+        "CC-400": 75
+      },
+      "totalUsd": 1205,
+      "cumulativeUsd": 20225,
+      "zScore": 0.95,
+      "isAnomaly": false
+    },
+    {
+      "day": 19,
+      "dateLabel": "Nov 19",
+      "spend": {
+        "CC-100": 620,
+        "CC-200": 300,
+        "CC-300": 185,
+        "CC-400": 65
+      },
+      "totalUsd": 1170,
+      "cumulativeUsd": 21395,
+      "zScore": 0.57,
+      "isAnomaly": false
+    }
+  ],
+  "computedModels": [
+    {
+      "modelId": "claude-4-sonnet-fast",
+      "provider": "Anthropic Direct",
+      "workloadType": "LLM INFERENCE",
+      "region": "eu-central-1",
+      "inputTokensM": 9800,
+      "cachedTokensM": 6100,
+      "outputTokensM": 1450,
+      "inputUsdPerM": 1,
+      "grossCostUsd": 21750,
+      "cacheSavingsUsd": 5490,
+      "netCostUsd": 16260,
+      "cacheHitPct": 62.2,
+      "sharePct": 76
+    },
+    {
+      "modelId": "claude-4-haiku",
+      "provider": "Anthropic Direct",
+      "workloadType": "LLM INFERENCE",
+      "region": "eu-central-1",
+      "inputTokensM": 3900,
+      "cachedTokensM": 1800,
+      "outputTokensM": 620,
+      "inputUsdPerM": 0.25,
+      "grossCostUsd": 3830,
+      "cacheSavingsUsd": 405,
+      "netCostUsd": 3425,
+      "cacheHitPct": 46.2,
+      "sharePct": 16
+    },
+    {
+      "modelId": "text-embedding-v4-large",
+      "provider": "OpenAI Enterprise",
+      "workloadType": "EMBEDDINGS",
+      "region": "eu-central-1",
+      "inputTokensM": 14200,
+      "cachedTokensM": 0,
+      "outputTokensM": 0,
+      "inputUsdPerM": 0.13,
+      "grossCostUsd": 1710,
+      "cacheSavingsUsd": 0,
+      "netCostUsd": 1710,
+      "cacheHitPct": 0,
+      "sharePct": 8
+    }
+  ],
+  "costCenters": [
+    {
+      "code": "CC-100",
+      "department": "Tutor Assistant",
+      "lead": "K. Weber",
+      "budgetCapUsd": 20000,
+      "actualSpendUsd": 11345,
+      "spend72hUsd": 1870,
+      "baselineDailyUsd": 592.1875,
+      "trailingDailyUsd": 623.3333333333334,
+      "trailingZScore": 0.55,
+      "utilizationPct": 56.7,
+      "shareOfTotalPct": 53
+    },
+    {
+      "code": "CC-200",
+      "department": "Grading Pipeline",
+      "lead": "N. Silva",
+      "budgetCapUsd": 10000,
+      "actualSpendUsd": 5480,
+      "spend72hUsd": 900,
+      "baselineDailyUsd": 286.25,
+      "trailingDailyUsd": 300,
+      "trailingZScore": 0.55,
+      "utilizationPct": 54.8,
+      "shareOfTotalPct": 25.6
+    },
+    {
+      "code": "CC-300",
+      "department": "Content Generation",
+      "lead": "E. Novak",
+      "budgetCapUsd": 7000,
+      "actualSpendUsd": 3295,
+      "spend72hUsd": 545,
+      "baselineDailyUsd": 171.875,
+      "trailingDailyUsd": 181.66666666666666,
+      "trailingZScore": 0.88,
+      "utilizationPct": 47.1,
+      "shareOfTotalPct": 15.4
+    },
+    {
+      "code": "CC-400",
+      "department": "Learning Research",
+      "lead": "H. Ito",
+      "budgetCapUsd": 3000,
+      "actualSpendUsd": 1275,
+      "spend72hUsd": 210,
+      "baselineDailyUsd": 66.5625,
+      "trailingDailyUsd": 70,
+      "trailingZScore": -0.28,
+      "utilizationPct": 42.5,
+      "shareOfTotalPct": 6
+    }
+  ],
+  "apiKeys": [
+    {
+      "keyId": "ak_live_tutor_chat_01",
+      "label": "Student Tutor Chat",
+      "owner": "K. Weber (Learning Product)",
+      "ownerEmail": "k.weber@tallis.example",
+      "costCenterCode": "CC-100",
+      "workload": "Interactive tutoring sessions",
+      "resources": "claude-4-sonnet-fast",
+      "rpmPeak": 410,
+      "rpmBaseline": 380,
+      "batchEligiblePct": 0,
+      "spendCycleUsd": 11345,
+      "spend72hUsd": 1870,
+      "zScore": 0.55,
+      "status": "NOMINAL"
+    },
+    {
+      "keyId": "ak_live_grading_batch_02",
+      "label": "Nightly Essay Grading",
+      "owner": "N. Silva (Assessment)",
+      "ownerEmail": "n.silva@tallis.example",
+      "costCenterCode": "CC-200",
+      "workload": "Nightly essay grading and rubric feedback",
+      "resources": "claude-4-sonnet-fast",
+      "rpmPeak": 220,
+      "rpmBaseline": 200,
+      "batchEligiblePct": 100,
+      "spendCycleUsd": 5480,
+      "spend72hUsd": 900,
+      "zScore": 0.55,
+      "status": "NOMINAL"
+    },
+    {
+      "keyId": "ak_live_content_gen_03",
+      "label": "Course Content Generator",
+      "owner": "E. Novak (Curriculum)",
+      "ownerEmail": "e.novak@tallis.example",
+      "costCenterCode": "CC-300",
+      "workload": "Course material drafting",
+      "resources": "claude-4-haiku",
+      "rpmPeak": 90,
+      "rpmBaseline": 80,
+      "batchEligiblePct": 60,
+      "spendCycleUsd": 3295,
+      "spend72hUsd": 545,
+      "zScore": 0.88,
+      "status": "NOMINAL"
+    },
+    {
+      "keyId": "ak_test_research_04",
+      "label": "Learning Research Sandbox",
+      "owner": "H. Ito (Research)",
+      "ownerEmail": "h.ito@tallis.example",
+      "costCenterCode": "CC-400",
+      "workload": "Research experiments",
+      "resources": "mixed models",
+      "rpmPeak": 40,
+      "rpmBaseline": 35,
+      "batchEligiblePct": 80,
+      "spendCycleUsd": 1275,
+      "spend72hUsd": 210,
+      "zScore": -0.28,
+      "status": "NOMINAL"
+    }
+  ],
+  "offendingKey": null,
+  "mitigation": {
+    "mode": "optimization",
+    "focusKey": {
+      "keyId": "ak_live_grading_batch_02",
+      "label": "Nightly Essay Grading",
+      "owner": "N. Silva (Assessment)",
+      "ownerEmail": "n.silva@tallis.example",
+      "costCenterCode": "CC-200",
+      "workload": "Nightly essay grading and rubric feedback",
+      "resources": "claude-4-sonnet-fast",
+      "rpmPeak": 220,
+      "rpmBaseline": 200,
+      "batchEligiblePct": 100,
+      "spendCycleUsd": 5480,
+      "spend72hUsd": 900,
+      "zScore": 0.55,
+      "status": "NOMINAL"
+    },
+    "policy": {
+      "batchDiscountPct": 50,
+      "rpmCap": 240
+    },
+    "options": [
+      {
+        "id": "none",
+        "label": "No action",
+        "keyDailyUsd": 300,
+        "dailyRateUsd": 1175,
+        "eomUsd": 34320,
+        "capPct": 85.8,
+        "overageUsd": 0,
+        "savingsUsd": 0,
+        "hoursUntilExhaustion": null
+      },
+      {
+        "id": "batch",
+        "label": "Async Batch API (50% off 100% of calls)",
+        "keyDailyUsd": 150,
+        "dailyRateUsd": 1025,
+        "eomUsd": 32670,
+        "capPct": 81.7,
+        "overageUsd": 0,
+        "savingsUsd": 1650,
+        "hoursUntilExhaustion": null
+      },
+      {
+        "id": "rpm",
+        "label": "240 RPM token-bucket cap",
+        "keyDailyUsd": 300,
+        "dailyRateUsd": 1175,
+        "eomUsd": 34320,
+        "capPct": 85.8,
+        "overageUsd": 0,
+        "savingsUsd": 0,
+        "hoursUntilExhaustion": null
+      },
+      {
+        "id": "both",
+        "label": "Batch API + 240 RPM cap",
+        "keyDailyUsd": 150,
+        "dailyRateUsd": 1025,
+        "eomUsd": 32670,
+        "capPct": 81.7,
+        "overageUsd": 0,
+        "savingsUsd": 1650,
+        "hoursUntilExhaustion": null
+      }
+    ],
+    "recommended": {
+      "id": "batch",
+      "label": "Async Batch API (50% off 100% of calls)",
+      "keyDailyUsd": 150,
+      "dailyRateUsd": 1025,
+      "eomUsd": 32670,
+      "capPct": 81.7,
+      "overageUsd": 0,
+      "savingsUsd": 1650,
+      "hoursUntilExhaustion": null
+    },
+    "capIncreaseUsd": 0,
+    "recommendedAction": "Optional: move ak_live_grading_batch_02 (Nightly Essay Grading) to the Async Batch API to save $1,650 over the rest of the cycle."
+  },
+  "reconciliation": {
+    "dailyLedgerUsd": 21395,
+    "costCenterLedgerUsd": 21395,
+    "apiKeyLedgerUsd": 21395,
+    "meterLedgerUsd": 21395
+  },
+  "metrics": {
+    "baselineDays": 16,
+    "baselineMeanUsd": 1116.88,
+    "baselineStdDevUsd": 93.2,
+    "baselineMinUsd": 955,
+    "baselineMaxUsd": 1210,
+    "baselineSpendUsd": 17870,
+    "peakDay": 19,
+    "peakDaySpendUsd": 1170,
+    "peakZScore": 0.57,
+    "anomalyDayCount": 0,
+    "last72hSpendUsd": 3525,
+    "trailingDailyVelocityUsd": 1175,
+    "velocityMultiplier": 1.05,
+    "currentNetSpendUsd": 21395,
+    "utilizationPct": 53.5,
+    "remainingCapUsd": 18605,
+    "hoursUntilExhaustion": null,
+    "exhaustionUtcLabel": "NOT PROJECTED THIS CYCLE",
+    "remainingDaysInCycle": 11,
+    "projectedEndOfMonthUsd": 34320,
+    "projectedOverageUsd": 0,
+    "projectedUtilizationPct": 85.8,
+    "grossMeterTotalUsd": 27290,
+    "totalCacheSavingsUsd": 5895,
+    "blendedCacheHitPct": 57.7,
+    "slaMissed": false,
+    "slaCreditUsd": 0,
+    "subtotalBeforeTaxUsd": 21395,
+    "taxUsd": 4065.05,
+    "totalPayableUsd": 25460.05
+  },
+  "copy": {
+    "severityLabel": "ON TRACK",
+    "statusChip": "WEEKLY SPEND DIGEST // ON TRACK",
+    "kicker": "ON TRACK · NO BURN ANOMALIES DETECTED",
+    "subject": "[QuotaPulse Digest] 53.5% of cap used, on pace for 85.8%",
+    "preview": "ws_prod_tallis_01 is at 53.5% of its $40,000 cap on day 19, on pace for 85.8%. No anomalies.",
+    "primaryCta": {
+      "label": "Open Cost Explorer",
+      "href": "https://tallis.quotapulse.example/workspaces/ws_prod_tallis_01/explorer"
+    },
+    "secondaryCta": {
+      "label": "Enable Batch for grading_batch_02",
+      "href": "https://tallis.quotapulse.example/keys/ak_live_grading_batch_02/batch"
+    },
+    "headline": "53.5% OF MONTHLY CAP USED ($21,395 / $40,000)",
+    "countdownLabel": "FORECAST END OF CYCLE",
+    "countdownValue": "85.8% OF CAP",
+    "eta": null,
+    "mitigationTitle": "OPTIONAL SAVINGS SIMULATOR"
+  }
+}

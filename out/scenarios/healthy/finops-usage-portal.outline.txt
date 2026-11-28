@@ -1,0 +1,219 @@
+Page 1140px: background #f7f6f0
+  Section 1140px
+    Column 1092px: background #0b0f19
+      Row 1044px: 2 side by side
+        Column 696px
+          Text 696px "/ QUOTAPULSE FINOPS · TALLIS LEARNING GMBH"
+          Text 696px "ENTERPRISE · ANNUAL · BILLING CYCLE 01 NOV 2026 TO 30 NOV 2026 · WORKSPACE ws_p…"
+        Column 348px
+          Text 348px "COST EXPLORER // ON TRACK"
+          Text 348px "ALERT FIN-2026-5120 · DAY 19/30"
+    Column 1092px: background #047857
+      Row 1044px: 2 side by side
+        Column 756px
+          Text 756px "ON TRACK · NO BURN ANOMALIES DETECTED"
+          Heading h2 756px "53.5% OF MONTHLY CAP USED ($21,395 / $40,000)"
+        Column 276px: background #0b0f19
+          Text 252px "FORECAST END OF CYCLE"
+          Text 252px "85.8% OF CAP"
+      Text 1044px "72h burn velocity $1,175/day (1.05x baseline). Forecast end of cycle $34,320 (8…"
+    Row 1092px: 2 side by side, stacked on phones
+      Column 697px: background #ffffff
+        Column 645px
+          Row 645px: 2 side by side
+            Column 430px
+              Text 430px "[01] WORKSPACE CYCLE-TO-DATE METRICS & BURN FORECAST"
+            Column 215px
+              Text 215px "DAY 19 OF 30 · HARD CAP $40,000"
+        Column 645px: background #faf9f4
+          Row 611px: 4 side by side, stacked on phones
+            Column 143px
+              Column 143px
+                Text 143px "NET CYCLE SPEND"
+                Text 143px "$21,395"
+                Text 143px "53.5% of $40,000 cap"
+            Column 142px
+              Column 142px
+                Text 142px "72H BURN VELOCITY"
+                Text 142px "$1,175/d"
+                Text 142px "1.05x vs $1,117/d mean"
+            Column 142px
+              Column 142px
+                Text 142px "30-DAY FORECAST"
+                Text 142px "$34,320"
+                Text 142px "85.8% of cap"
+            Column 142px
+              Column 142px
+                Text 142px "CACHE DISCOUNTS"
+                Text 142px "-$5,895"
+                Text 142px "Gross usage $27,290"
+        Column 645px: background #eef2ff
+          Row 611px: 2 side by side
+            Column 446px
+              Text 446px "OPTIONAL SAVINGS SIMULATOR · 11 DAYS LEFT IN CYCLE"
+              Text 446px "Optional: move ak_live_grading_batch_02 (Nightly Essay Grading) to the Async Ba…"
+            Column 149px
+              Button: background #3730a3 "Apply Policy Now" → https://tallis.quotapulse.example/keys/ak_live_grading_batch_02/policy
+          Table 611px
+            TableRow 609px: background #0b0f19
+              TableCell 153px "OPTION"
+              TableCell 152px "KEY $/DAY"
+              TableCell 152px "END OF CYCLE"
+              TableCell 152px "SAVES"
+            TableRow 609px: background #ffffff
+              TableCell 153px "No action"
+              TableCell 152px "$300"
+              TableCell 152px "$34,320 (85.8%)"
+              TableCell 152px "-"
+            TableRow 609px: background #eef2ff
+              TableCell 153px "> Async Batch API (50% off 100% of calls)"
+              TableCell 152px "$150"
+              TableCell 152px "$32,670 (81.7%)"
+              TableCell 152px "-$1,650"
+            TableRow 609px: background #ffffff
+              TableCell 153px "240 RPM token-bucket cap"
+              TableCell 152px "$300"
+              TableCell 152px "$34,320 (85.8%)"
+              TableCell 152px "-"
+            TableRow 609px: background #ffffff
+              TableCell 153px "Batch API + 240 RPM cap"
+              TableCell 152px "$150"
+              TableCell 152px "$32,670 (81.7%)"
+              TableCell 152px "-$1,650"
+      Column 375px: background #0b0f19
+        Column 323px
+          Text 323px "LARGEST BATCH-ELIGIBLE WORKLOAD"
+          Heading h2 323px "ak_live_grading_batch_02"
+          Text 323px "CC-200 / Grading Pipeline · n.silva@tallis.example"
+        Column 323px: background #1e293b
+          Row 293px: 2 side by side
+            Column 147px
+              Text 147px "RUN-RATE VS BASELINE"
+              Text 147px "1.0x"
+            Column 146px
+              Text 146px "72H KEY BURN"
+              Text 146px "$900"
+          Text 293px "Nightly essay grading and rubric feedback · peak 220 RPM vs 200 baseline"
+        Button: background #047857 "Open Cost Explorer" → https://tallis.quotapulse.example/workspaces/ws_prod_tallis_01/explorer
+    Column 1092px: background #ffffff
+      Column 1040px
+        Row 1040px: 2 side by side
+          Column 693px
+            Text 693px "[02] 30-DAY DAILY BURN BARS & CUMULATIVE SPEND TRAJECTORY"
+          Column 347px
+            Text 347px "BASELINE MEAN $1,117/D (SIGMA $93) · DAY 19: $1,170"
+      Svg 1040px (67 shapes)
+      Row 1040px: 3 side by side
+        Column 347px
+          Text 347px "■ INDIGO BARS: Days 1-19 nominal ($955 - $1,210/d)"
+        Column 347px
+          Text 347px "■ NO ANOMALY DAYS (z >= 3) THIS CYCLE"
+        Column 346px
+          Text 346px "─ BLACK / AMBER CURVE: Cumulative Spend vs $40,000 Cap"
+    Column 1092px: background #ffffff
+      Column 1040px
+        Row 1040px: 2 side by side
+          Column 693px
+            Text 693px "[03] METERED LLM INFERENCE & DEDICATED GPU CLUSTER LEDGER"
+          Column 347px
+            Text 347px "GROSS $27,290 − CACHE $5,895 = NET $21,395"
+      Table 1040px
+        TableRow 1036px: background #0b0f19
+          TableCell 148px "MODEL / GPU RESOURCE"
+          TableCell 148px "PROVIDER / REGION"
+          TableCell 148px "INPUT / CACHED"
+          TableCell 148px "OUTPUT / HOURS"
+          TableCell 148px "GROSS COST"
+          TableCell 148px "CACHE SAVED"
+          TableCell 148px "NET SPEND"
+        TableRow 1036px: background #ffffff
+          TableCell 148px "claude-4-sonnet-fast"
+          TableCell 148px "Anthropic Direct · eu-central-1"
+          TableCell 148px "9800.0M (62.2% hit)"
+          TableCell 148px "1450.0M tok"
+          TableCell 148px "$21,750.00"
+          TableCell 148px "-$5,490.00"
+          TableCell 148px "$16,260.00 (76%)"
+        TableRow 1036px: background #faf9f4
+          TableCell 148px "claude-4-haiku"
+          TableCell 148px "Anthropic Direct · eu-central-1"
+          TableCell 148px "3900.0M (46.2% hit)"
+          TableCell 148px "620.0M tok"
+          TableCell 148px "$3,830.00"
+          TableCell 148px "-$405.00"
+          TableCell 148px "$3,425.00 (16%)"
+        TableRow 1036px: background #ffffff
+          TableCell 148px "text-embedding-v4-large"
+          TableCell 148px "OpenAI Enterprise · eu-central-1"
+          TableCell 148px "14200.0M (0% hit)"
+          TableCell 148px "0.0M tok"
+          TableCell 148px "$1,710.00"
+          TableCell 148px "$0.00"
+          TableCell 148px "$1,710.00 (8%)"
+    Row 1092px: 2 side by side, stacked on phones
+      Column 536px: background #ffffff
+        Column 484px
+          Row 484px: 2 side by side
+            Column 323px
+              Text 323px "[04] DEPARTMENT COST-CENTER CHARGEBACK LEDGER"
+            Column 161px
+              Text 161px "4 COST CENTERS"
+        Table 484px
+          TableRow 482px: background #faf9f4
+            TableCell 121px "CODE / DEPT"
+            TableCell 121px "BUDGET"
+            TableCell 120px "ACTUAL"
+            TableCell 120px "UTIL %"
+          TableRow 482px: background #ffffff
+            TableCell 121px "CC-100 · Tutor Assistant"
+            TableCell 121px "$20,000"
+            TableCell 120px "$11,345"
+            TableCell 120px "56.7%"
+          TableRow 482px: background #ffffff
+            TableCell 121px "CC-200 · Grading Pipeline"
+            TableCell 121px "$10,000"
+            TableCell 120px "$5,480"
+            TableCell 120px "54.8%"
+          TableRow 482px: background #ffffff
+            TableCell 121px "CC-300 · Content Generation"
+            TableCell 121px "$7,000"
+            TableCell 120px "$3,295"
+            TableCell 120px "47.1%"
+          TableRow 482px: background #ffffff
+            TableCell 121px "CC-400 · Learning Research"
+            TableCell 121px "$3,000"
+            TableCell 120px "$1,275"
+            TableCell 120px "42.5%"
+      Column 536px: background #ffffff
+        Column 484px
+          Row 484px: 2 side by side
+            Column 323px
+              Text 323px "[05] API KEY TELEMETRY & RATE-LIMIT GOVERNANCE"
+            Column 161px
+              Text 161px "4 ACTIVE KEYS"
+        Table 484px
+          TableRow 482px: background #faf9f4
+            TableCell 121px "KEY ID"
+            TableCell 121px "PEAK RPM"
+            TableCell 120px "CYCLE SPEND"
+            TableCell 120px "STATE"
+          TableRow 482px: background #ffffff
+            TableCell 121px "ak_live_tutor_chat_01"
+            TableCell 121px "410"
+            TableCell 120px "$11,345"
+            TableCell 120px "NOMINAL"
+          TableRow 482px: background #ffffff
+            TableCell 121px "ak_live_grading_batch_02"
+            TableCell 121px "220"
+            TableCell 120px "$5,480"
+            TableCell 120px "NOMINAL"
+          TableRow 482px: background #ffffff
+            TableCell 121px "ak_live_content_gen_03"
+            TableCell 121px "90"
+            TableCell 120px "$3,295"
+            TableCell 120px "NOMINAL"
+          TableRow 482px: background #ffffff
+            TableCell 121px "ak_test_research_04"
+            TableCell 121px "40"
+            TableCell 120px "$1,275"
+            TableCell 120px "NOMINAL"

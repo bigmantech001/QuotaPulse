@@ -1,0 +1,97 @@
+/ QUOTAPULSE FINOPS · TALLIS LEARNING GMBH
+
+ENTERPRISE · ANNUAL · CYCLE 01 NOV 2026 TO 30 NOV 2026 · WORKSPACE ws_prod_tallis_01 (eu-central-1 (Frankfurt))
+
+WEEKLY SPEND DIGEST // ON TRACK
+
+ALERT FIN-2026-5120 · DAY 19/30
+
+ON TRACK · NO BURN ANOMALIES DETECTED
+
+53.5% OF MONTHLY CAP USED ($21,395 / $40,000)
+
+FORECAST END OF CYCLE
+
+85.8% OF CAP
+
+72h burn velocity $1,175/day (1.05x baseline). Forecast end of cycle $34,320 (85.8% of cap). No API key shows a spike.
+
+[01] QUOTA UTILIZATION & BURN VELOCITY TELEMETRY
+
+CAP $40,000
+
+CYCLE QUOTA METER: $21,395.00 / $40,000.00 (53.5%)
+
+REMAINING: $18,605.00
+
+ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+
+■ BASELINE (DAYS 1-16): $17,870
+
+■ LAST 72H (DAYS 17-19): $3,525
+
+□ HEADROOM: $18,605
+
+72H BURN VELOCITY
+
+$1,175/d
+
+1.05x vs $1,117/d base
+
+30-DAY PROJECTION
+
+$34,320
+
+85.8% of cap
+
+PROMPT CACHE SAVED
+
+$5,895
+
+57.7% hit · 90% off cached
+
+OPTIONAL SAVINGS SIMULATOR · ak_live_grading_batch_02
+
+Optional: move ak_live_grading_batch_02 (Nightly Essay Grading) to the Async Batch API to save $1,650 over the rest of the cycle.
+
+OPTION | KEY $/DAY | END OF CYCLE | SAVES
+No action | $300 | $34,320 (85.8%) | -
+> Async Batch API (50% off 100% of calls) | $150 | $32,670 (81.7%) | -$1,650
+240 RPM token-bucket cap | $300 | $34,320 (85.8%) | -
+Batch API + 240 RPM cap | $150 | $32,670 (81.7%) | -$1,650
+
+Open Cost Explorer (https://tallis.quotapulse.example/workspaces/ws_prod_tallis_01/explorer)
+
+Enable Batch for grading_batch_02 (https://tallis.quotapulse.example/keys/ak_live_grading_batch_02/batch)
+
+[02] MODEL & GPU CLUSTER METER BREAKDOWN (DAYS 1-19)
+
+NET $21,395
+
+MODEL / CLUSTER | VOLUME | CACHE HIT | NET SPEND
+claude-4-sonnet-fast
+LLM INFERENCE · eu-central-1 | 9800M in / 1450M out | 62.2% (-$5,490) | $16,260 (76%)
+claude-4-haiku
+LLM INFERENCE · eu-central-1 | 3900M in / 620M out | 46.2% (-$405) | $3,425 (16%)
+text-embedding-v4-large
+EMBEDDINGS · eu-central-1 | 14200M in / 0M out | N/A | $1,710 (8%)
+
+[03] API KEY ANOMALY & COST-CENTER ATTRIBUTION
+
+ALL KEYS NOMINAL
+
+API KEY / OWNER | COST CENTER | 72H BURN | STATUS
+ak_live_tutor_chat_01
+K. Weber (Learning Product) · Peak 410 RPM | CC-100 | $1,870 | NOMINAL
+ak_live_grading_batch_02
+N. Silva (Assessment) · Peak 220 RPM | CC-200 | $900 | NOMINAL
+ak_live_content_gen_03
+E. Novak (Curriculum) · Peak 90 RPM | CC-300 | $545 | NOMINAL
+ak_test_research_04
+H. Ito (Research) · Peak 40 RPM | CC-400 | $210 | NOMINAL
+
+TELEMETRY DIGEST: FIN-2026-5120 · TRIGGERED 2026-11-19T07:00:00Z · SLA UPTIME 99.99% (TARGET MET)
+
+---
+
+QuotaPulse Enterprise FinOps Governance. Download CFO Chargeback PDF (https://tallis.quotapulse.example/statements/2026-11) or configure webhook threshold rules (https://tallis.quotapulse.example/alerts/policies).

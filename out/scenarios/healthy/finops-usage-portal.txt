@@ -1,0 +1,116 @@
+/ QUOTAPULSE FINOPS · TALLIS LEARNING GMBH
+
+ENTERPRISE · ANNUAL · BILLING CYCLE 01 NOV 2026 TO 30 NOV 2026 · WORKSPACE ws_prod_tallis_01 (eu-central-1 (Frankfurt))
+
+COST EXPLORER // ON TRACK
+
+ALERT FIN-2026-5120 · DAY 19/30
+
+ON TRACK · NO BURN ANOMALIES DETECTED
+
+53.5% OF MONTHLY CAP USED ($21,395 / $40,000)
+
+FORECAST END OF CYCLE
+
+85.8% OF CAP
+
+72h burn velocity $1,175/day (1.05x baseline). Forecast end of cycle $34,320 (85.8% of cap). No API key shows a spike.
+
+[01] WORKSPACE CYCLE-TO-DATE METRICS & BURN FORECAST
+
+DAY 19 OF 30 · HARD CAP $40,000
+
+NET CYCLE SPEND
+
+$21,395
+
+53.5% of $40,000 cap
+
+72H BURN VELOCITY
+
+$1,175/d
+
+1.05x vs $1,117/d mean
+
+30-DAY FORECAST
+
+$34,320
+
+85.8% of cap
+
+CACHE DISCOUNTS
+
+-$5,895
+
+Gross usage $27,290
+
+OPTIONAL SAVINGS SIMULATOR · 11 DAYS LEFT IN CYCLE
+
+Optional: move ak_live_grading_batch_02 (Nightly Essay Grading) to the Async Batch API to save $1,650 over the rest of the cycle.
+
+Apply Policy Now (https://tallis.quotapulse.example/keys/ak_live_grading_batch_02/policy)
+
+OPTION | KEY $/DAY | END OF CYCLE | SAVES
+No action | $300 | $34,320 (85.8%) | -
+> Async Batch API (50% off 100% of calls) | $150 | $32,670 (81.7%) | -$1,650
+240 RPM token-bucket cap | $300 | $34,320 (85.8%) | -
+Batch API + 240 RPM cap | $150 | $32,670 (81.7%) | -$1,650
+
+LARGEST BATCH-ELIGIBLE WORKLOAD
+
+AK_LIVE_GRADING_BATCH_02
+
+CC-200 / Grading Pipeline · n.silva@tallis.example
+
+RUN-RATE VS BASELINE
+
+1.0x
+
+72H KEY BURN
+
+$900
+
+Nightly essay grading and rubric feedback · peak 220 RPM vs 200 baseline
+
+Open Cost Explorer (https://tallis.quotapulse.example/workspaces/ws_prod_tallis_01/explorer)
+
+[02] 30-DAY DAILY BURN BARS & CUMULATIVE SPEND TRAJECTORY
+
+BASELINE MEAN $1,117/D (SIGMA $93) · DAY 19: $1,170
+
+[QuotaPulse 30-day daily burn bars and cumulative spend trajectory against the $40,000 cap]
+
+■ INDIGO BARS: Days 1-19 nominal ($955 - $1,210/d)
+
+■ NO ANOMALY DAYS (z >= 3) THIS CYCLE
+
+─ BLACK / AMBER CURVE: Cumulative Spend vs $40,000 Cap
+
+[03] METERED LLM INFERENCE & DEDICATED GPU CLUSTER LEDGER
+
+GROSS $27,290 − CACHE $5,895 = NET $21,395
+
+MODEL / GPU RESOURCE | PROVIDER / REGION | INPUT / CACHED | OUTPUT / HOURS | GROSS COST | CACHE SAVED | NET SPEND
+claude-4-sonnet-fast | Anthropic Direct · eu-central-1 | 9800.0M (62.2% hit) | 1450.0M tok | $21,750.00 | -$5,490.00 | $16,260.00 (76%)
+claude-4-haiku | Anthropic Direct · eu-central-1 | 3900.0M (46.2% hit) | 620.0M tok | $3,830.00 | -$405.00 | $3,425.00 (16%)
+text-embedding-v4-large | OpenAI Enterprise · eu-central-1 | 14200.0M (0% hit) | 0.0M tok | $1,710.00 | $0.00 | $1,710.00 (8%)
+
+[04] DEPARTMENT COST-CENTER CHARGEBACK LEDGER
+
+4 COST CENTERS
+
+CODE / DEPT | BUDGET | ACTUAL | UTIL %
+CC-100 · Tutor Assistant | $20,000 | $11,345 | 56.7%
+CC-200 · Grading Pipeline | $10,000 | $5,480 | 54.8%
+CC-300 · Content Generation | $7,000 | $3,295 | 47.1%
+CC-400 · Learning Research | $3,000 | $1,275 | 42.5%
+
+[05] API KEY TELEMETRY & RATE-LIMIT GOVERNANCE
+
+4 ACTIVE KEYS
+
+KEY ID | PEAK RPM | CYCLE SPEND | STATE
+ak_live_tutor_chat_01 | 410 | $11,345 | NOMINAL
+ak_live_grading_batch_02 | 220 | $5,480 | NOMINAL
+ak_live_content_gen_03 | 90 | $3,295 | NOMINAL
+ak_test_research_04 | 40 | $1,275 | NOMINAL
