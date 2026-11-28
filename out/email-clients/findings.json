@@ -1,0 +1,485 @@
+{
+  "outlook": {
+    "status": "ok",
+    "removed": [],
+    "missing": [],
+    "diagnostics": []
+  },
+  "outlook-com": {
+    "status": "ok",
+    "removed": [
+      {
+        "what": "overflow-wrap (inline)",
+        "count": 1
+      }
+    ],
+    "missing": [],
+    "diagnostics": []
+  },
+  "outlook-com.mac": {
+    "status": "incomplete",
+    "removed": [
+      {
+        "what": "overflow-wrap (inline)",
+        "count": 1
+      }
+    ],
+    "missing": [
+      {
+        "kind": "font",
+        "family": "JetBrains Mono"
+      },
+      {
+        "kind": "font",
+        "family": "Archivo"
+      },
+      {
+        "kind": "font",
+        "family": "Inter"
+      }
+    ],
+    "diagnostics": []
+  },
+  "gmail": {
+    "status": "ok",
+    "removed": [
+      {
+        "what": "selectors Gmail doesn't support",
+        "count": 1
+      },
+      {
+        "what": "overflow-wrap (inline)",
+        "count": 1
+      }
+    ],
+    "missing": [],
+    "diagnostics": []
+  },
+  "gmail.mac": {
+    "status": "incomplete",
+    "removed": [
+      {
+        "what": "selectors Gmail doesn't support",
+        "count": 1
+      },
+      {
+        "what": "overflow-wrap (inline)",
+        "count": 1
+      }
+    ],
+    "missing": [
+      {
+        "kind": "font",
+        "family": "JetBrains Mono"
+      },
+      {
+        "kind": "font",
+        "family": "Archivo"
+      },
+      {
+        "kind": "font",
+        "family": "Inter"
+      }
+    ],
+    "diagnostics": []
+  },
+  "gmail-app": {
+    "status": "ok",
+    "removed": [
+      {
+        "what": "selectors Gmail doesn't support",
+        "count": 1
+      },
+      {
+        "what": "overflow-wrap (inline)",
+        "count": 1
+      }
+    ],
+    "missing": [],
+    "diagnostics": []
+  },
+  "gmail-app.iphone": {
+    "status": "ok",
+    "removed": [
+      {
+        "what": "selectors Gmail doesn't support",
+        "count": 1
+      },
+      {
+        "what": "overflow-wrap (inline)",
+        "count": 1
+      }
+    ],
+    "missing": [],
+    "diagnostics": []
+  },
+  "gmail-app-other": {
+    "status": "ok",
+    "removed": [
+      {
+        "what": "<style> (no <style> with this account)",
+        "count": 1
+      },
+      {
+        "what": "overflow-wrap (inline)",
+        "count": 1
+      }
+    ],
+    "missing": [],
+    "diagnostics": []
+  },
+  "apple-mail": {
+    "status": "ok",
+    "removed": [
+      {
+        "what": "word-break: break-word as overflow-wrap (Mail keeps words whole when sizing)",
+        "count": 1
+      }
+    ],
+    "missing": [],
+    "diagnostics": []
+  },
+  "apple-mail.iphone": {
+    "status": "ok",
+    "removed": [
+      {
+        "what": "word-break: break-word as overflow-wrap (Mail keeps words whole when sizing)",
+        "count": 1
+      }
+    ],
+    "missing": [],
+    "diagnostics": []
+  },
+  "apple-mail.dark": {
+    "status": "ok",
+    "removed": [
+      {
+        "what": "word-break: break-word as overflow-wrap (Mail keeps words whole when sizing)",
+        "count": 1
+      }
+    ],
+    "missing": [],
+    "diagnostics": []
+  },
+  "apple-mail.iphone.dark": {
+    "status": "ok",
+    "removed": [
+      {
+        "what": "word-break: break-word as overflow-wrap (Mail keeps words whole when sizing)",
+        "count": 1
+      }
+    ],
+    "missing": [],
+    "diagnostics": []
+  },
+  "yahoo": {
+    "status": "ok",
+    "removed": [
+      {
+        "what": "selectors Yahoo doesn't support",
+        "count": 1
+      },
+      {
+        "what": "word-break (inline)",
+        "count": 3
+      },
+      {
+        "what": "overflow-wrap (inline)",
+        "count": 1
+      },
+      {
+        "what": "box-sizing (inline)",
+        "count": 84
+      },
+      {
+        "what": "<body>'s style and attributes",
+        "count": 1
+      }
+    ],
+    "missing": [],
+    "diagnostics": []
+  },
+  "yahoo.mac": {
+    "status": "incomplete",
+    "removed": [
+      {
+        "what": "selectors Yahoo doesn't support",
+        "count": 1
+      },
+      {
+        "what": "word-break (inline)",
+        "count": 3
+      },
+      {
+        "what": "overflow-wrap (inline)",
+        "count": 1
+      },
+      {
+        "what": "box-sizing (inline)",
+        "count": 84
+      },
+      {
+        "what": "<body>'s style and attributes",
+        "count": 1
+      }
+    ],
+    "missing": [
+      {
+        "kind": "font",
+        "family": "JetBrains Mono"
+      },
+      {
+        "kind": "font",
+        "family": "Archivo"
+      },
+      {
+        "kind": "font",
+        "family": "Inter"
+      }
+    ],
+    "diagnostics": []
+  },
+  "yahoo.dark": {
+    "status": "ok",
+    "removed": [
+      {
+        "what": "selectors Yahoo doesn't support",
+        "count": 1
+      },
+      {
+        "what": "word-break (inline)",
+        "count": 3
+      },
+      {
+        "what": "overflow-wrap (inline)",
+        "count": 1
+      },
+      {
+        "what": "box-sizing (inline)",
+        "count": 84
+      },
+      {
+        "what": "<body>'s style and attributes",
+        "count": 1
+      },
+      {
+        "what": "colours darkened for dark mode",
+        "count": 1
+      }
+    ],
+    "missing": [],
+    "diagnostics": []
+  },
+  "yahoo.mac.dark": {
+    "status": "incomplete",
+    "removed": [
+      {
+        "what": "selectors Yahoo doesn't support",
+        "count": 1
+      },
+      {
+        "what": "word-break (inline)",
+        "count": 3
+      },
+      {
+        "what": "overflow-wrap (inline)",
+        "count": 1
+      },
+      {
+        "what": "box-sizing (inline)",
+        "count": 84
+      },
+      {
+        "what": "<body>'s style and attributes",
+        "count": 1
+      },
+      {
+        "what": "colours darkened for dark mode",
+        "count": 1
+      }
+    ],
+    "missing": [
+      {
+        "kind": "font",
+        "family": "JetBrains Mono"
+      },
+      {
+        "kind": "font",
+        "family": "Archivo"
+      },
+      {
+        "kind": "font",
+        "family": "Inter"
+      }
+    ],
+    "diagnostics": []
+  },
+  "aol": {
+    "status": "ok",
+    "removed": [
+      {
+        "what": "selectors AOL doesn't support",
+        "count": 1
+      },
+      {
+        "what": "word-break (inline)",
+        "count": 3
+      },
+      {
+        "what": "overflow-wrap (inline)",
+        "count": 1
+      },
+      {
+        "what": "box-sizing (inline)",
+        "count": 84
+      },
+      {
+        "what": "<body>'s style and attributes",
+        "count": 1
+      }
+    ],
+    "missing": [],
+    "diagnostics": []
+  },
+  "aol.mac": {
+    "status": "incomplete",
+    "removed": [
+      {
+        "what": "selectors AOL doesn't support",
+        "count": 1
+      },
+      {
+        "what": "word-break (inline)",
+        "count": 3
+      },
+      {
+        "what": "overflow-wrap (inline)",
+        "count": 1
+      },
+      {
+        "what": "box-sizing (inline)",
+        "count": 84
+      },
+      {
+        "what": "<body>'s style and attributes",
+        "count": 1
+      }
+    ],
+    "missing": [
+      {
+        "kind": "font",
+        "family": "JetBrains Mono"
+      },
+      {
+        "kind": "font",
+        "family": "Archivo"
+      },
+      {
+        "kind": "font",
+        "family": "Inter"
+      }
+    ],
+    "diagnostics": []
+  },
+  "aol.dark": {
+    "status": "ok",
+    "removed": [
+      {
+        "what": "selectors AOL doesn't support",
+        "count": 1
+      },
+      {
+        "what": "word-break (inline)",
+        "count": 3
+      },
+      {
+        "what": "overflow-wrap (inline)",
+        "count": 1
+      },
+      {
+        "what": "box-sizing (inline)",
+        "count": 84
+      },
+      {
+        "what": "<body>'s style and attributes",
+        "count": 1
+      }
+    ],
+    "missing": [],
+    "diagnostics": []
+  },
+  "aol.mac.dark": {
+    "status": "incomplete",
+    "removed": [
+      {
+        "what": "selectors AOL doesn't support",
+        "count": 1
+      },
+      {
+        "what": "word-break (inline)",
+        "count": 3
+      },
+      {
+        "what": "overflow-wrap (inline)",
+        "count": 1
+      },
+      {
+        "what": "box-sizing (inline)",
+        "count": 84
+      },
+      {
+        "what": "<body>'s style and attributes",
+        "count": 1
+      }
+    ],
+    "missing": [
+      {
+        "kind": "font",
+        "family": "JetBrains Mono"
+      },
+      {
+        "kind": "font",
+        "family": "Archivo"
+      },
+      {
+        "kind": "font",
+        "family": "Inter"
+      }
+    ],
+    "diagnostics": []
+  },
+  "outlook-mac": {
+    "status": "ok",
+    "removed": [
+      {
+        "what": "selectors Outlook doesn't support",
+        "count": 1
+      },
+      {
+        "what": "word-break: break-word as overflow-wrap (Mail keeps words whole when sizing)",
+        "count": 1
+      }
+    ],
+    "missing": [],
+    "diagnostics": []
+  },
+  "outlook-mac.dark": {
+    "status": "ok",
+    "removed": [
+      {
+        "what": "selectors Outlook doesn't support",
+        "count": 1
+      },
+      {
+        "what": "word-break: break-word as overflow-wrap (Mail keeps words whole when sizing)",
+        "count": 1
+      },
+      {
+        "what": "colours moved for dark mode",
+        "count": 1
+      }
+    ],
+    "missing": [],
+    "diagnostics": []
+  }
+}

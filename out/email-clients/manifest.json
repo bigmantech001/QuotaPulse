@@ -1,0 +1,568 @@
+{
+  "checkedClients": [
+    {
+      "id": "outlook",
+      "name": "Classic Outlook"
+    },
+    {
+      "id": "outlook-com",
+      "name": "Outlook.com and new Outlook"
+    },
+    {
+      "id": "outlook-mac",
+      "name": "Outlook for Mac"
+    },
+    {
+      "id": "outlook-app",
+      "name": "Outlook app (iOS and Android)"
+    },
+    {
+      "id": "gmail",
+      "name": "Gmail"
+    },
+    {
+      "id": "gmail-app",
+      "name": "Gmail app"
+    },
+    {
+      "id": "gmail-app-other",
+      "name": "Gmail app, another account"
+    },
+    {
+      "id": "apple-mail",
+      "name": "Apple Mail"
+    },
+    {
+      "id": "yahoo",
+      "name": "Yahoo Mail"
+    },
+    {
+      "id": "aol",
+      "name": "AOL Mail"
+    },
+    {
+      "id": "samsung-email",
+      "name": "Samsung Email"
+    },
+    {
+      "id": "thunderbird",
+      "name": "Thunderbird"
+    },
+    {
+      "id": "protonmail",
+      "name": "Proton Mail"
+    },
+    {
+      "id": "fastmail",
+      "name": "Fastmail"
+    },
+    {
+      "id": "hey",
+      "name": "HEY"
+    },
+    {
+      "id": "gmx",
+      "name": "GMX"
+    },
+    {
+      "id": "web-de",
+      "name": "WEB.DE"
+    },
+    {
+      "id": "orange",
+      "name": "Orange"
+    },
+    {
+      "id": "sfr",
+      "name": "SFR"
+    },
+    {
+      "id": "laposte",
+      "name": "La Poste"
+    },
+    {
+      "id": "free-fr",
+      "name": "Free"
+    },
+    {
+      "id": "t-online-de",
+      "name": "T-Online"
+    },
+    {
+      "id": "mail-ru",
+      "name": "Mail.ru"
+    },
+    {
+      "id": "ionos",
+      "name": "IONOS (1&1)"
+    },
+    {
+      "id": "wp-pl",
+      "name": "WP Poczta"
+    },
+    {
+      "id": "rainloop",
+      "name": "RainLoop"
+    }
+  ],
+  "previews": [
+    {
+      "id": "outlook",
+      "client": "outlook",
+      "model": "outlook",
+      "variant": "desktop",
+      "dark": false,
+      "width": 820,
+      "filename": "outlook.html",
+      "approximate": true
+    },
+    {
+      "id": "outlook-com",
+      "client": "outlook-com",
+      "model": "outlook-com",
+      "variant": "desktop",
+      "dark": false,
+      "width": 820,
+      "filename": "outlook-com.html",
+      "approximate": false,
+      "computer": "windows"
+    },
+    {
+      "id": "outlook-com.mac",
+      "client": "outlook-com",
+      "model": "outlook-com",
+      "variant": "desktop",
+      "dark": false,
+      "width": 820,
+      "filename": "outlook-com.mac.html",
+      "approximate": false,
+      "computer": "mac"
+    },
+    {
+      "id": "gmail",
+      "client": "gmail",
+      "model": "gmail",
+      "variant": "desktop",
+      "dark": false,
+      "width": 820,
+      "filename": "gmail.html",
+      "approximate": false,
+      "computer": "windows"
+    },
+    {
+      "id": "gmail.mac",
+      "client": "gmail",
+      "model": "gmail",
+      "variant": "desktop",
+      "dark": false,
+      "width": 820,
+      "filename": "gmail.mac.html",
+      "approximate": false,
+      "computer": "mac"
+    },
+    {
+      "id": "gmail-app",
+      "client": "gmail-app",
+      "model": "gmail-app",
+      "variant": "phone",
+      "dark": false,
+      "width": 380,
+      "filename": "gmail-app.html",
+      "approximate": true
+    },
+    {
+      "id": "gmail-app.iphone",
+      "client": "gmail-app",
+      "model": "gmail-app-ios",
+      "variant": "phone",
+      "dark": false,
+      "width": 345,
+      "filename": "gmail-app.iphone.html",
+      "approximate": true
+    },
+    {
+      "id": "gmail-app-other",
+      "client": "gmail-app-other",
+      "model": "gmail-app-other",
+      "variant": "phone",
+      "dark": false,
+      "width": 380,
+      "filename": "gmail-app-other.html",
+      "approximate": true
+    },
+    {
+      "id": "apple-mail",
+      "client": "apple-mail",
+      "model": "apple-mail",
+      "variant": "desktop",
+      "dark": false,
+      "width": 820,
+      "filename": "apple-mail.html",
+      "approximate": false
+    },
+    {
+      "id": "apple-mail.iphone",
+      "client": "apple-mail",
+      "model": "apple-mail-ios",
+      "variant": "phone",
+      "dark": false,
+      "width": 393,
+      "filename": "apple-mail.iphone.html",
+      "approximate": false
+    },
+    {
+      "id": "apple-mail.dark",
+      "client": "apple-mail",
+      "model": "apple-mail",
+      "variant": "desktop",
+      "dark": true,
+      "width": 820,
+      "filename": "apple-mail.dark.html",
+      "approximate": false
+    },
+    {
+      "id": "apple-mail.iphone.dark",
+      "client": "apple-mail",
+      "model": "apple-mail-ios",
+      "variant": "phone",
+      "dark": true,
+      "width": 393,
+      "filename": "apple-mail.iphone.dark.html",
+      "approximate": false
+    },
+    {
+      "id": "yahoo",
+      "client": "yahoo",
+      "model": "yahoo",
+      "variant": "desktop",
+      "dark": false,
+      "width": 758,
+      "filename": "yahoo.html",
+      "approximate": false,
+      "computer": "windows"
+    },
+    {
+      "id": "yahoo.mac",
+      "client": "yahoo",
+      "model": "yahoo",
+      "variant": "desktop",
+      "dark": false,
+      "width": 758,
+      "filename": "yahoo.mac.html",
+      "approximate": false,
+      "computer": "mac"
+    },
+    {
+      "id": "yahoo.dark",
+      "client": "yahoo",
+      "model": "yahoo",
+      "variant": "desktop",
+      "dark": true,
+      "width": 758,
+      "filename": "yahoo.dark.html",
+      "approximate": false,
+      "computer": "windows"
+    },
+    {
+      "id": "yahoo.mac.dark",
+      "client": "yahoo",
+      "model": "yahoo",
+      "variant": "desktop",
+      "dark": true,
+      "width": 758,
+      "filename": "yahoo.mac.dark.html",
+      "approximate": false,
+      "computer": "mac"
+    },
+    {
+      "id": "aol",
+      "client": "aol",
+      "model": "aol",
+      "variant": "desktop",
+      "dark": false,
+      "width": 869,
+      "filename": "aol.html",
+      "approximate": true,
+      "computer": "windows"
+    },
+    {
+      "id": "aol.mac",
+      "client": "aol",
+      "model": "aol",
+      "variant": "desktop",
+      "dark": false,
+      "width": 869,
+      "filename": "aol.mac.html",
+      "approximate": true,
+      "computer": "mac"
+    },
+    {
+      "id": "aol.dark",
+      "client": "aol",
+      "model": "aol",
+      "variant": "desktop",
+      "dark": true,
+      "width": 869,
+      "filename": "aol.dark.html",
+      "approximate": true,
+      "computer": "windows"
+    },
+    {
+      "id": "aol.mac.dark",
+      "client": "aol",
+      "model": "aol",
+      "variant": "desktop",
+      "dark": true,
+      "width": 869,
+      "filename": "aol.mac.dark.html",
+      "approximate": true,
+      "computer": "mac"
+    },
+    {
+      "id": "outlook-mac",
+      "client": "outlook-mac",
+      "model": "outlook-mac",
+      "variant": "desktop",
+      "dark": false,
+      "width": 820,
+      "filename": "outlook-mac.html",
+      "approximate": true
+    },
+    {
+      "id": "outlook-mac.dark",
+      "client": "outlook-mac",
+      "model": "outlook-mac",
+      "variant": "desktop",
+      "dark": true,
+      "width": 820,
+      "filename": "outlook-mac.dark.html",
+      "approximate": true
+    }
+  ],
+  "skipped": [
+    {
+      "client": "outlook",
+      "dark": true,
+      "reason": "Classic Outlook's dark mode isn't measured"
+    },
+    {
+      "client": "outlook-com",
+      "dark": true,
+      "reason": "Outlook.com and new Outlook's dark mode isn't measured"
+    },
+    {
+      "client": "gmail",
+      "dark": true,
+      "reason": "Gmail's dark mode isn't measured"
+    },
+    {
+      "client": "gmail-app",
+      "dark": true,
+      "reason": "Gmail app's dark mode isn't measured"
+    },
+    {
+      "client": "gmail-app-other",
+      "dark": true,
+      "reason": "Gmail app, another account's dark mode isn't measured"
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "email/degraded",
+      "severity": "info",
+      "message": "lang: \"en\" on this Email in some email clients: no language: the client removes it, and a screen reader reads the email in its own",
+      "path": "root.props.lang",
+      "clients": [
+        "hey",
+        "gmx",
+        "web-de",
+        "orange",
+        "ionos"
+      ]
+    },
+    {
+      "code": "email/outlook-degraded",
+      "severity": "info",
+      "message": "borderRadius on this Button in classic Outlook: square corners",
+      "path": "root.children[0].children[2].children[5].children[0].children[0].style.borderRadius",
+      "clients": [
+        "outlook"
+      ]
+    },
+    {
+      "code": "email/degraded",
+      "severity": "info",
+      "message": "borderRadius on this Button in some email clients: square corners",
+      "path": "root.children[0].children[2].children[5].children[0].children[0].style.borderRadius",
+      "clients": [
+        "gmx",
+        "web-de",
+        "orange"
+      ]
+    },
+    {
+      "code": "email/outlook-degraded",
+      "severity": "info",
+      "message": "borderRadius on this Button in classic Outlook: square corners",
+      "path": "root.children[0].children[2].children[5].children[1].children[0].style.borderRadius",
+      "clients": [
+        "outlook"
+      ]
+    },
+    {
+      "code": "email/degraded",
+      "severity": "info",
+      "message": "borderRadius on this Button in some email clients: square corners",
+      "path": "root.children[0].children[2].children[5].children[1].children[0].style.borderRadius",
+      "clients": [
+        "gmx",
+        "web-de",
+        "orange"
+      ]
+    },
+    {
+      "code": "email/outlook-degraded",
+      "severity": "info",
+      "message": "letterSpacing on this Text in classic Outlook: normal spacing: Word keeps letter spacing but doesn't draw it",
+      "path": "root.children[0].children[0].children[0].children[0].children[0].style.letterSpacing",
+      "clients": [
+        "outlook"
+      ]
+    },
+    {
+      "code": "email/outlook-degraded",
+      "severity": "info",
+      "message": "letterSpacing on this Text in classic Outlook: normal spacing: Word keeps letter spacing but doesn't draw it",
+      "path": "root.children[0].children[0].children[0].children[0].children[1].style.letterSpacing",
+      "clients": [
+        "outlook"
+      ]
+    },
+    {
+      "code": "email/outlook-degraded",
+      "severity": "info",
+      "message": "letterSpacing on this Text in classic Outlook: normal spacing: Word keeps letter spacing but doesn't draw it",
+      "path": "root.children[0].children[0].children[0].children[1].children[0].style.letterSpacing",
+      "clients": [
+        "outlook"
+      ]
+    },
+    {
+      "code": "email/outlook-degraded",
+      "severity": "info",
+      "message": "letterSpacing on this Text in classic Outlook: normal spacing: Word keeps letter spacing but doesn't draw it",
+      "path": "root.children[0].children[1].children[0].children[0].children[0].style.letterSpacing",
+      "clients": [
+        "outlook"
+      ]
+    },
+    {
+      "code": "email/outlook-degraded",
+      "severity": "info",
+      "message": "letterSpacing on this Text in classic Outlook: normal spacing: Word keeps letter spacing but doesn't draw it",
+      "path": "root.children[0].children[1].children[0].children[1].children[0].style.letterSpacing",
+      "clients": [
+        "outlook"
+      ]
+    },
+    {
+      "code": "email/outlook-degraded",
+      "severity": "info",
+      "message": "letterSpacing on this Text in classic Outlook: normal spacing: Word keeps letter spacing but doesn't draw it",
+      "path": "root.children[0].children[2].children[0].children[0].children[0].children[0].style.letterSpacing",
+      "clients": [
+        "outlook"
+      ]
+    },
+    {
+      "code": "email/outlook-degraded",
+      "severity": "info",
+      "message": "letterSpacing on this Text in classic Outlook: normal spacing: Word keeps letter spacing but doesn't draw it",
+      "path": "root.children[0].children[2].children[0].children[0].children[1].children[0].style.letterSpacing",
+      "clients": [
+        "outlook"
+      ]
+    },
+    {
+      "code": "email/outlook-degraded",
+      "severity": "info",
+      "message": "letterSpacing on this Text in classic Outlook: normal spacing: Word keeps letter spacing but doesn't draw it",
+      "path": "root.children[0].children[2].children[2].children[0].children[0].children[0].style.letterSpacing",
+      "clients": [
+        "outlook"
+      ]
+    },
+    {
+      "code": "email/outlook-degraded",
+      "severity": "info",
+      "message": "letterSpacing on this Text in classic Outlook: normal spacing: Word keeps letter spacing but doesn't draw it",
+      "path": "root.children[0].children[2].children[2].children[1].children[0].children[0].style.letterSpacing",
+      "clients": [
+        "outlook"
+      ]
+    },
+    {
+      "code": "email/outlook-degraded",
+      "severity": "info",
+      "message": "letterSpacing on this Text in classic Outlook: normal spacing: Word keeps letter spacing but doesn't draw it",
+      "path": "root.children[0].children[2].children[2].children[2].children[0].children[0].style.letterSpacing",
+      "clients": [
+        "outlook"
+      ]
+    },
+    {
+      "code": "email/outlook-degraded",
+      "severity": "info",
+      "message": "letterSpacing on this Button in classic Outlook: normal spacing: Word keeps letter spacing but doesn't draw it",
+      "path": "root.children[0].children[2].children[5].children[0].children[0].style.letterSpacing",
+      "clients": [
+        "outlook"
+      ]
+    },
+    {
+      "code": "email/outlook-degraded",
+      "severity": "info",
+      "message": "letterSpacing on this Button in classic Outlook: normal spacing: Word keeps letter spacing but doesn't draw it",
+      "path": "root.children[0].children[2].children[5].children[1].children[0].style.letterSpacing",
+      "clients": [
+        "outlook"
+      ]
+    },
+    {
+      "code": "email/outlook-degraded",
+      "severity": "info",
+      "message": "letterSpacing on this Text in classic Outlook: normal spacing: Word keeps letter spacing but doesn't draw it",
+      "path": "root.children[0].children[3].children[0].children[0].children[0].children[0].style.letterSpacing",
+      "clients": [
+        "outlook"
+      ]
+    },
+    {
+      "code": "email/outlook-degraded",
+      "severity": "info",
+      "message": "letterSpacing on this Text in classic Outlook: normal spacing: Word keeps letter spacing but doesn't draw it",
+      "path": "root.children[0].children[3].children[0].children[0].children[1].children[0].style.letterSpacing",
+      "clients": [
+        "outlook"
+      ]
+    },
+    {
+      "code": "email/outlook-degraded",
+      "severity": "info",
+      "message": "letterSpacing on this Text in classic Outlook: normal spacing: Word keeps letter spacing but doesn't draw it",
+      "path": "root.children[0].children[4].children[0].children[0].children[0].children[0].style.letterSpacing",
+      "clients": [
+        "outlook"
+      ]
+    },
+    {
+      "code": "email/outlook-degraded",
+      "severity": "info",
+      "message": "letterSpacing on this Text in classic Outlook: normal spacing: Word keeps letter spacing but doesn't draw it",
+      "path": "root.children[0].children[4].children[0].children[0].children[1].children[0].style.letterSpacing",
+      "clients": [
+        "outlook"
+      ]
+    }
+  ]
+}
