@@ -11,7 +11,8 @@
  * Needs Google Chrome (Playwright's `chrome` channel) and network access for the previews' stand-in fonts.
  */
 import { chromium, type BrowserContext } from "playwright";
-import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { writeCompatibilityReport, type PreviewFindings, type PreviewManifest } from "./compat-report";
@@ -53,6 +54,8 @@ const BASE_CSS = `
 
 async function main() {
   await mkdir(shotsDir, { recursive: true });
+  // Intermediate captures go to a temp folder, so docs/screenshots/ only ever holds the finished images.
+  const work = await mkdtemp(join(tmpdir(), "quotapulse-shots-"));
   const browser = await chromium.launch({ channel: "chrome" });
   const ctx = await browser.newContext({ deviceScaleFactor: 2 });
 
@@ -67,7 +70,7 @@ async function main() {
   const cols: string[] = [];
   for (const [id, sc] of Object.entries(SCENARIOS)) {
     const dir = scenarioDir(id);
-    const emailTop = join(shotsDir, `_email-top-${id}.png`);
+    const emailTop = join(work, `email-top-${id}.png`);
     await shoot(ctx, join(dir, "quota-threshold-email.html"), 680, emailTop, 1060);
     const snap = JSON.parse(await readFile(join(dir, "snapshot.json"), "utf8"));
     cols.push(`<div class="col">
@@ -117,7 +120,7 @@ async function main() {
     };
     const frame = await page.$("iframe");
     const box = await frame!.boundingBox();
-    const shot = join(shotsDir, `_client-${p.id}.png`);
+    const shot = join(work, `client-${p.id}.png`);
     await page.screenshot({ path: shot, clip: { x: box!.x, y: box!.y, width: box!.width, height: Math.min(TILE_H, box!.height) } });
     await page.close();
     tiles.push(`<div class="tile" style="width:${Math.round(p.width * SCALE)}px">
@@ -201,6 +204,7 @@ async function main() {
   console.log("wrote docs/screenshots/hero-composite.png");
 
   await browser.close();
+  await rm(work, { recursive: true, force: true });
 }
 
 await main();
