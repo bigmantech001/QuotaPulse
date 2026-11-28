@@ -12,16 +12,32 @@ import {
 } from "@hyper-elements/react";
 import { renderPdf } from "@hyper-elements/react/pdf";
 import { renderImage } from "@hyper-elements/react/image";
-import { emailClients, renderInEmailClients } from "@hyper-elements/email-clients";
+import {
+  EMAIL_CLIENTS,
+  PREVIEW_CLIENTS,
+  emailClients,
+  renderInEmailClients,
+  type EmailClient,
+} from "@hyper-elements/email-clients";
 
 import QuotaThresholdAlertEmail from "./email";
 import FinOpsUsagePortalPage from "./page";
 import CfoFinOpsStatementDocument from "./document";
 import SlackFinOpsSpikeCanvas from "./canvas";
 import SpendAlertTemplate from "./template";
+import { FINOPS_SNAPSHOT } from "./data";
+import { DEFAULT_SCENARIO } from "./scenarios";
+import { alertCopy } from "./copy";
+import { readFindings, writeCompatibilityReport, type PreviewManifest } from "./compat-report";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const outDir = join(root, "out");
+const scenarioId = FINOPS_SNAPSHOT.scenarioId;
+const isDefault = scenarioId === DEFAULT_SCENARIO;
+// The default (breach) scenario renders into out/; the others into out/scenarios/<id>/.
+const outDir = isDefault ? join(root, "out") : join(root, "out", "scenarios", scenarioId);
+const rel = (f: string) => (isDefault ? `out/${f}` : `out/scenarios/${scenarioId}/${f}`);
+/** Every email client the checks know (26), not only the default 11. */
+const ALL_CLIENTS = Object.keys(EMAIL_CLIENTS) as EmailClient[];
 
 const fontFile = (name: string) => readFile(join(root, "assets", "fonts", name));
 
@@ -72,9 +88,10 @@ async function step<T>(label: string, fn: () => Promise<T>): Promise<T | null> {
 }
 
 async function main() {
-  await mkdir(join(outDir, "email-clients"), { recursive: true });
+  await mkdir(isDefault ? join(outDir, "email-clients") : outDir, { recursive: true });
+  console.log(`=== QUOTAPULSE BUILD · scenario "${scenarioId}" (${FINOPS_SNAPSHOT.severity}) -> ${rel("")} ===`);
   const fonts = await loadFonts();
-  const plugin = await emailClients();
+  const plugin = await emailClients({ clients: ALL_CLIENTS });
 
   const email = <QuotaThresholdAlertEmail />;
   const page = <FinOpsUsagePortalPage />;
@@ -87,7 +104,15 @@ async function main() {
   report("validate page", validate(page).diagnostics);
   report("validate document", validate(doc).diagnostics);
   report("validate canvas", validate(canvas).diagnostics);
-  report("validate brand template (quotapulse.SpendAlert)", validate(brandTemplateEl).diagnostics);
+  // The template's own check: its fields, slot rules, link domains and required lint rules.
+  report("check brand template (quotapulse.SpendAlert)", SpendAlertTemplate.check(SpendAlertTemplate.example).diagnostics);
+
+  // ——— Computed snapshot, for agents and the README ———
+  const { url: _url, ...snapshotJson } = FINOPS_SNAPSHOT;
+  await writeFile(
+    join(outDir, "snapshot.json"),
+    JSON.stringify({ ...snapshotJson, copy: alertCopy() }, null, 2) + "\n"
+  );
 
   // ——— 2. Save text outlines for AI agent inspection ———
   await writeFile(join(outDir, "quota-threshold-email.outline.txt"), outline(email));
@@ -99,7 +124,7 @@ async function main() {
     report("render email", emailOut.diagnostics);
     await writeFile(join(outDir, "quota-threshold-email.html"), emailOut.html);
     await writeFile(join(outDir, "quota-threshold-email.txt"), emailOut.text ?? "");
-    console.log(`wrote out/quota-threshold-email.html (${emailOut.html.length} bytes)`);
+    console.log(`wrote ${rel("")}quota-threshold-email.html (${emailOut.html.length} bytes)`);
   }
 
   // ——— 4. Render Brand Template → HTML ———
@@ -107,7 +132,7 @@ async function main() {
   if (tplOut) {
     report("render brand template", tplOut.diagnostics);
     await writeFile(join(outDir, "brand-template-alert.html"), tplOut.html);
-    console.log(`wrote out/brand-template-alert.html (${tplOut.html.length} bytes)`);
+    console.log(`wrote ${rel("")}brand-template-alert.html (${tplOut.html.length} bytes)`);
   }
 
   // ——— 5. Render Page → Responsive Web HTML ———
@@ -116,7 +141,7 @@ async function main() {
     report("render page", pageOut.diagnostics);
     await writeFile(join(outDir, "finops-usage-portal.html"), pageOut.html);
     await writeFile(join(outDir, "finops-usage-portal.txt"), pageOut.text ?? "");
-    console.log(`wrote out/finops-usage-portal.html (${pageOut.html.length} bytes)`);
+    console.log(`wrote ${rel("")}finops-usage-portal.html (${pageOut.html.length} bytes)`);
   }
 
   // ——— 6. Render Document → Print HTML + 2-Page A4 PDF ———
@@ -124,13 +149,13 @@ async function main() {
   if (docOut) {
     report("render document (print html)", docOut.diagnostics);
     await writeFile(join(outDir, "cfo-finops-statement.html"), docOut.html);
-    console.log(`wrote out/cfo-finops-statement.html (${docOut.html.length} bytes)`);
+    console.log(`wrote ${rel("")}cfo-finops-statement.html (${docOut.html.length} bytes)`);
   }
   const pdfOut = await step("renderPdf document", () => renderPdf(doc, { fonts }));
   if (pdfOut) {
     report("renderPdf document", pdfOut.diagnostics);
     await writeFile(join(outDir, "cfo-finops-statement.pdf"), pdfOut.pdf);
-    console.log(`wrote out/cfo-finops-statement.pdf (${pdfOut.pdf.length} bytes)`);
+    console.log(`wrote ${rel("")}cfo-finops-statement.pdf (${pdfOut.pdf.length} bytes)`);
   }
 
   // ——— 7. Render Canvas → PNG + SVG ———
@@ -141,7 +166,7 @@ async function main() {
     report("renderImage canvas (png)", pngOut.diagnostics);
     await writeFile(join(outDir, "slack-finops-spike-card.png"), pngOut.image);
     console.log(
-      `wrote out/slack-finops-spike-card.png (${pngOut.width}x${pngOut.height}, ${pngOut.image.length} bytes)`
+      `wrote ${rel("")}slack-finops-spike-card.png (${pngOut.width}x${pngOut.height}, ${pngOut.image.length} bytes)`
     );
   }
   const svgOut = await step("renderImage canvas (svg)", () =>
@@ -150,22 +175,41 @@ async function main() {
   if (svgOut) {
     report("renderImage canvas (svg)", svgOut.diagnostics);
     await writeFile(join(outDir, "slack-finops-spike-card.svg"), svgOut.image);
-    console.log(`wrote out/slack-finops-spike-card.svg (${svgOut.image.length} bytes)`);
+    console.log(`wrote ${rel("")}slack-finops-spike-card.svg (${svgOut.image.length} bytes)`);
   }
 
-  // ——— 8. Render Local Email Client Previews (Outlook, Gmail, Apple Mail, iPhone) ———
-  const previews = await step("renderInEmailClients", () =>
-    renderInEmailClients(email, { plugins: [plugin] })
-  );
-  if (previews) {
-    report("email-client previews", previews.diagnostics);
-    for (const p of previews.previews) {
-      await writeFile(join(outDir, "email-clients", p.filename), p.html);
-      console.log("wrote out/email-clients/" + p.filename);
+  // ——— 8. Every email client preview the models can draw, light and dark (default scenario only: ~700 KB each) ———
+  if (isDefault) {
+    const previews = await step("renderInEmailClients", () =>
+      renderInEmailClients(email, { plugins: [plugin], emailClients: [...PREVIEW_CLIENTS], dark: true })
+    );
+    if (previews) {
+      report("email-client previews", previews.diagnostics);
+      for (const p of previews.previews) {
+        await writeFile(join(outDir, "email-clients", p.filename), p.html);
+      }
+      console.log(`wrote ${previews.previews.length} previews to ${rel("email-clients/")}`);
+      const manifest: PreviewManifest = {
+        checkedClients: ALL_CLIENTS.map((id) => ({ id, name: EMAIL_CLIENTS[id].name })),
+        previews: previews.previews.map(({ html: _html, ...meta }) => meta),
+        skipped: previews.skipped,
+        diagnostics: previews.diagnostics.map((d) => ({
+          code: d.code,
+          severity: d.severity,
+          message: d.message,
+          path: (d as { path?: unknown }).path,
+          clients: (d as { clients?: string[] }).clients,
+          fix: (d as { fix?: string }).fix,
+        })),
+      };
+      await writeFile(join(outDir, "email-clients", "manifest.json"), JSON.stringify(manifest, null, 2) + "\n");
+      // Keeps the browser findings from the last `npm run screenshots` (findings.json), so a rebuild doesn't drop them.
+      await writeCompatibilityReport(join(outDir, "email-clients"), manifest, await readFindings(join(outDir, "email-clients")));
+      console.log("wrote " + rel("email-clients/COMPATIBILITY.md"));
     }
   }
 
-  console.log(`\n=== QUOTAPULSE BUILD COMPLETE: ${totalErrors} errors, ${totalWarnings} warnings ===`);
+  console.log(`\n=== QUOTAPULSE BUILD COMPLETE (${scenarioId}): ${totalErrors} errors, ${totalWarnings} warnings ===`);
   if (totalErrors > 0) process.exitCode = 1;
 }
 
