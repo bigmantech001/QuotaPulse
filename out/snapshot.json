@@ -1,0 +1,647 @@
+{
+  "scenarioId": "breach",
+  "scenarioLabel": "Hard-cap breach",
+  "alertId": "FIN-2026-8841",
+  "triggeredAtUtc": "2026-11-19T22:15:00Z",
+  "workspace": {
+    "id": "ws_prod_vanguard_09",
+    "organization": "VANGUARD AI LABS INC.",
+    "tier": "ENTERPRISE COMMITTED · ANNUAL",
+    "primaryRegion": "us-east-1 (N. Virginia)",
+    "billingCycleLabel": "01 NOV 2026 TO 30 NOV 2026",
+    "currentDay": 19,
+    "totalDaysInCycle": 30,
+    "monthlyCapUsd": 50000,
+    "softAlertThresholdPct": 85,
+    "slaTargetPct": 99.95,
+    "slaActualPct": 99.92,
+    "slaCreditRatePct": 5,
+    "taxLabel": "VAT",
+    "taxRatePct": 8.1,
+    "cacheDiscountPct": 90,
+    "appBaseUrl": "https://vanguard.quotapulse.example"
+  },
+  "severity": "critical",
+  "computedDaily": [
+    {
+      "day": 1,
+      "dateLabel": "Nov 01",
+      "spend": {
+        "CC-101": 650,
+        "CC-204": 295,
+        "CC-302": 180,
+        "CC-409": 125
+      },
+      "totalUsd": 1250,
+      "cumulativeUsd": 1250,
+      "zScore": -1.64,
+      "isAnomaly": false
+    },
+    {
+      "day": 2,
+      "dateLabel": "Nov 02",
+      "spend": {
+        "CC-101": 830,
+        "CC-204": 380,
+        "CC-302": 220,
+        "CC-409": 135
+      },
+      "totalUsd": 1565,
+      "cumulativeUsd": 2815,
+      "zScore": 0.96,
+      "isAnomaly": false
+    },
+    {
+      "day": 3,
+      "dateLabel": "Nov 03",
+      "spend": {
+        "CC-101": 815,
+        "CC-204": 345,
+        "CC-302": 215,
+        "CC-409": 145
+      },
+      "totalUsd": 1520,
+      "cumulativeUsd": 4335,
+      "zScore": 0.59,
+      "isAnomaly": false
+    },
+    {
+      "day": 4,
+      "dateLabel": "Nov 04",
+      "spend": {
+        "CC-101": 785,
+        "CC-204": 365,
+        "CC-302": 230,
+        "CC-409": 140
+      },
+      "totalUsd": 1520,
+      "cumulativeUsd": 5855,
+      "zScore": 0.59,
+      "isAnomaly": false
+    },
+    {
+      "day": 5,
+      "dateLabel": "Nov 05",
+      "spend": {
+        "CC-101": 840,
+        "CC-204": 370,
+        "CC-302": 205,
+        "CC-409": 135
+      },
+      "totalUsd": 1550,
+      "cumulativeUsd": 7405,
+      "zScore": 0.84,
+      "isAnomaly": false
+    },
+    {
+      "day": 6,
+      "dateLabel": "Nov 06",
+      "spend": {
+        "CC-101": 770,
+        "CC-204": 355,
+        "CC-302": 220,
+        "CC-409": 145
+      },
+      "totalUsd": 1490,
+      "cumulativeUsd": 8895,
+      "zScore": 0.35,
+      "isAnomaly": false
+    },
+    {
+      "day": 7,
+      "dateLabel": "Nov 07",
+      "spend": {
+        "CC-101": 680,
+        "CC-204": 320,
+        "CC-302": 180,
+        "CC-409": 120
+      },
+      "totalUsd": 1300,
+      "cumulativeUsd": 10195,
+      "zScore": -1.22,
+      "isAnomaly": false
+    },
+    {
+      "day": 8,
+      "dateLabel": "Nov 08",
+      "spend": {
+        "CC-101": 690,
+        "CC-204": 285,
+        "CC-302": 175,
+        "CC-409": 115
+      },
+      "totalUsd": 1265,
+      "cumulativeUsd": 11460,
+      "zScore": -1.51,
+      "isAnomaly": false
+    },
+    {
+      "day": 9,
+      "dateLabel": "Nov 09",
+      "spend": {
+        "CC-101": 790,
+        "CC-204": 365,
+        "CC-302": 225,
+        "CC-409": 145
+      },
+      "totalUsd": 1525,
+      "cumulativeUsd": 12985,
+      "zScore": 0.63,
+      "isAnomaly": false
+    },
+    {
+      "day": 10,
+      "dateLabel": "Nov 10",
+      "spend": {
+        "CC-101": 850,
+        "CC-204": 360,
+        "CC-302": 215,
+        "CC-409": 140
+      },
+      "totalUsd": 1565,
+      "cumulativeUsd": 14550,
+      "zScore": 0.96,
+      "isAnomaly": false
+    },
+    {
+      "day": 11,
+      "dateLabel": "Nov 11",
+      "spend": {
+        "CC-101": 760,
+        "CC-204": 350,
+        "CC-302": 210,
+        "CC-409": 140
+      },
+      "totalUsd": 1460,
+      "cumulativeUsd": 16010,
+      "zScore": 0.1,
+      "isAnomaly": false
+    },
+    {
+      "day": 12,
+      "dateLabel": "Nov 12",
+      "spend": {
+        "CC-101": 815,
+        "CC-204": 375,
+        "CC-302": 220,
+        "CC-409": 145
+      },
+      "totalUsd": 1555,
+      "cumulativeUsd": 17565,
+      "zScore": 0.88,
+      "isAnomaly": false
+    },
+    {
+      "day": 13,
+      "dateLabel": "Nov 13",
+      "spend": {
+        "CC-101": 800,
+        "CC-204": 365,
+        "CC-302": 215,
+        "CC-409": 140
+      },
+      "totalUsd": 1520,
+      "cumulativeUsd": 19085,
+      "zScore": 0.59,
+      "isAnomaly": false
+    },
+    {
+      "day": 14,
+      "dateLabel": "Nov 14",
+      "spend": {
+        "CC-101": 650,
+        "CC-204": 295,
+        "CC-302": 180,
+        "CC-409": 115
+      },
+      "totalUsd": 1240,
+      "cumulativeUsd": 20325,
+      "zScore": -1.72,
+      "isAnomaly": false
+    },
+    {
+      "day": 15,
+      "dateLabel": "Nov 15",
+      "spend": {
+        "CC-101": 700,
+        "CC-204": 310,
+        "CC-302": 185,
+        "CC-409": 120
+      },
+      "totalUsd": 1315,
+      "cumulativeUsd": 21640,
+      "zScore": -1.1,
+      "isAnomaly": false
+    },
+    {
+      "day": 16,
+      "dateLabel": "Nov 16",
+      "spend": {
+        "CC-101": 810,
+        "CC-204": 360,
+        "CC-302": 215,
+        "CC-409": 145
+      },
+      "totalUsd": 1530,
+      "cumulativeUsd": 23170,
+      "zScore": 0.68,
+      "isAnomaly": false
+    },
+    {
+      "day": 17,
+      "dateLabel": "Nov 17",
+      "spend": {
+        "CC-101": 785,
+        "CC-204": 4900,
+        "CC-302": 210,
+        "CC-409": 135
+      },
+      "totalUsd": 6030,
+      "cumulativeUsd": 29200,
+      "zScore": 37.82,
+      "isAnomaly": true
+    },
+    {
+      "day": 18,
+      "dateLabel": "Nov 18",
+      "spend": {
+        "CC-101": 825,
+        "CC-204": 6075,
+        "CC-302": 225,
+        "CC-409": 145
+      },
+      "totalUsd": 7270,
+      "cumulativeUsd": 36470,
+      "zScore": 48.05,
+      "isAnomaly": true
+    },
+    {
+      "day": 19,
+      "dateLabel": "Nov 19",
+      "spend": {
+        "CC-101": 800,
+        "CC-204": 7250,
+        "CC-302": 220,
+        "CC-409": 135
+      },
+      "totalUsd": 8405,
+      "cumulativeUsd": 44875,
+      "zScore": 57.42,
+      "isAnomaly": true
+    }
+  ],
+  "computedModels": [
+    {
+      "modelId": "claude-4-opus-202608",
+      "provider": "Anthropic Direct",
+      "workloadType": "LLM INFERENCE",
+      "region": "us-east-1",
+      "inputTokensM": 1280.4,
+      "cachedTokensM": 380,
+      "outputTokensM": 318.6,
+      "inputUsdPerM": 15,
+      "grossCostUsd": 24425,
+      "cacheSavingsUsd": 5130,
+      "netCostUsd": 19295,
+      "cacheHitPct": 29.7,
+      "sharePct": 43
+    },
+    {
+      "modelId": "H100-80GB-SXM5 (8x Node)",
+      "provider": "QuotaPulse Dedicated GPU",
+      "workloadType": "GPU CLUSTER",
+      "region": "us-east-1",
+      "inputTokensM": 0,
+      "cachedTokensM": 0,
+      "outputTokensM": 0,
+      "gpuHours": 3460,
+      "inputUsdPerM": 0,
+      "grossCostUsd": 13465,
+      "cacheSavingsUsd": 0,
+      "netCostUsd": 13465,
+      "cacheHitPct": 0,
+      "sharePct": 30
+    },
+    {
+      "modelId": "gpt-5-turbo-preview",
+      "provider": "OpenAI Enterprise",
+      "workloadType": "LLM INFERENCE",
+      "region": "us-east-1",
+      "inputTokensM": 1840,
+      "cachedTokensM": 1200,
+      "outputTokensM": 420.5,
+      "inputUsdPerM": 2.5,
+      "grossCostUsd": 10330,
+      "cacheSavingsUsd": 2700,
+      "netCostUsd": 7630,
+      "cacheHitPct": 65.2,
+      "sharePct": 17
+    },
+    {
+      "modelId": "claude-4-sonnet-fast",
+      "provider": "Anthropic Direct",
+      "workloadType": "LLM INFERENCE",
+      "region": "eu-central-1",
+      "inputTokensM": 2190,
+      "cachedTokensM": 1580,
+      "outputTokensM": 510,
+      "inputUsdPerM": 1,
+      "grossCostUsd": 5012,
+      "cacheSavingsUsd": 1422,
+      "netCostUsd": 3590,
+      "cacheHitPct": 72.1,
+      "sharePct": 8
+    },
+    {
+      "modelId": "text-embedding-v4-large",
+      "provider": "OpenAI Enterprise",
+      "workloadType": "EMBEDDINGS",
+      "region": "us-east-1",
+      "inputTokensM": 8420,
+      "cachedTokensM": 0,
+      "outputTokensM": 0,
+      "inputUsdPerM": 0.13,
+      "grossCostUsd": 895,
+      "cacheSavingsUsd": 0,
+      "netCostUsd": 895,
+      "cacheHitPct": 0,
+      "sharePct": 2
+    }
+  ],
+  "costCenters": [
+    {
+      "code": "CC-101",
+      "department": "Core Product Inference",
+      "lead": "S. Kovács",
+      "budgetCapUsd": 24000,
+      "actualSpendUsd": 14645,
+      "spend72hUsd": 2410,
+      "baselineDailyUsd": 764.6875,
+      "trailingDailyUsd": 803.3333333333334,
+      "trailingZScore": 0.53,
+      "utilizationPct": 61,
+      "shareOfTotalPct": 32.6
+    },
+    {
+      "code": "CC-204",
+      "department": "Autonomous Eval Pipeline",
+      "lead": "M. Chen",
+      "budgetCapUsd": 12000,
+      "actualSpendUsd": 23720,
+      "spend72hUsd": 18225,
+      "baselineDailyUsd": 343.4375,
+      "trailingDailyUsd": 6075,
+      "trailingZScore": 226.05,
+      "utilizationPct": 197.7,
+      "shareOfTotalPct": 52.9
+    },
+    {
+      "code": "CC-302",
+      "department": "Customer Support Copilot",
+      "lead": "L. Okafor",
+      "budgetCapUsd": 8000,
+      "actualSpendUsd": 3945,
+      "spend72hUsd": 655,
+      "baselineDailyUsd": 205.625,
+      "trailingDailyUsd": 218.33333333333334,
+      "trailingZScore": 0.79,
+      "utilizationPct": 49.3,
+      "shareOfTotalPct": 8.8
+    },
+    {
+      "code": "CC-409",
+      "department": "Applied AI R&D Sandbox",
+      "lead": "D. Lindqvist",
+      "budgetCapUsd": 6000,
+      "actualSpendUsd": 2565,
+      "spend72hUsd": 415,
+      "baselineDailyUsd": 134.375,
+      "trailingDailyUsd": 138.33333333333334,
+      "trailingZScore": 0.06,
+      "utilizationPct": 42.8,
+      "shareOfTotalPct": 5.7
+    }
+  ],
+  "apiKeys": [
+    {
+      "keyId": "ak_live_prod_orchestrator_01",
+      "label": "Production SaaS Agent Router",
+      "owner": "S. Kovács (Core Platform)",
+      "ownerEmail": "s.kovacs@vanguard-ai.example",
+      "costCenterCode": "CC-101",
+      "workload": "Production multi-tenant agent router (latency-bound)",
+      "resources": "claude-4-sonnet-fast + gpt-5-turbo",
+      "rpmPeak": 620,
+      "rpmBaseline": 540,
+      "batchEligiblePct": 15,
+      "spendCycleUsd": 14645,
+      "spend72hUsd": 2410,
+      "zScore": 0.53,
+      "status": "NOMINAL"
+    },
+    {
+      "keyId": "ak_live_eval_swarm_04",
+      "label": "SWE-Bench Agentic Eval Runner",
+      "owner": "M. Chen (Eval Infra)",
+      "ownerEmail": "m.chen@vanguard-ai.example",
+      "costCenterCode": "CC-204",
+      "workload": "Autonomous Multi-Agent SWE-Bench Evaluation Loop (Unbounded Retry)",
+      "resources": "claude-4-opus + 8x H100 SXM5",
+      "rpmPeak": 1480,
+      "rpmBaseline": 110,
+      "batchEligiblePct": 80,
+      "spendCycleUsd": 23720,
+      "spend72hUsd": 18225,
+      "zScore": 226.05,
+      "status": "SPIKE_DETECTED"
+    },
+    {
+      "keyId": "ak_live_zendesk_copilot_02",
+      "label": "Tier-1 Support Resolution Agent",
+      "owner": "L. Okafor (CX Ops)",
+      "ownerEmail": "l.okafor@vanguard-ai.example",
+      "costCenterCode": "CC-302",
+      "workload": "Tier-1 support ticket resolution agent",
+      "resources": "claude-4-sonnet-fast",
+      "rpmPeak": 210,
+      "rpmBaseline": 180,
+      "batchEligiblePct": 10,
+      "spendCycleUsd": 3945,
+      "spend72hUsd": 655,
+      "zScore": 0.79,
+      "status": "NOMINAL"
+    },
+    {
+      "keyId": "ak_test_research_sandbox_07",
+      "label": "R&D Prompt & Fine-Tune Sandbox",
+      "owner": "D. Lindqvist (Applied AI)",
+      "ownerEmail": "d.lindqvist@vanguard-ai.example",
+      "costCenterCode": "CC-409",
+      "workload": "Prompt and fine-tune experiments",
+      "resources": "mixed models",
+      "rpmPeak": 95,
+      "rpmBaseline": 70,
+      "batchEligiblePct": 90,
+      "spendCycleUsd": 2565,
+      "spend72hUsd": 415,
+      "zScore": 0.06,
+      "status": "NOMINAL"
+    }
+  ],
+  "offendingKey": {
+    "keyId": "ak_live_eval_swarm_04",
+    "label": "SWE-Bench Agentic Eval Runner",
+    "owner": "M. Chen (Eval Infra)",
+    "ownerEmail": "m.chen@vanguard-ai.example",
+    "costCenterCode": "CC-204",
+    "workload": "Autonomous Multi-Agent SWE-Bench Evaluation Loop (Unbounded Retry)",
+    "resources": "claude-4-opus + 8x H100 SXM5",
+    "rpmPeak": 1480,
+    "rpmBaseline": 110,
+    "batchEligiblePct": 80,
+    "spendCycleUsd": 23720,
+    "spend72hUsd": 18225,
+    "zScore": 226.05,
+    "status": "SPIKE_DETECTED"
+  },
+  "mitigation": {
+    "mode": "remediation",
+    "focusKey": {
+      "keyId": "ak_live_eval_swarm_04",
+      "label": "SWE-Bench Agentic Eval Runner",
+      "owner": "M. Chen (Eval Infra)",
+      "ownerEmail": "m.chen@vanguard-ai.example",
+      "costCenterCode": "CC-204",
+      "workload": "Autonomous Multi-Agent SWE-Bench Evaluation Loop (Unbounded Retry)",
+      "resources": "claude-4-opus + 8x H100 SXM5",
+      "rpmPeak": 1480,
+      "rpmBaseline": 110,
+      "batchEligiblePct": 80,
+      "spendCycleUsd": 23720,
+      "spend72hUsd": 18225,
+      "zScore": 226.05,
+      "status": "SPIKE_DETECTED"
+    },
+    "policy": {
+      "batchDiscountPct": 50,
+      "rpmCap": 120
+    },
+    "options": [
+      {
+        "id": "none",
+        "label": "No action",
+        "keyDailyUsd": 6075,
+        "dailyRateUsd": 7235,
+        "eomUsd": 124460,
+        "capPct": 248.9,
+        "overageUsd": 74460,
+        "savingsUsd": 0,
+        "hoursUntilExhaustion": 17
+      },
+      {
+        "id": "batch",
+        "label": "Async Batch API (50% off 80% of calls)",
+        "keyDailyUsd": 3645,
+        "dailyRateUsd": 4805,
+        "eomUsd": 97730,
+        "capPct": 195.5,
+        "overageUsd": 47730,
+        "savingsUsd": 26730,
+        "hoursUntilExhaustion": 25.6
+      },
+      {
+        "id": "rpm",
+        "label": "120 RPM token-bucket cap",
+        "keyDailyUsd": 375,
+        "dailyRateUsd": 1535,
+        "eomUsd": 61756,
+        "capPct": 123.5,
+        "overageUsd": 11756,
+        "savingsUsd": 62704,
+        "hoursUntilExhaustion": 80.1
+      },
+      {
+        "id": "both",
+        "label": "Batch API + 120 RPM cap",
+        "keyDailyUsd": 225,
+        "dailyRateUsd": 1385,
+        "eomUsd": 60108,
+        "capPct": 120.2,
+        "overageUsd": 10108,
+        "savingsUsd": 64352,
+        "hoursUntilExhaustion": 88.8
+      }
+    ],
+    "recommended": {
+      "id": "both",
+      "label": "Batch API + 120 RPM cap",
+      "keyDailyUsd": 225,
+      "dailyRateUsd": 1385,
+      "eomUsd": 60108,
+      "capPct": 120.2,
+      "overageUsd": 10108,
+      "savingsUsd": 64352,
+      "hoursUntilExhaustion": 88.8
+    },
+    "capIncreaseUsd": 11000,
+    "recommendedAction": "Move ak_live_eval_swarm_04 to the 50%-off Async Batch API and enforce a 120 RPM token-bucket cap, then raise the cycle cap by $11,000: even mitigated, spend lands at $60,108 (120.2% of cap)."
+  },
+  "reconciliation": {
+    "dailyLedgerUsd": 44875,
+    "costCenterLedgerUsd": 44875,
+    "apiKeyLedgerUsd": 44875,
+    "meterLedgerUsd": 44875
+  },
+  "metrics": {
+    "baselineDays": 16,
+    "baselineMeanUsd": 1448.13,
+    "baselineStdDevUsd": 121.16,
+    "baselineMinUsd": 1240,
+    "baselineMaxUsd": 1565,
+    "baselineSpendUsd": 23170,
+    "peakDay": 19,
+    "peakDaySpendUsd": 8405,
+    "peakZScore": 57.42,
+    "anomalyDayCount": 3,
+    "last72hSpendUsd": 21705,
+    "trailingDailyVelocityUsd": 7235,
+    "velocityMultiplier": 5,
+    "currentNetSpendUsd": 44875,
+    "utilizationPct": 89.8,
+    "remainingCapUsd": 5125,
+    "hoursUntilExhaustion": 17,
+    "exhaustionUtcLabel": "2026-11-20 15:15 UTC",
+    "remainingDaysInCycle": 11,
+    "projectedEndOfMonthUsd": 124460,
+    "projectedOverageUsd": 74460,
+    "projectedUtilizationPct": 248.9,
+    "grossMeterTotalUsd": 54127,
+    "totalCacheSavingsUsd": 9252,
+    "blendedCacheHitPct": 59.5,
+    "slaMissed": true,
+    "slaCreditUsd": 2243.75,
+    "subtotalBeforeTaxUsd": 42631.25,
+    "taxUsd": 3453.13,
+    "totalPayableUsd": 46084.38
+  },
+  "copy": {
+    "severityLabel": "CRITICAL",
+    "statusChip": "THRESHOLD BREACH // >85% CAP",
+    "kicker": "CRITICAL THRESHOLD BREACH · +57.42 SIGMA BURN ANOMALY",
+    "subject": "[QuotaPulse CRITICAL] 89.8% of monthly cap used, exhausts in 17 hours",
+    "preview": "ws_prod_vanguard_09 is at 89.8% of its $50,000 cap after a +57.42 sigma spike on ak_live_eval_swarm_04. Cap exhausts in 17 hours.",
+    "primaryCta": {
+      "label": "Throttle Key eval_swarm_04",
+      "href": "https://vanguard.quotapulse.example/keys/ak_live_eval_swarm_04/throttle"
+    },
+    "secondaryCta": {
+      "label": "Raise Cap by $11,000",
+      "href": "https://vanguard.quotapulse.example/workspaces/ws_prod_vanguard_09/cap"
+    },
+    "headline": "89.8% OF MONTHLY CAP USED ($44,875 / $50,000)",
+    "countdownLabel": "CAP EXHAUSTS IN",
+    "countdownValue": "17 HOURS",
+    "eta": "17 HOURS",
+    "mitigationTitle": "REMEDIATION SIMULATOR"
+  }
+}
