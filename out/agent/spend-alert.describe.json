@@ -1,0 +1,381 @@
+{
+  "version": 1,
+  "id": "quotapulse.SpendAlert",
+  "templateVersion": "1.1.0",
+  "label": "QuotaPulse FinOps Spend Threshold & Anomaly Alert",
+  "root": "Email",
+  "guidance": "Automated FinOps spend alert for an AI workspace. Precision telemetry tone: state the numbers, the cause and one action.",
+  "fields": [
+    {
+      "path": "severity",
+      "kind": "text",
+      "label": "Severity",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "pattern": "^(critical|warning|nominal)$",
+        "minLength": 1
+      },
+      "guidance": "critical when the cap runs out within 72 hours, warning on a forecast breach or alert line, else nominal."
+    },
+    {
+      "path": "preview",
+      "kind": "text",
+      "label": "Inbox preview text",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 140,
+        "minLength": 1
+      },
+      "guidance": "Summarize workspace ID, utilization percentage, and the forecast or exhaustion time."
+    },
+    {
+      "path": "workspaceId",
+      "kind": "text",
+      "label": "Workspace identifier",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 40,
+        "pattern": "^ws_[a-z0-9_]+$",
+        "minLength": 1
+      },
+      "guidance": "The workspace's ID exactly as the billing system writes it, e.g. ws_prod_vanguard_09."
+    },
+    {
+      "path": "utilizationLabel",
+      "kind": "text",
+      "label": "Quota utilization summary",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 60,
+        "minLength": 1
+      },
+      "guidance": "Share of the cap used, then spend over cap: 89.8% ($44,875 / $50,000)."
+    },
+    {
+      "path": "statusLine",
+      "kind": "text",
+      "label": "Exhaustion countdown or forecast",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 60,
+        "minLength": 1
+      },
+      "guidance": "When the cap runs out (CAP EXHAUSTS IN 17 HOURS), or the end-of-cycle forecast if it won't."
+    },
+    {
+      "path": "mitigationSlot",
+      "kind": "slot",
+      "label": "FinOps Mitigation & Rate-Limit Slot",
+      "required": true,
+      "schema": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "module"
+            ],
+            "properties": {
+              "module": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "fragment"
+            ],
+            "properties": {
+              "fragment": {
+                "type": "object"
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      },
+      "guidance": "One short remediation section naming the API key, the policy and its saving, and one button.",
+      "allow": [
+        "Column",
+        "Heading",
+        "Text",
+        "Button",
+        "Link"
+      ],
+      "allowed": [
+        "Column",
+        "Heading",
+        "Text",
+        "Button",
+        "Link"
+      ],
+      "styles": "none",
+      "count": {}
+    }
+  ],
+  "rules": {
+    "lint": [
+      {
+        "id": "link-text",
+        "summary": "A link or button says only \"click here\", \"read more\" or the like: screen readers list links by their words alone.",
+        "fix": "say where it goes (\"Confirm your email\"), or give it an aria-label"
+      },
+      {
+        "id": "lang",
+        "summary": "The email or page doesn't say its language, so a screen reader may read it in the wrong one.",
+        "fix": "give the root a lang (\"en\", \"fr\")"
+      }
+    ],
+    "core": [
+      {
+        "code": "layout/overflow",
+        "stage": "read"
+      }
+    ],
+    "links": {
+      "domains": [
+        "quotapulse.example",
+        "*.quotapulse.example"
+      ]
+    },
+    "root": [
+      "lang",
+      "previewText"
+    ]
+  },
+  "theme": {
+    "tokens": [
+      {
+        "path": "colors.background",
+        "group": "colors",
+        "value": "#f7f6f0"
+      },
+      {
+        "path": "colors.foreground",
+        "group": "colors",
+        "value": "#0b0f19"
+      },
+      {
+        "path": "colors.primary",
+        "group": "colors",
+        "value": "#dc2626"
+      },
+      {
+        "path": "colors.primaryForeground",
+        "group": "colors",
+        "value": "#ffffff"
+      },
+      {
+        "path": "colors.muted",
+        "group": "colors",
+        "value": "#64748b"
+      },
+      {
+        "path": "colors.border",
+        "group": "colors",
+        "value": "#0b0f19"
+      },
+      {
+        "path": "colors.surface",
+        "group": "colors",
+        "value": "#ffffff"
+      },
+      {
+        "path": "colors.indigo",
+        "group": "colors",
+        "value": "#3730a3"
+      },
+      {
+        "path": "colors.emerald",
+        "group": "colors",
+        "value": "#047857"
+      },
+      {
+        "path": "colors.amber",
+        "group": "colors",
+        "value": "#b45309"
+      },
+      {
+        "path": "fontSizes.body",
+        "group": "fontSizes",
+        "value": 14
+      },
+      {
+        "path": "fontSizes.sm",
+        "group": "fontSizes",
+        "value": 12
+      },
+      {
+        "path": "fontSizes.xs",
+        "group": "fontSizes",
+        "value": 11
+      },
+      {
+        "path": "fontSizes.lg",
+        "group": "fontSizes",
+        "value": 18
+      },
+      {
+        "path": "fontSizes.xl",
+        "group": "fontSizes",
+        "value": 24
+      },
+      {
+        "path": "fontSizes.display",
+        "group": "fontSizes",
+        "value": 44
+      },
+      {
+        "path": "lineHeights.body",
+        "group": "lineHeights",
+        "value": 1.5
+      },
+      {
+        "path": "fonts.heading",
+        "group": "fonts",
+        "value": "Archivo, Inter, Arial, sans-serif"
+      },
+      {
+        "path": "fonts.body",
+        "group": "fonts",
+        "value": "Inter, Arial, sans-serif"
+      },
+      {
+        "path": "fonts.mono",
+        "group": "fonts",
+        "value": "JetBrains Mono, Courier, monospace"
+      }
+    ],
+    "roles": [
+      "colors.background",
+      "colors.foreground",
+      "fonts.body",
+      "fontSizes.body",
+      "lineHeights.body",
+      "fonts.heading",
+      "colors.primary",
+      "colors.primaryForeground",
+      "colors.border"
+    ],
+    "styles": [
+      "card"
+    ],
+    "elements": [
+      {
+        "type": "Heading",
+        "variants": [],
+        "by": "level"
+      },
+      {
+        "type": "Button",
+        "variants": [
+          "ink",
+          "indigo",
+          "amber",
+          "emerald"
+        ]
+      },
+      {
+        "type": "Divider",
+        "variants": []
+      }
+    ],
+    "components": [
+      {
+        "type": "Heading",
+        "variants": [],
+        "by": "level"
+      },
+      {
+        "type": "Button",
+        "variants": [
+          "ink",
+          "indigo",
+          "amber",
+          "emerald"
+        ]
+      },
+      {
+        "type": "Divider",
+        "variants": []
+      }
+    ]
+  },
+  "valuesSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "severity",
+      "preview",
+      "workspaceId",
+      "utilizationLabel",
+      "statusLine",
+      "mitigationSlot"
+    ],
+    "properties": {
+      "severity": {
+        "type": "string",
+        "pattern": "^(critical|warning|nominal)$",
+        "minLength": 1
+      },
+      "preview": {
+        "type": "string",
+        "maxLength": 140,
+        "minLength": 1
+      },
+      "workspaceId": {
+        "type": "string",
+        "maxLength": 40,
+        "pattern": "^ws_[a-z0-9_]+$",
+        "minLength": 1
+      },
+      "utilizationLabel": {
+        "type": "string",
+        "maxLength": 60,
+        "minLength": 1
+      },
+      "statusLine": {
+        "type": "string",
+        "maxLength": 60,
+        "minLength": 1
+      },
+      "mitigationSlot": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "module"
+            ],
+            "properties": {
+              "module": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "fragment"
+            ],
+            "properties": {
+              "fragment": {
+                "type": "object"
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      }
+    }
+  },
+  "fixed": "Everything not listed: the layout, typography, colors, the fixed text and images, and the arrangement per format."
+}
