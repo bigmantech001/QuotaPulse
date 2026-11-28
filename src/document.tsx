@@ -19,12 +19,19 @@ import {
   DailyBurnTrajectorySvgChart,
   FinOpsKpi,
   formatUsd,
+  MitigationOptionsTable,
   SectionHeader,
+  tone,
 } from "./components";
+import { alertCopy } from "./copy";
 
 export default function CfoFinOpsStatementDocument() {
   const s = FINOPS_SNAPSHOT;
   const m = s.metrics;
+  const c = alertCopy();
+  const w = s.workspace;
+  const over = m.projectedOverageUsd > 0;
+  const mit = s.mitigation;
 
   return (
     <Document
@@ -55,7 +62,7 @@ export default function CfoFinOpsStatementDocument() {
                 fontFamily: FONTS.mono,
                 fontSize: 9,
                 fontWeight: 600,
-                color: COLORS.crimson,
+                color: tone().accent,
                 textAlign: "right",
               }}
             >
@@ -74,7 +81,8 @@ export default function CfoFinOpsStatementDocument() {
         <Row stackOnMobile={false} style={{ alignItems: "center" }}>
           <Column style={{ flex: 2 }}>
             <Text style={{ fontFamily: FONTS.mono, fontSize: 8, color: COLORS.muted }}>
-              AUDIT DIGEST: {s.alertId} · SLA UPTIME {s.workspace.slaActualPct}% (5.0% CREDIT MEMO APPLIED)
+              AUDIT {s.alertId} · SLA {w.slaActualPct}% ({m.slaMissed ? `${w.slaCreditRatePct}% CREDIT` : "MET"}) · 4 LEDGERS
+              TIE TO {formatUsd(m.currentNetSpendUsd)}
             </Text>
           </Column>
           <Column style={{ flex: 1 }}>
@@ -90,7 +98,7 @@ export default function CfoFinOpsStatementDocument() {
         {/* Alert Strip */}
         <Column
           style={{
-            backgroundColor: COLORS.crimson,
+            backgroundColor: tone().accent,
             color: COLORS.white,
             padding: [10, 14],
             border: { width: 2, style: "solid", color: COLORS.ink },
@@ -98,11 +106,10 @@ export default function CfoFinOpsStatementDocument() {
           }}
         >
           <Text style={{ fontFamily: FONTS.mono, fontSize: 9, fontWeight: 600, color: COLORS.white }}>
-            EXECUTIVE FINOPS THRESHOLD BULLETIN · +{m.peakZScore} SIGMA BURN ANOMALY
+            EXECUTIVE FINOPS BULLETIN · {c.kicker}
           </Text>
           <Text style={{ fontFamily: FONTS.heading, fontSize: 16, fontWeight: 900, color: COLORS.white }}>
-            {m.utilizationPct}% OF MONTHLY CAP USED ({formatUsd(m.currentNetSpendUsd, 0)} /{" "}
-            {formatUsd(s.workspace.monthlyCapUsd, 0)}) · CAP EXHAUSTS IN {m.hoursUntilExhaustion} HOURS
+            {c.headline} · {c.countdownLabel} {c.countdownValue}
           </Text>
         </Column>
 
@@ -118,8 +125,8 @@ export default function CfoFinOpsStatementDocument() {
           <SectionHeader
             num="01"
             title="CYCLE-TO-DATE FINANCIAL SUMMARY & 30-DAY TRAJECTORY"
-            rightTag={`DAY ${s.workspace.currentDay} OF ${s.workspace.totalDaysInCycle}`}
-            accentColor={COLORS.crimson}
+            rightTag={`DAY ${w.currentDay} OF ${w.totalDaysInCycle}`}
+            accentColor={tone().accent}
           />
 
           <Grid
@@ -139,24 +146,24 @@ export default function CfoFinOpsStatementDocument() {
             <FinOpsKpi
               label="CACHE SAVINGS"
               value={`-${formatUsd(m.totalCacheSavingsUsd, 0)}`}
-              subvalue="90% cached input rate"
+              subvalue={`${m.blendedCacheHitPct}% hit · ${w.cacheDiscountPct}% off cached`}
               tone="emerald"
             />
             <FinOpsKpi
               label="NET CYCLE SPEND"
               value={formatUsd(m.currentNetSpendUsd, 0)}
-              subvalue={`${m.utilizationPct}% of $50k cap`}
-              tone="crimson"
+              subvalue={`${m.utilizationPct}% of ${formatUsd(w.monthlyCapUsd, 0)} cap`}
+              tone="accent"
             />
             <FinOpsKpi
-              label="30-DAY FORECAST"
+              label={`${w.totalDaysInCycle}-DAY FORECAST`}
               value={formatUsd(m.projectedEndOfMonthUsd, 0)}
-              subvalue={`+${formatUsd(m.projectedOverageUsd, 0)} overage`}
-              tone="crimson"
+              subvalue={over ? `+${formatUsd(m.projectedOverageUsd, 0)} overage` : `${m.projectedUtilizationPct}% of cap`}
+              tone={over ? "crimson" : "emerald"}
             />
           </Grid>
 
-          <DailyBurnTrajectorySvgChart width={499} height={140} dark={false} />
+          <DailyBurnTrajectorySvgChart width={698} height={195} dark={false} />
         </Column>
 
         {/* Metered Model & GPU Cluster Table */}
@@ -170,7 +177,7 @@ export default function CfoFinOpsStatementDocument() {
         >
           <SectionHeader
             num="02"
-            title="METERED LLM INFERENCE & GPU CLUSTER STATEMENT (DAYS 1-19)"
+            title={`METERED LLM INFERENCE & GPU CLUSTER STATEMENT (DAYS 1-${w.currentDay})`}
             rightTag={`NET PAYABLE ${formatUsd(m.totalPayableUsd)}`}
             accentColor={COLORS.indigo}
           />
@@ -257,11 +264,30 @@ export default function CfoFinOpsStatementDocument() {
               </TableRow>
             ))}
             <TableRow style={{ backgroundColor: "#FAF9F4" }}>
+              <TableCell style={{ fontFamily: FONTS.mono, fontSize: 8, fontWeight: 600, border: { top: { width: 1, style: "solid", color: COLORS.ink } } }}>
+                METERED SUBTOTAL
+              </TableCell>
+              <TableCell style={{ fontFamily: FONTS.body, fontSize: 8, border: { top: { width: 1, style: "solid", color: COLORS.ink } } }}>
+                Ties to daily ledger, cost centers and API keys
+              </TableCell>
+              <TableCell style={{ fontFamily: FONTS.mono, fontSize: 8, fontWeight: 600, textAlign: "right", border: { top: { width: 1, style: "solid", color: COLORS.ink } } }}>
+                {formatUsd(m.grossMeterTotalUsd)}
+              </TableCell>
+              <TableCell style={{ fontFamily: FONTS.mono, fontSize: 8, fontWeight: 600, color: COLORS.emerald, textAlign: "right", border: { top: { width: 1, style: "solid", color: COLORS.ink } } }}>
+                -{formatUsd(m.totalCacheSavingsUsd)}
+              </TableCell>
+              <TableCell style={{ fontFamily: FONTS.mono, fontSize: 8, fontWeight: 600, textAlign: "right", border: { top: { width: 1, style: "solid", color: COLORS.ink } } }}>
+                {formatUsd(m.currentNetSpendUsd)}
+              </TableCell>
+            </TableRow>
+            <TableRow style={{ backgroundColor: "#FAF9F4" }}>
               <TableCell style={{ fontFamily: FONTS.mono, fontSize: 8, fontWeight: 600 }}>
-                SLA-CREDIT-5
+                SLA-CREDIT-{w.slaCreditRatePct}
               </TableCell>
               <TableCell style={{ fontFamily: FONTS.body, fontSize: 8 }}>
-                Contractual SLA Uptime Credit ({s.workspace.slaActualPct}% vs {s.workspace.slaTargetPct}% SLA · 5.0%)
+                {m.slaMissed
+                  ? `Contractual SLA uptime credit (${w.slaActualPct}% vs ${w.slaTargetPct}% target · ${w.slaCreditRatePct}%)`
+                  : `SLA met (${w.slaActualPct}% vs ${w.slaTargetPct}% target): no credit due`}
               </TableCell>
               <TableCell style={{ fontFamily: FONTS.mono, fontSize: 8, textAlign: "right" }}>-</TableCell>
               <TableCell style={{ fontFamily: FONTS.mono, fontSize: 8, textAlign: "right" }}>-</TableCell>
@@ -279,15 +305,15 @@ export default function CfoFinOpsStatementDocument() {
             </TableRow>
             <TableRow style={{ backgroundColor: "#FAF9F4" }}>
               <TableCell style={{ fontFamily: FONTS.mono, fontSize: 8, fontWeight: 600 }}>
-                TAX-VAT-8.1
+                TAX-{w.taxLabel}-{w.taxRatePct}
               </TableCell>
               <TableCell style={{ fontFamily: FONTS.body, fontSize: 8 }}>
-                Statutory Cloud Services Value-Added Tax (8.1% on {formatUsd(m.subtotalBeforeTaxUsd)})
+                {w.taxLabel} at {w.taxRatePct}% on {formatUsd(m.subtotalBeforeTaxUsd)}
               </TableCell>
               <TableCell style={{ fontFamily: FONTS.mono, fontSize: 8, textAlign: "right" }}>-</TableCell>
               <TableCell style={{ fontFamily: FONTS.mono, fontSize: 8, textAlign: "right" }}>-</TableCell>
               <TableCell style={{ fontFamily: FONTS.mono, fontSize: 8, fontWeight: 600, textAlign: "right" }}>
-                +{formatUsd(m.vatTaxUsd)}
+                +{formatUsd(m.taxUsd)}
               </TableCell>
             </TableRow>
             <TableRow footer style={{ backgroundColor: COLORS.ink, color: COLORS.white }}>
@@ -295,15 +321,15 @@ export default function CfoFinOpsStatementDocument() {
                 NET PAYABLE
               </TableCell>
               <TableCell style={{ fontFamily: FONTS.mono, fontSize: 8, fontWeight: 600, color: COLORS.white }}>
-                CYCLE-TO-DATE ACCRUED BALANCE (NET OF CACHE & SLA CREDITS)
+                CYCLE-TO-DATE ACCRUED BALANCE
               </TableCell>
-              <TableCell style={{ fontFamily: FONTS.mono, fontSize: 8, fontWeight: 600, color: COLORS.white, textAlign: "right" }}>
-                {formatUsd(m.grossMeterTotalUsd, 0)}
+              <TableCell style={{ fontFamily: FONTS.mono, fontSize: 8, color: "#94A3B8", textAlign: "right" }}>
+                {formatUsd(m.currentNetSpendUsd)}
               </TableCell>
-              <TableCell style={{ fontFamily: FONTS.mono, fontSize: 8, fontWeight: 600, color: "#34D399", textAlign: "right" }}>
-                -{formatUsd(m.totalCacheSavingsUsd, 0)}
+              <TableCell style={{ fontFamily: FONTS.mono, fontSize: 8, color: "#94A3B8", textAlign: "right" }}>
+                {m.slaCreditUsd > 0 ? `-${formatUsd(m.slaCreditUsd)} ` : ""}+{formatUsd(m.taxUsd)}
               </TableCell>
-              <TableCell style={{ fontFamily: FONTS.mono, fontSize: 9, fontWeight: 600, color: "#F87171", textAlign: "right" }}>
+              <TableCell style={{ fontFamily: FONTS.mono, fontSize: 9, fontWeight: 600, color: "#FFFFFF", textAlign: "right" }}>
                 {formatUsd(m.totalPayableUsd)}
               </TableCell>
             </TableRow>
@@ -312,12 +338,12 @@ export default function CfoFinOpsStatementDocument() {
       </Document.Page>
 
       {/* --- PAGE 2: DEPARTMENT CHARGEBACK LEDGER & ANOMALY GOVERNANCE AUDIT --- */}
-      <Document.Page style={{ gap: 16 }}>
+      <Document.Page style={{ gap: 10 }}>
         <Column
           style={{
             backgroundColor: COLORS.surface,
             border: { width: 2, style: "solid", color: COLORS.ink },
-            padding: 18,
+            padding: 14,
             gap: 12,
           }}
         >
@@ -332,7 +358,7 @@ export default function CfoFinOpsStatementDocument() {
             style={{
               width: "100%",
               borderCollapse: "collapse",
-              cellPadding: [8, 10],
+              cellPadding: [6, 8],
               border: { width: 1, style: "solid", color: COLORS.ink },
             }}
           >
@@ -425,22 +451,22 @@ export default function CfoFinOpsStatementDocument() {
           style={{
             backgroundColor: COLORS.surface,
             border: { width: 2, style: "solid", color: COLORS.ink },
-            padding: 18,
+            padding: 14,
             gap: 12,
           }}
         >
           <SectionHeader
             num="04"
             title="API KEY ANOMALY FORENSICS & RATE-LIMIT COMPLIANCE"
-            rightTag={`OFFENDING KEY: ${s.incidentSummary.offendingKeyId}`}
-            accentColor={COLORS.crimson}
+            rightTag={s.offendingKey ? `OFFENDING KEY: ${s.offendingKey.keyId}` : "NO SPIKES DETECTED"}
+            accentColor={tone().accent}
           />
 
           <Table
             style={{
               width: "100%",
               borderCollapse: "collapse",
-              cellPadding: [8, 10],
+              cellPadding: [6, 8],
               border: { width: 1, style: "solid", color: COLORS.ink },
             }}
           >
@@ -463,7 +489,7 @@ export default function CfoFinOpsStatementDocument() {
                 <TableRow
                   key={k.keyId}
                   style={{
-                    backgroundColor: isSpike ? COLORS.crimsonSoft : COLORS.surface,
+                    backgroundColor: isSpike ? tone().soft : COLORS.surface,
                   }}
                 >
                   <TableCell
@@ -483,7 +509,7 @@ export default function CfoFinOpsStatementDocument() {
                       border: { top: { width: 1, style: "solid", color: COLORS.borderSoft } },
                     }}
                   >
-                    {k.label} ({k.owner})
+                    {k.label} · {k.owner}
                   </TableCell>
                   <TableCell
                     style={{
@@ -511,7 +537,7 @@ export default function CfoFinOpsStatementDocument() {
                       fontFamily: FONTS.mono,
                       fontSize: 9,
                       fontWeight: 600,
-                      color: isSpike ? COLORS.crimson : COLORS.emerald,
+                      color: isSpike ? tone().accent : COLORS.emerald,
                       textAlign: "right",
                       border: { top: { width: 1, style: "solid", color: COLORS.borderSoft } },
                     }}
@@ -529,48 +555,19 @@ export default function CfoFinOpsStatementDocument() {
           style={{
             backgroundColor: COLORS.surface,
             border: { width: 2, style: "solid", color: COLORS.ink },
-            padding: 18,
+            padding: 14,
             gap: 12,
           }}
         >
           <SectionHeader
             num="05"
-            title="MITIGATION ARBITRAGE PLAN & FINOPS CONTROLLER SIGN-OFF"
-            rightTag="SOX / FINOPS AUDIT READY"
+            title={`${c.mitigationTitle} & FINOPS CONTROLLER SIGN-OFF`}
+            rightTag={`${m.remainingDaysInCycle} DAYS LEFT · ${mit.focusKey.keyId}`}
             accentColor={COLORS.indigo}
           />
-          <Grid
-            columns={3}
-            style={{
-              gap: 12,
-              backgroundColor: "#FAF9F4",
-              padding: 12,
-              border: { width: 1, style: "solid", color: COLORS.ink },
-            }}
-          >
-            <FinOpsKpi
-              label="UNMITIGATED EOM"
-              value={formatUsd(m.projectedEndOfMonthUsd, 0)}
-              subvalue={`+${formatUsd(m.projectedOverageUsd, 0)} above cap`}
-              tone="crimson"
-            />
-            <FinOpsKpi
-              label="BATCH API SAVINGS"
-              value={`-${formatUsd(s.incidentSummary.projectedRemediationSavingsUsd, 0)}`}
-              subvalue="50% async batch + 120 RPM cap"
-              tone="emerald"
-            />
-            <FinOpsKpi
-              label="MITIGATED EOM"
-              value={formatUsd(m.postRemediationProjectedUsd, 0)}
-              subvalue="97.1% of $50,000 cap (Compliant)"
-              tone="indigo"
-            />
-          </Grid>
+          <MitigationOptionsTable fontSize={8} />
           <Text style={{ fontFamily: FONTS.body, fontSize: 10, color: COLORS.inkSecondary }}>
-            Recommended Controller Action: Approve automated migration of evaluation workload{" "}
-            {s.incidentSummary.offendingKeyId} (Cost Center CC-204) to the Asynchronous Batch Queue and enforce a 120
-            RPM token-bucket ceiling to prevent hard-cap exhaustion on {m.exhaustionUtcLabel}.
+            Recommended controller action: {mit.recommendedAction}
           </Text>
         </Column>
       </Document.Page>
