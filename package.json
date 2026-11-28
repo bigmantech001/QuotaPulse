@@ -4,8 +4,9 @@
   "description": "QuotaPulse — Cloud & AI FinOps Spend Alert Email, Cost Explorer Page, CFO Statement PDF & Slack Spike Card Kit built with Hyper Elements (@hyper-elements/react)",
   "type": "module",
   "scripts": {
-    "build": "tsx src/render.tsx",
-    "check": "tsx src/check.tsx",
+    "build": "tsx src/run-scenarios.ts render",
+    "check": "tsx src/run-scenarios.ts check",
+    "guardrails": "tsx src/guardrails.tsx",
     "screenshots": "tsx src/screenshots.ts"
   },
   "keywords": [
