@@ -21,26 +21,27 @@ import {
   FinOpsKpi,
   FinOpsMasthead,
   formatUsd,
+  MitigationOptionsTable,
+  primaryButtonVariant,
   SectionHeader,
-  SpendAnomalyBanner,
+  SpendStatusBanner,
+  tone,
 } from "./components";
+import { alertCopy, shortKey } from "./copy";
 
 export default function QuotaThresholdAlertEmail() {
   const s = FINOPS_SNAPSHOT;
   const m = s.metrics;
+  const c = alertCopy();
+  const over = m.projectedOverageUsd > 0;
 
   return (
     <Email
       theme={quotapulseTheme}
       width={600}
       lang="en"
-      title={`[QuotaPulse Alert] ${m.utilizationPct}% Monthly Spend Cap Reached (${s.workspace.organization})`}
-      previewText={`CRITICAL FINOPS ALERT: ${s.workspace.id} reached ${m.utilizationPct}% of its ${formatUsd(
-        s.workspace.monthlyCapUsd,
-        0
-      )} cap (+${m.peakZScore} sigma spike on ${s.incidentSummary.offendingKeyId}). Exhaustion in ${
-        m.hoursUntilExhaustion
-      }h.`}
+      title={c.subject}
+      previewText={c.preview}
       style={{
         backgroundColor: COLORS.paper,
         gap: 16,
@@ -49,12 +50,12 @@ export default function QuotaThresholdAlertEmail() {
       <Section style={{ padding: [20, 12], gap: 16 }}>
         {/* 1. Masthead */}
         <FinOpsMasthead
-          badge="THRESHOLD BREACH // >85% CAP"
+          badge={c.statusChip}
           subtitle={`${s.workspace.tier} · CYCLE ${s.workspace.billingCycleLabel}`}
         />
 
-        {/* 2. Crimson Spend Anomaly Alert Banner */}
-        <SpendAnomalyBanner />
+        {/* 2. Severity banner (crimson breach / amber warning / emerald on-track) */}
+        <SpendStatusBanner />
 
         {/* 3. Quota Gauge & Burn Velocity Card */}
         <Column
@@ -69,7 +70,7 @@ export default function QuotaThresholdAlertEmail() {
             num="01"
             title="QUOTA UTILIZATION & BURN VELOCITY TELEMETRY"
             rightTag={`CAP ${formatUsd(s.workspace.monthlyCapUsd, 0)}`}
-            accentColor={COLORS.crimson}
+            accentColor={tone().accent}
           />
 
           <EmailQuotaGaugeTable />
@@ -87,7 +88,7 @@ export default function QuotaThresholdAlertEmail() {
                 label="72H BURN VELOCITY"
                 value={`${formatUsd(m.trailingDailyVelocityUsd, 0)}/d`}
                 subvalue={`${m.velocityMultiplier}x vs ${formatUsd(m.baselineMeanUsd, 0)}/d base`}
-                tone="crimson"
+                tone="accent"
               />
             </Column>
             <Column
@@ -101,8 +102,12 @@ export default function QuotaThresholdAlertEmail() {
               <FinOpsKpi
                 label="30-DAY PROJECTION"
                 value={formatUsd(m.projectedEndOfMonthUsd, 0)}
-                subvalue={`+${formatUsd(m.projectedOverageUsd, 0)} (${m.projectedUtilizationPct}%)`}
-                tone="crimson"
+                subvalue={
+                  over
+                    ? `+${formatUsd(m.projectedOverageUsd, 0)} (${m.projectedUtilizationPct}%)`
+                    : `${m.projectedUtilizationPct}% of cap`
+                }
+                tone={over ? "crimson" : "emerald"}
               />
             </Column>
             <Column
@@ -116,7 +121,7 @@ export default function QuotaThresholdAlertEmail() {
               <FinOpsKpi
                 label="PROMPT CACHE SAVED"
                 value={formatUsd(m.totalCacheSavingsUsd, 0)}
-                subvalue="90% cached input discount"
+                subvalue={`${m.blendedCacheHitPct}% hit · ${s.workspace.cacheDiscountPct}% off cached`}
                 tone="emerald"
               />
             </Column>
@@ -132,27 +137,24 @@ export default function QuotaThresholdAlertEmail() {
             }}
           >
             <Text style={{ fontFamily: FONTS.mono, fontSize: 11, fontWeight: 600, color: COLORS.indigo }}>
-              AUTOMATED FINOPS MITIGATION RECOMMENDATION
+              {c.mitigationTitle} · {s.mitigation.focusKey.keyId}
             </Text>
             <Text style={{ fontFamily: FONTS.body, fontSize: 12, color: COLORS.ink }}>
-              {s.incidentSummary.recommendedAction} Estimated cycle savings:{" "}
-              <Span style={{ fontWeight: 700, color: COLORS.emerald }}>
-                -{formatUsd(s.incidentSummary.projectedRemediationSavingsUsd, 0)}
-              </Span>{" "}
-              (brings 30-day projection to{" "}
-              <Span style={{ fontWeight: 700 }}>{formatUsd(m.postRemediationProjectedUsd, 0)}</Span>).
+              {s.mitigation.recommendedAction}
             </Text>
           </Column>
 
+          <MitigationOptionsTable fontSize={10} />
+
           <Row style={{ gap: 12 }}>
             <Column style={{ flex: 1 }}>
-              <Button href="https://quotapulse.vanguard.example/keys/ak_live_eval_swarm_04/throttle">
-                Throttle Key eval_swarm_04
+              <Button variant={primaryButtonVariant()} href={c.primaryCta.href}>
+                {c.primaryCta.label}
               </Button>
             </Column>
             <Column style={{ flex: 1 }}>
-              <Button variant="ink" href="https://quotapulse.vanguard.example/workspaces/ws_prod_vanguard_09/cap">
-                Adjust Monthly Spend Cap
+              <Button variant="ink" href={c.secondaryCta.href}>
+                {c.secondaryCta.label}
               </Button>
             </Column>
           </Row>
@@ -169,7 +171,7 @@ export default function QuotaThresholdAlertEmail() {
         >
           <SectionHeader
             num="02"
-            title="MODEL & GPU CLUSTER METER BREAKDOWN (DAYS 1-19)"
+            title={`MODEL & GPU CLUSTER METER BREAKDOWN (DAYS 1-${s.workspace.currentDay})`}
             rightTag={`NET ${formatUsd(m.currentNetSpendUsd, 0)}`}
             accentColor={COLORS.indigo}
           />
@@ -226,8 +228,8 @@ export default function QuotaThresholdAlertEmail() {
                   }}
                 >
                   {mod.workloadType === "GPU CLUSTER"
-                    ? "4,120 GPU-h"
-                    : `${mod.inputUnitsM.toFixed(0)}M in / ${mod.outputUnitsM.toFixed(0)}M out`}
+                    ? `${(mod.gpuHours ?? 0).toLocaleString("en-US")} GPU-h`
+                    : `${mod.inputTokensM.toFixed(0)}M in / ${mod.outputTokensM.toFixed(0)}M out`}
                 </TableCell>
                 <TableCell
                   style={{
@@ -269,8 +271,8 @@ export default function QuotaThresholdAlertEmail() {
           <SectionHeader
             num="03"
             title="API KEY ANOMALY & COST-CENTER ATTRIBUTION"
-            rightTag={`PEAK +${m.peakZScore} SIGMA`}
-            accentColor={COLORS.crimson}
+            rightTag={s.offendingKey ? `SPIKE: ${shortKey(s.offendingKey.keyId)}` : "ALL KEYS NOMINAL"}
+            accentColor={tone().accent}
           />
 
           <Table
@@ -301,7 +303,7 @@ export default function QuotaThresholdAlertEmail() {
                 <TableRow
                   key={k.keyId}
                   style={{
-                    backgroundColor: isSpike ? COLORS.crimsonSoft : COLORS.surface,
+                    backgroundColor: isSpike ? tone().soft : COLORS.surface,
                   }}
                 >
                   <TableCell
@@ -333,7 +335,7 @@ export default function QuotaThresholdAlertEmail() {
                       fontSize: 11,
                       fontWeight: 600,
                       textAlign: "right",
-                      color: isSpike ? COLORS.crimson : COLORS.ink,
+                      color: isSpike ? tone().accent : COLORS.ink,
                       border: { top: { width: 1, style: "solid", color: COLORS.borderSoft } },
                     }}
                   >
@@ -345,7 +347,7 @@ export default function QuotaThresholdAlertEmail() {
                       fontSize: 10,
                       fontWeight: 600,
                       textAlign: "right",
-                      color: isSpike ? COLORS.crimson : COLORS.emerald,
+                      color: isSpike ? tone().accent : COLORS.emerald,
                       border: { top: { width: 1, style: "solid", color: COLORS.borderSoft } },
                     }}
                   >
@@ -367,20 +369,21 @@ export default function QuotaThresholdAlertEmail() {
           }}
         >
           <Text style={{ fontFamily: FONTS.mono, fontSize: 10, color: "#94A3B8" }}>
-            TELEMETRY DIGEST: {s.alertId} · TRIGGERED {s.triggeredAtUtc} · SLA UPTIME {s.workspace.slaActualPct}% (5% CREDIT APPLIED)
+            TELEMETRY DIGEST: {s.alertId} · TRIGGERED {s.triggeredAtUtc} · SLA UPTIME {s.workspace.slaActualPct}% (
+            {m.slaMissed ? `${s.workspace.slaCreditRatePct}% CREDIT APPLIED` : "TARGET MET"})
           </Text>
           <Divider />
           <Text style={{ fontFamily: FONTS.body, fontSize: 12, color: "#CBD5E1" }}>
             QuotaPulse Enterprise FinOps Governance.{" "}
             <Link
-              href="https://quotapulse.vanguard.example/statements/2026-11"
+              href={s.url("/statements/2026-11")}
               style={{ color: "#F87171", fontWeight: 700 }}
             >
               Download CFO Chargeback PDF
             </Link>{" "}
             or{" "}
             <Link
-              href="https://quotapulse.vanguard.example/alerts/policies"
+              href={s.url("/alerts/policies")}
               style={{ color: "#FFFFFF" }}
             >
               configure webhook threshold rules
