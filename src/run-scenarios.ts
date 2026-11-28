@@ -3,7 +3,7 @@
  *
  *   npm run build                       # every scenario: breach -> out/, others -> out/scenarios/<id>/
  *   npm run build -- --scenario=healthy # one scenario
- *   npm run check                       # validate every scenario, then the agent guardrail suite
+ *   npm run check                       # validate every scenario, the agent guardrail suite and the site
  */
 import { spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
@@ -30,6 +30,8 @@ for (const id of scenarios) {
   if (run(`${task}.tsx`, [`--scenario=${id}`]) !== 0) failed++;
 }
 if (task === "check" && !only && run("guardrails.tsx") !== 0) failed++;
+// The live-preview site (index.html, a Hyper Elements <Page>) is built from every scenario's outputs.
+if (!only && run("site.tsx", task === "check" ? ["--check"] : []) !== 0) failed++;
 
 console.log(`\n=== ${task.toUpperCase()}: ${scenarios.length} scenario(s), ${failed ? `${failed} FAILED` : "all passed"} ===`);
 process.exitCode = failed ? 1 : 0;
