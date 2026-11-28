@@ -1,0 +1,87 @@
+{
+  "text": "[QuotaPulse Digest] 53.5% of cap used, on pace for 85.8%",
+  "blocks": [
+    {
+      "type": "header",
+      "text": {
+        "type": "plain_text",
+        "text": ":white_check_mark: ON TRACK: ws_prod_tallis_01",
+        "emoji": true
+      }
+    },
+    {
+      "type": "section",
+      "text": {
+        "type": "mrkdwn",
+        "text": "*53.5% OF MONTHLY CAP USED ($21,395 / $40,000)*\nON TRACK · NO BURN ANOMALIES DETECTED"
+      }
+    },
+    {
+      "type": "section",
+      "fields": [
+        {
+          "type": "mrkdwn",
+          "text": "*Net spend (day 19/30)*\n$21,395 of $40,000"
+        },
+        {
+          "type": "mrkdwn",
+          "text": "*72h velocity*\n$1,175/day (1.05x baseline)"
+        },
+        {
+          "type": "mrkdwn",
+          "text": "*Forecast, no action*\n$34,320 (85.8% of cap)"
+        },
+        {
+          "type": "mrkdwn",
+          "text": "*With Async Batch API (50% off 100% of calls)*\n$32,670 (81.7% of cap)"
+        },
+        {
+          "type": "mrkdwn",
+          "text": "*Batch candidate*\n`ak_live_grading_batch_02`"
+        },
+        {
+          "type": "mrkdwn",
+          "text": "*Cap exhausts*\nnot projected this cycle"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "image_url": "https://bigmantech001.github.io/QuotaPulse/out/scenarios/healthy/slack-finops-spike-card.png",
+      "alt_text": "QuotaPulse on track card for ws_prod_tallis_01: 53.5% of cap used"
+    },
+    {
+      "type": "context",
+      "elements": [
+        {
+          "type": "mrkdwn",
+          "text": "FIN-2026-5120 · Optional: move ak_live_grading_batch_02 (Nightly Essay Grading) to the Async Batch API to save $1,650 over the rest of the cycle."
+        }
+      ]
+    },
+    {
+      "type": "actions",
+      "elements": [
+        {
+          "type": "button",
+          "text": {
+            "type": "plain_text",
+            "text": "Open Cost Explorer",
+            "emoji": true
+          },
+          "url": "https://tallis.quotapulse.example/workspaces/ws_prod_tallis_01/explorer",
+          "style": "primary"
+        },
+        {
+          "type": "button",
+          "text": {
+            "type": "plain_text",
+            "text": "Enable Batch for grading_batch_02",
+            "emoji": true
+          },
+          "url": "https://tallis.quotapulse.example/keys/ak_live_grading_batch_02/batch"
+        }
+      ]
+    }
+  ]
+}

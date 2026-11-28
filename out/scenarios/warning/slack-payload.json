@@ -1,0 +1,87 @@
+{
+  "text": "[QuotaPulse Warning] 72.2% of cap used, breach forecast in 5.9 days",
+  "blocks": [
+    {
+      "type": "header",
+      "text": {
+        "type": "plain_text",
+        "text": ":warning: WARNING: ws_prod_ferrow_02",
+        "emoji": true
+      }
+    },
+    {
+      "type": "section",
+      "text": {
+        "type": "mrkdwn",
+        "text": "*72.2% OF MONTHLY CAP USED ($21,665 / $30,000)*\nSPEND FORECAST WARNING · 70% ALERT LINE CROSSED · +7.8 SIGMA"
+      }
+    },
+    {
+      "type": "section",
+      "fields": [
+        {
+          "type": "mrkdwn",
+          "text": "*Net spend (day 22/30)*\n$21,665 of $30,000"
+        },
+        {
+          "type": "mrkdwn",
+          "text": "*72h velocity*\n$1,423/day (1.55x baseline)"
+        },
+        {
+          "type": "mrkdwn",
+          "text": "*Forecast, no action*\n$33,052 (110.2% of cap) :red_circle:"
+        },
+        {
+          "type": "mrkdwn",
+          "text": "*With Batch API + 300 RPM cap*\n$27,834 (92.8% of cap)"
+        },
+        {
+          "type": "mrkdwn",
+          "text": "*Offending key*\n`ak_live_embed_backfill_03`"
+        },
+        {
+          "type": "mrkdwn",
+          "text": "*Cap exhausts*\nin 5.9 days (2026-11-28 06:10 UTC)"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "image_url": "https://bigmantech001.github.io/QuotaPulse/out/scenarios/warning/slack-finops-spike-card.png",
+      "alt_text": "QuotaPulse warning card for ws_prod_ferrow_02: 72.2% of cap used"
+    },
+    {
+      "type": "context",
+      "elements": [
+        {
+          "type": "mrkdwn",
+          "text": "FIN-2026-3307 · Move ak_live_embed_backfill_03 to the 50%-off Async Batch API and enforce a 300 RPM token-bucket cap: projected spend drops to $27,834 (92.8% of cap), back under the cap."
+        }
+      ]
+    },
+    {
+      "type": "actions",
+      "elements": [
+        {
+          "type": "button",
+          "text": {
+            "type": "plain_text",
+            "text": "Apply Batch + 300 RPM Policy",
+            "emoji": true
+          },
+          "url": "https://ferrow.quotapulse.example/keys/ak_live_embed_backfill_03/policy",
+          "style": "primary"
+        },
+        {
+          "type": "button",
+          "text": {
+            "type": "plain_text",
+            "text": "Open Cost Explorer",
+            "emoji": true
+          },
+          "url": "https://ferrow.quotapulse.example/workspaces/ws_prod_ferrow_02/explorer"
+        }
+      ]
+    }
+  ]
+}

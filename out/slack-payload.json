@@ -1,0 +1,87 @@
+{
+  "text": "[QuotaPulse CRITICAL] 89.8% of monthly cap used, exhausts in 17 hours",
+  "blocks": [
+    {
+      "type": "header",
+      "text": {
+        "type": "plain_text",
+        "text": ":rotating_light: CRITICAL: ws_prod_vanguard_09",
+        "emoji": true
+      }
+    },
+    {
+      "type": "section",
+      "text": {
+        "type": "mrkdwn",
+        "text": "*89.8% OF MONTHLY CAP USED ($44,875 / $50,000)*\nCRITICAL THRESHOLD BREACH · +57.42 SIGMA BURN ANOMALY"
+      }
+    },
+    {
+      "type": "section",
+      "fields": [
+        {
+          "type": "mrkdwn",
+          "text": "*Net spend (day 19/30)*\n$44,875 of $50,000"
+        },
+        {
+          "type": "mrkdwn",
+          "text": "*72h velocity*\n$7,235/day (5x baseline)"
+        },
+        {
+          "type": "mrkdwn",
+          "text": "*Forecast, no action*\n$124,460 (248.9% of cap) :red_circle:"
+        },
+        {
+          "type": "mrkdwn",
+          "text": "*With Batch API + 120 RPM cap*\n$60,108 (120.2% of cap)"
+        },
+        {
+          "type": "mrkdwn",
+          "text": "*Offending key*\n`ak_live_eval_swarm_04`"
+        },
+        {
+          "type": "mrkdwn",
+          "text": "*Cap exhausts*\nin 17 hours (2026-11-20 15:15 UTC)"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "image_url": "https://bigmantech001.github.io/QuotaPulse/out/slack-finops-spike-card.png",
+      "alt_text": "QuotaPulse critical card for ws_prod_vanguard_09: 89.8% of cap used"
+    },
+    {
+      "type": "context",
+      "elements": [
+        {
+          "type": "mrkdwn",
+          "text": "FIN-2026-8841 · Move ak_live_eval_swarm_04 to the 50%-off Async Batch API and enforce a 120 RPM token-bucket cap, then raise the cycle cap by $11,000: even mitigated, spend lands at $60,108 (120.2% of cap)."
+        }
+      ]
+    },
+    {
+      "type": "actions",
+      "elements": [
+        {
+          "type": "button",
+          "text": {
+            "type": "plain_text",
+            "text": "Throttle Key eval_swarm_04",
+            "emoji": true
+          },
+          "url": "https://vanguard.quotapulse.example/keys/ak_live_eval_swarm_04/throttle",
+          "style": "danger"
+        },
+        {
+          "type": "button",
+          "text": {
+            "type": "plain_text",
+            "text": "Raise Cap by $11,000",
+            "emoji": true
+          },
+          "url": "https://vanguard.quotapulse.example/workspaces/ws_prod_vanguard_09/cap"
+        }
+      ]
+    }
+  ]
+}
