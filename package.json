@@ -20,6 +20,9 @@
     "cloud-billing"
   ],
   "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
   "dependencies": {
     "@hyper-elements/email-clients": "^0.5.0",
     "@hyper-elements/lint": "^0.1.11",
