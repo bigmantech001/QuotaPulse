@@ -1,0 +1,33 @@
+/**
+ * Runs a script once per scenario, each in its own process (a scenario is chosen when src/data.ts loads).
+ *
+ *   npm run build                       # every scenario: breach -> out/, others -> out/scenarios/<id>/
+ *   npm run build -- --scenario=healthy # one scenario
+ *   npm run check                       # validate every scenario, then the agent guardrail suite
+ */
+import { spawnSync } from "node:child_process";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { SCENARIOS } from "./scenarios";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const [task = "render"] = process.argv.slice(2).filter((a) => !a.startsWith("--"));
+const only = process.argv.find((a) => a.startsWith("--scenario="))?.slice("--scenario=".length);
+if (only && !SCENARIOS[only]) {
+  console.error(`Unknown scenario "${only}". Known: ${Object.keys(SCENARIOS).join(", ")}`);
+  process.exit(1);
+}
+const scenarios = only ? [only] : Object.keys(SCENARIOS);
+
+const run = (script: string, args: string[] = []) =>
+  spawnSync(process.execPath, ["--import", "tsx", join(root, "src", script), ...args], { stdio: "inherit", cwd: root })
+    .status ?? 1;
+
+let failed = 0;
+for (const id of scenarios) {
+  if (run(`${task}.tsx`, [`--scenario=${id}`]) !== 0) failed++;
+}
+if (task === "check" && !only && run("guardrails.tsx") !== 0) failed++;
+
+console.log(`\n=== ${task.toUpperCase()}: ${scenarios.length} scenario(s), ${failed ? `${failed} FAILED` : "all passed"} ===`);
+process.exitCode = failed ? 1 : 0;
