@@ -2,19 +2,19 @@
 
 ENTERPRISE COMMITTED · ANNUAL · BILLING CYCLE 01 NOV 2026 TO 30 NOV 2026 · WORKSPACE ws_prod_vanguard_09 (us-east-1 (N. Virginia))
 
-QUOTAPULSE // FINOPS COST EXPLORER & ANOMALY PORTAL
+COST EXPLORER // CRITICAL
 
 ALERT FIN-2026-8841 · DAY 19/30
 
-CRITICAL THRESHOLD BREACH · +24.73 SIGMA BURN ANOMALY
+CRITICAL THRESHOLD BREACH · +57.42 SIGMA BURN ANOMALY
 
-90.3% OF MONTHLY CAP USED ($45,165 / $50,000)
+89.8% OF MONTHLY CAP USED ($44,875 / $50,000)
 
 CAP EXHAUSTS IN
 
-25.1 HOURS
+17 HOURS
 
-Root Cause: API key ak_live_eval_swarm_04 (CC-204 / Autonomous Eval Pipeline) burned $13,870 in 72h (2.36x baseline velocity). Hard cap exhausts on 2026-11-20 23:21 UTC.
+Root cause: API key ak_live_eval_swarm_04 (CC-204 / Autonomous Eval Pipeline) burned $18,225 in 72h (18x its baseline). At this pace the cap is exhausted on 2026-11-20 15:15 UTC.
 
 [01] WORKSPACE CYCLE-TO-DATE METRICS & BURN FORECAST
 
@@ -22,33 +22,39 @@ DAY 19 OF 30 · HARD CAP $50,000
 
 NET CYCLE SPEND
 
-$45,165
+$44,875
 
-90.3% of $50,000 cap
+89.8% of $50,000 cap
 
 72H BURN VELOCITY
 
-$4,623/d
+$7,235/d
 
-2.36x vs $1,956/d mean
+5x vs $1,448/d mean
 
 30-DAY FORECAST
 
-$96,022
+$124,460
 
-+$46,022 overage (192%)
++$74,460 overage (248.9%)
 
 CACHE DISCOUNTS
 
--$10,340
+-$9,252
 
-Gross usage $55,665
+Gross usage $54,127
 
-BATCH API & PROMPT-CACHE ARBITRAGE SIMULATOR
+REMEDIATION SIMULATOR · 11 DAYS LEFT IN CYCLE
 
-Switching ak_live_eval_swarm_04 to Async Batch Inference (50% discount) + 120 RPM rate limit saves $47,482 over the remaining 11 days, reducing projected EOM spend to $48,540 (within cap).
+Move ak_live_eval_swarm_04 to the 50%-off Async Batch API and enforce a 120 RPM token-bucket cap, then raise the cycle cap by $11,000: even mitigated, spend lands at $60,108 (120.2% of cap).
 
-Apply Policy Now (https://quotapulse.vanguard.example/remediate/batch-policy)
+Apply Policy Now (https://vanguard.quotapulse.example/keys/ak_live_eval_swarm_04/policy)
+
+OPTION | KEY $/DAY | END OF CYCLE | SAVES
+No action | $6,075 | $124,460 (248.9%) | -
+Async Batch API (50% off 80% of calls) | $3,645 | $97,730 (195.5%) | -$26,730
+120 RPM token-bucket cap | $375 | $61,756 (123.5%) | -$62,704
+> Batch API + 120 RPM cap | $225 | $60,108 (120.2%) | -$64,352
 
 ROOT-CAUSE ANOMALY SIGNATURE
 
@@ -56,57 +62,57 @@ AK_LIVE_EVAL_SWARM_04
 
 CC-204 / Autonomous Eval Pipeline · m.chen@vanguard-ai.example
 
-ANOMALY Z-SCORE
+RUN-RATE VS BASELINE
 
-+24.73 sigma
+17.7x
 
-72H SPIKE BURN
+72H KEY BURN
 
-$8,845
+$18,225
 
-Autonomous Multi-Agent SWE-Bench Evaluation Loop (Unbounded Retry)
+Autonomous Multi-Agent SWE-Bench Evaluation Loop (Unbounded Retry) · peak 1480 RPM vs 110 baseline
 
-Throttle Key to 120 RPM (https://quotapulse.vanguard.example/keys/ak_live_eval_swarm_04/throttle)
+Throttle Key eval_swarm_04 (https://vanguard.quotapulse.example/keys/ak_live_eval_swarm_04/throttle)
 
-[02] 30-DAY DAILY BURN BARS & CUMULATIVE CAP EXHAUSTION TRAJECTORY
+[02] 30-DAY DAILY BURN BARS & CUMULATIVE SPEND TRAJECTORY
 
-BASELINE MEAN $1,956/D (SIGMA $128) · PEAK DAY 19: $5,130
+BASELINE MEAN $1,448/D (SIGMA $121) · DAY 19: $8,405
 
-[QuotaPulse 30-Day Daily Burn Bars and Cumulative Cap Breach Trajectory]
+[QuotaPulse 30-day daily burn bars and cumulative spend trajectory against the $50,000 cap]
 
-■ INDIGO BARS: Days 1-16 Nominal Daily Burn ($1,760 - $2,160/d)
+■ INDIGO BARS: Days 1-16 nominal ($1,240 - $1,565/d)
 
-■ CRIMSON BARS: Days 17-19 Eval Swarm Surge ($4,120 - $5,130/d)
+■ CRIMSON BARS: Days 17-19 anomaly, z >= 3 ($6,030 - $8,405/d)
 
-─ BLACK / AMBER CURVE: Cumulative Spend vs $50,000 Cap Ceiling
+─ BLACK / AMBER CURVE: Cumulative Spend vs $50,000 Cap
 
 [03] METERED LLM INFERENCE & DEDICATED GPU CLUSTER LEDGER
 
-GROSS $55,665 − CACHE $10,340 = NET $45,165
+GROSS $54,127 − CACHE $9,252 = NET $44,875
 
 MODEL / GPU RESOURCE | PROVIDER / REGION | INPUT / CACHED | OUTPUT / HOURS | GROSS COST | CACHE SAVED | NET SPEND
-claude-4-opus-202608 | Anthropic Direct · us-east-1 | 1280.4M (58% hit) | 318.6M tok | $25,490.00 | -$5,820.00 | $19,670.00 (43.4%)
-H100-80GB-SXM5 (8x Node) | QuotaPulse Dedicated GPU · us-east-1 | 8x H100 SXM5 | 4,120.0 GPU-h | $13,840.00 | $0.00 | $13,840.00 (30.5%)
-gpt-5-turbo-preview | OpenAI Enterprise · us-east-1 | 1840.0M (65.8% hit) | 420.5M tok | $10,945.00 | -$3,180.00 | $7,765.00 (17.1%)
-claude-4-sonnet-fast | Anthropic Direct · eu-central-1 | 2190.0M (72.1% hit) | 510.0M tok | $4,510.00 | -$1,340.00 | $3,170.00 (7%)
-text-embedding-v4-large | OpenAI Enterprise · us-east-1 | 8420.0M (0% hit) | 0.0M tok | $880.00 | $0.00 | $880.00 (1.9%)
+claude-4-opus-202608 | Anthropic Direct · us-east-1 | 1280.4M (29.7% hit) | 318.6M tok | $24,425.00 | -$5,130.00 | $19,295.00 (43%)
+H100-80GB-SXM5 (8x Node) | QuotaPulse Dedicated GPU · us-east-1 | 8x Node | 3,460 GPU-h | $13,465.00 | $0.00 | $13,465.00 (30%)
+gpt-5-turbo-preview | OpenAI Enterprise · us-east-1 | 1840.0M (65.2% hit) | 420.5M tok | $10,330.00 | -$2,700.00 | $7,630.00 (17%)
+claude-4-sonnet-fast | Anthropic Direct · eu-central-1 | 2190.0M (72.1% hit) | 510.0M tok | $5,012.00 | -$1,422.00 | $3,590.00 (8%)
+text-embedding-v4-large | OpenAI Enterprise · us-east-1 | 8420.0M (0% hit) | 0.0M tok | $895.00 | $0.00 | $895.00 (2%)
 
 [04] DEPARTMENT COST-CENTER CHARGEBACK LEDGER
 
-4 ENGINEERING UNITS
+4 COST CENTERS
 
 CODE / DEPT | BUDGET | ACTUAL | UTIL %
-CC-101 · Core Product Inference | $24,000 | $19,855 | 82.7%
-CC-204 · Autonomous Eval Pipeline | $12,000 | $16,370 | 136.4%
-CC-302 · Customer Support Copilot | $8,000 | $5,390 | 67.4%
-CC-409 · Applied AI R&D Sandbox | $6,000 | $3,550 | 59.2%
+CC-101 · Core Product Inference | $24,000 | $14,645 | 61%
+CC-204 · Autonomous Eval Pipeline | $12,000 | $23,720 | 197.7%
+CC-302 · Customer Support Copilot | $8,000 | $3,945 | 49.3%
+CC-409 · Applied AI R&D Sandbox | $6,000 | $2,565 | 42.8%
 
 [05] API KEY TELEMETRY & RATE-LIMIT GOVERNANCE
 
 4 ACTIVE KEYS
 
 KEY ID | PEAK RPM | CYCLE SPEND | STATE
-ak_live_eval_swarm_04 | 1480 | $16,365 | SPIKE_DETECTED
-ak_live_prod_orchestrator_01 | 620 | $19,855 | NOMINAL
-ak_live_zendesk_copilot_02 | 210 | $5,395 | NOMINAL
-ak_test_research_sandbox_07 | 95 | $3,550 | NOMINAL
+ak_live_prod_orchestrator_01 | 620 | $14,645 | NOMINAL
+ak_live_eval_swarm_04 | 1480 | $23,720 | SPIKE_DETECTED
+ak_live_zendesk_copilot_02 | 210 | $3,945 | NOMINAL
+ak_test_research_sandbox_07 | 95 | $2,565 | NOMINAL
