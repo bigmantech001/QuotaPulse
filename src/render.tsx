@@ -29,6 +29,8 @@ import { FINOPS_SNAPSHOT } from "./data";
 import { DEFAULT_SCENARIO } from "./scenarios";
 import { alertCopy } from "./copy";
 import { readFindings, writeCompatibilityReport, type PreviewManifest } from "./compat-report";
+import { checkSlackPayload, slackPayload } from "./slack";
+import { unlayerRoundTrip } from "./unlayer";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const scenarioId = FINOPS_SNAPSHOT.scenarioId;
@@ -208,6 +210,23 @@ async function main() {
       console.log("wrote " + rel("email-clients/COMPATIBILITY.md"));
     }
   }
+
+  // ——— 9. Slack incoming-webhook payload (Block Kit), its image served from GitHub Pages ———
+  const payload = slackPayload(FINOPS_SNAPSHOT, rel("slack-finops-spike-card.png"));
+  const slackProblems = checkSlackPayload(payload);
+  totalErrors += slackProblems.length;
+  console.log(`\n[slack payload] errors=${slackProblems.length}${slackProblems.length ? "\n  " + slackProblems.join("\n  ") : ""}`);
+  await writeFile(join(outDir, "slack-payload.json"), JSON.stringify(payload, null, 2) + "\n");
+  console.log(`wrote ${rel("slack-payload.json")}`);
+
+  // ——— 10. Unlayer editor round trip: toDesign() -> design JSON -> fromDesign(), plus two editor sessions ———
+  const unlayer = await unlayerRoundTrip(outDir);
+  const unlayerFailed = unlayer.results.filter((r) => !r.pass).length + unlayer.sessions.filter((x) => !x.ok).length;
+  totalErrors += unlayerFailed;
+  console.log(
+    `\n[unlayer round trip] ${unlayer.results.map((r) => `${r.id} ${r.pass ? "ok" : "FAILED"}`).join(" · ")} · editor sessions ${unlayer.sessions.filter((x) => x.ok).length}/${unlayer.sessions.length}`
+  );
+  console.log(`wrote ${rel("unlayer/")} (design JSON, round-trip JSX, REPORT.md)`);
 
   console.log(`\n=== QUOTAPULSE BUILD COMPLETE (${scenarioId}): ${totalErrors} errors, ${totalWarnings} warnings ===`);
   if (totalErrors > 0) process.exitCode = 1;
