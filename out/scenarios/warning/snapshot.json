@@ -1,0 +1,658 @@
+{
+  "scenarioId": "warning",
+  "scenarioLabel": "Forecast warning",
+  "alertId": "FIN-2026-3307",
+  "triggeredAtUtc": "2026-11-22T09:40:00Z",
+  "workspace": {
+    "id": "ws_prod_ferrow_02",
+    "organization": "FERROW ANALYTICS LTD.",
+    "tier": "GROWTH · MONTHLY",
+    "primaryRegion": "eu-west-2 (London)",
+    "billingCycleLabel": "01 NOV 2026 TO 30 NOV 2026",
+    "currentDay": 22,
+    "totalDaysInCycle": 30,
+    "monthlyCapUsd": 30000,
+    "softAlertThresholdPct": 70,
+    "slaTargetPct": 99.95,
+    "slaActualPct": 99.97,
+    "slaCreditRatePct": 5,
+    "taxLabel": "VAT",
+    "taxRatePct": 20,
+    "cacheDiscountPct": 90,
+    "appBaseUrl": "https://ferrow.quotapulse.example"
+  },
+  "severity": "warning",
+  "computedDaily": [
+    {
+      "day": 1,
+      "dateLabel": "Nov 01",
+      "spend": {
+        "CC-110": 350,
+        "CC-220": 190,
+        "CC-330": 170,
+        "CC-440": 80
+      },
+      "totalUsd": 790,
+      "cumulativeUsd": 790,
+      "zScore": -1.78,
+      "isAnomaly": false
+    },
+    {
+      "day": 2,
+      "dateLabel": "Nov 02",
+      "spend": {
+        "CC-110": 445,
+        "CC-220": 240,
+        "CC-330": 205,
+        "CC-440": 85
+      },
+      "totalUsd": 975,
+      "cumulativeUsd": 1765,
+      "zScore": 0.84,
+      "isAnomaly": false
+    },
+    {
+      "day": 3,
+      "dateLabel": "Nov 03",
+      "spend": {
+        "CC-110": 440,
+        "CC-220": 220,
+        "CC-330": 200,
+        "CC-440": 90
+      },
+      "totalUsd": 950,
+      "cumulativeUsd": 2715,
+      "zScore": 0.49,
+      "isAnomaly": false
+    },
+    {
+      "day": 4,
+      "dateLabel": "Nov 04",
+      "spend": {
+        "CC-110": 420,
+        "CC-220": 230,
+        "CC-330": 210,
+        "CC-440": 90
+      },
+      "totalUsd": 950,
+      "cumulativeUsd": 3665,
+      "zScore": 0.49,
+      "isAnomaly": false
+    },
+    {
+      "day": 5,
+      "dateLabel": "Nov 05",
+      "spend": {
+        "CC-110": 450,
+        "CC-220": 235,
+        "CC-330": 190,
+        "CC-440": 85
+      },
+      "totalUsd": 960,
+      "cumulativeUsd": 4625,
+      "zScore": 0.63,
+      "isAnomaly": false
+    },
+    {
+      "day": 6,
+      "dateLabel": "Nov 06",
+      "spend": {
+        "CC-110": 415,
+        "CC-220": 230,
+        "CC-330": 205,
+        "CC-440": 95
+      },
+      "totalUsd": 945,
+      "cumulativeUsd": 5570,
+      "zScore": 0.42,
+      "isAnomaly": false
+    },
+    {
+      "day": 7,
+      "dateLabel": "Nov 07",
+      "spend": {
+        "CC-110": 365,
+        "CC-220": 205,
+        "CC-330": 170,
+        "CC-440": 75
+      },
+      "totalUsd": 815,
+      "cumulativeUsd": 6385,
+      "zScore": -1.43,
+      "isAnomaly": false
+    },
+    {
+      "day": 8,
+      "dateLabel": "Nov 08",
+      "spend": {
+        "CC-110": 370,
+        "CC-220": 185,
+        "CC-330": 165,
+        "CC-440": 75
+      },
+      "totalUsd": 795,
+      "cumulativeUsd": 7180,
+      "zScore": -1.71,
+      "isAnomaly": false
+    },
+    {
+      "day": 9,
+      "dateLabel": "Nov 09",
+      "spend": {
+        "CC-110": 425,
+        "CC-220": 235,
+        "CC-330": 210,
+        "CC-440": 95
+      },
+      "totalUsd": 965,
+      "cumulativeUsd": 8145,
+      "zScore": 0.7,
+      "isAnomaly": false
+    },
+    {
+      "day": 10,
+      "dateLabel": "Nov 10",
+      "spend": {
+        "CC-110": 455,
+        "CC-220": 230,
+        "CC-330": 200,
+        "CC-440": 90
+      },
+      "totalUsd": 975,
+      "cumulativeUsd": 9120,
+      "zScore": 0.84,
+      "isAnomaly": false
+    },
+    {
+      "day": 11,
+      "dateLabel": "Nov 11",
+      "spend": {
+        "CC-110": 410,
+        "CC-220": 225,
+        "CC-330": 195,
+        "CC-440": 90
+      },
+      "totalUsd": 920,
+      "cumulativeUsd": 10040,
+      "zScore": 0.06,
+      "isAnomaly": false
+    },
+    {
+      "day": 12,
+      "dateLabel": "Nov 12",
+      "spend": {
+        "CC-110": 440,
+        "CC-220": 240,
+        "CC-330": 205,
+        "CC-440": 90
+      },
+      "totalUsd": 975,
+      "cumulativeUsd": 11015,
+      "zScore": 0.84,
+      "isAnomaly": false
+    },
+    {
+      "day": 13,
+      "dateLabel": "Nov 13",
+      "spend": {
+        "CC-110": 430,
+        "CC-220": 230,
+        "CC-330": 200,
+        "CC-440": 90
+      },
+      "totalUsd": 950,
+      "cumulativeUsd": 11965,
+      "zScore": 0.49,
+      "isAnomaly": false
+    },
+    {
+      "day": 14,
+      "dateLabel": "Nov 14",
+      "spend": {
+        "CC-110": 350,
+        "CC-220": 190,
+        "CC-330": 165,
+        "CC-440": 75
+      },
+      "totalUsd": 780,
+      "cumulativeUsd": 12745,
+      "zScore": -1.92,
+      "isAnomaly": false
+    },
+    {
+      "day": 15,
+      "dateLabel": "Nov 15",
+      "spend": {
+        "CC-110": 375,
+        "CC-220": 200,
+        "CC-330": 170,
+        "CC-440": 80
+      },
+      "totalUsd": 825,
+      "cumulativeUsd": 13570,
+      "zScore": -1.28,
+      "isAnomaly": false
+    },
+    {
+      "day": 16,
+      "dateLabel": "Nov 16",
+      "spend": {
+        "CC-110": 435,
+        "CC-220": 230,
+        "CC-330": 200,
+        "CC-440": 90
+      },
+      "totalUsd": 955,
+      "cumulativeUsd": 14525,
+      "zScore": 0.56,
+      "isAnomaly": false
+    },
+    {
+      "day": 17,
+      "dateLabel": "Nov 17",
+      "spend": {
+        "CC-110": 420,
+        "CC-220": 230,
+        "CC-330": 195,
+        "CC-440": 90
+      },
+      "totalUsd": 935,
+      "cumulativeUsd": 15460,
+      "zScore": 0.28,
+      "isAnomaly": false
+    },
+    {
+      "day": 18,
+      "dateLabel": "Nov 18",
+      "spend": {
+        "CC-110": 445,
+        "CC-220": 235,
+        "CC-330": 210,
+        "CC-440": 95
+      },
+      "totalUsd": 985,
+      "cumulativeUsd": 16445,
+      "zScore": 0.99,
+      "isAnomaly": false
+    },
+    {
+      "day": 19,
+      "dateLabel": "Nov 19",
+      "spend": {
+        "CC-110": 430,
+        "CC-220": 230,
+        "CC-330": 205,
+        "CC-440": 85
+      },
+      "totalUsd": 950,
+      "cumulativeUsd": 17395,
+      "zScore": 0.49,
+      "isAnomaly": false
+    },
+    {
+      "day": 20,
+      "dateLabel": "Nov 20",
+      "spend": {
+        "CC-110": 425,
+        "CC-220": 690,
+        "CC-330": 195,
+        "CC-440": 90
+      },
+      "totalUsd": 1400,
+      "cumulativeUsd": 18795,
+      "zScore": 6.87,
+      "isAnomaly": true
+    },
+    {
+      "day": 21,
+      "dateLabel": "Nov 21",
+      "spend": {
+        "CC-110": 370,
+        "CC-220": 780,
+        "CC-330": 175,
+        "CC-440": 80
+      },
+      "totalUsd": 1405,
+      "cumulativeUsd": 20200,
+      "zScore": 6.94,
+      "isAnomaly": true
+    },
+    {
+      "day": 22,
+      "dateLabel": "Nov 22",
+      "spend": {
+        "CC-110": 360,
+        "CC-220": 870,
+        "CC-330": 160,
+        "CC-440": 75
+      },
+      "totalUsd": 1465,
+      "cumulativeUsd": 21665,
+      "zScore": 7.8,
+      "isAnomaly": true
+    }
+  ],
+  "computedModels": [
+    {
+      "modelId": "claude-4-sonnet-fast",
+      "provider": "Anthropic Direct",
+      "workloadType": "LLM INFERENCE",
+      "region": "eu-west-2",
+      "inputTokensM": 5210,
+      "cachedTokensM": 2400,
+      "outputTokensM": 690,
+      "inputUsdPerM": 1,
+      "grossCostUsd": 14075,
+      "cacheSavingsUsd": 2160,
+      "netCostUsd": 11915,
+      "cacheHitPct": 46.1,
+      "sharePct": 55
+    },
+    {
+      "modelId": "text-embedding-v4-large",
+      "provider": "OpenAI Enterprise",
+      "workloadType": "EMBEDDINGS",
+      "region": "eu-west-2",
+      "inputTokensM": 41800,
+      "cachedTokensM": 0,
+      "outputTokensM": 0,
+      "inputUsdPerM": 0.13,
+      "grossCostUsd": 6500,
+      "cacheSavingsUsd": 0,
+      "netCostUsd": 6500,
+      "cacheHitPct": 0,
+      "sharePct": 30
+    },
+    {
+      "modelId": "gpt-5-mini",
+      "provider": "OpenAI Enterprise",
+      "workloadType": "LLM INFERENCE",
+      "region": "eu-west-2",
+      "inputTokensM": 2600,
+      "cachedTokensM": 900,
+      "outputTokensM": 310,
+      "inputUsdPerM": 0.4,
+      "grossCostUsd": 3574,
+      "cacheSavingsUsd": 324,
+      "netCostUsd": 3250,
+      "cacheHitPct": 34.6,
+      "sharePct": 15
+    }
+  ],
+  "costCenters": [
+    {
+      "code": "CC-110",
+      "department": "Search Relevance",
+      "lead": "R. Patel",
+      "budgetCapUsd": 13000,
+      "actualSpendUsd": 9025,
+      "spend72hUsd": 1155,
+      "baselineDailyUsd": 414.2105263157895,
+      "trailingDailyUsd": 385,
+      "trailingZScore": -1.61,
+      "utilizationPct": 69.4,
+      "shareOfTotalPct": 41.7
+    },
+    {
+      "code": "CC-220",
+      "department": "Document Ingestion",
+      "lead": "J. Moreau",
+      "budgetCapUsd": 8000,
+      "actualSpendUsd": 6550,
+      "spend72hUsd": 2340,
+      "baselineDailyUsd": 221.57894736842104,
+      "trailingDailyUsd": 780,
+      "trailingZScore": 37.1,
+      "utilizationPct": 81.9,
+      "shareOfTotalPct": 30.2
+    },
+    {
+      "code": "CC-330",
+      "department": "Analyst Copilot",
+      "lead": "A. Haddad",
+      "budgetCapUsd": 6000,
+      "actualSpendUsd": 4200,
+      "spend72hUsd": 530,
+      "baselineDailyUsd": 193.1578947368421,
+      "trailingDailyUsd": 176.66666666666666,
+      "trailingZScore": -2.08,
+      "utilizationPct": 70,
+      "shareOfTotalPct": 19.4
+    },
+    {
+      "code": "CC-440",
+      "department": "Experiments",
+      "lead": "T. Brennan",
+      "budgetCapUsd": 3000,
+      "actualSpendUsd": 1890,
+      "spend72hUsd": 245,
+      "baselineDailyUsd": 86.57894736842105,
+      "trailingDailyUsd": 81.66666666666667,
+      "trailingZScore": -1.78,
+      "utilizationPct": 63,
+      "shareOfTotalPct": 8.7
+    }
+  ],
+  "apiKeys": [
+    {
+      "keyId": "ak_live_search_rerank_01",
+      "label": "Search Re-Ranker",
+      "owner": "R. Patel (Search)",
+      "ownerEmail": "r.patel@ferrow.example",
+      "costCenterCode": "CC-110",
+      "workload": "Real-time search re-ranking",
+      "resources": "claude-4-sonnet-fast",
+      "rpmPeak": 480,
+      "rpmBaseline": 430,
+      "batchEligiblePct": 5,
+      "spendCycleUsd": 9025,
+      "spend72hUsd": 1155,
+      "zScore": -1.61,
+      "status": "NOMINAL"
+    },
+    {
+      "keyId": "ak_live_embed_backfill_03",
+      "label": "Corpus Re-Embedding Backfill",
+      "owner": "J. Moreau (Ingestion)",
+      "ownerEmail": "j.moreau@ferrow.example",
+      "costCenterCode": "CC-220",
+      "workload": "Full-corpus re-embedding backfill (v3 to v4 model migration)",
+      "resources": "text-embedding-v4-large",
+      "rpmPeak": 940,
+      "rpmBaseline": 260,
+      "batchEligiblePct": 100,
+      "spendCycleUsd": 6550,
+      "spend72hUsd": 2340,
+      "zScore": 37.1,
+      "status": "SPIKE_DETECTED"
+    },
+    {
+      "keyId": "ak_live_analyst_copilot_02",
+      "label": "Analyst Copilot",
+      "owner": "A. Haddad (Product)",
+      "ownerEmail": "a.haddad@ferrow.example",
+      "costCenterCode": "CC-330",
+      "workload": "In-app analyst assistant",
+      "resources": "claude-4-sonnet-fast",
+      "rpmPeak": 160,
+      "rpmBaseline": 140,
+      "batchEligiblePct": 10,
+      "spendCycleUsd": 4200,
+      "spend72hUsd": 530,
+      "zScore": -2.08,
+      "status": "NOMINAL"
+    },
+    {
+      "keyId": "ak_test_experiments_05",
+      "label": "Experiments Sandbox",
+      "owner": "T. Brennan (Data Science)",
+      "ownerEmail": "t.brennan@ferrow.example",
+      "costCenterCode": "CC-440",
+      "workload": "Offline experiments",
+      "resources": "mixed models",
+      "rpmPeak": 60,
+      "rpmBaseline": 50,
+      "batchEligiblePct": 90,
+      "spendCycleUsd": 1890,
+      "spend72hUsd": 245,
+      "zScore": -1.78,
+      "status": "NOMINAL"
+    }
+  ],
+  "offendingKey": {
+    "keyId": "ak_live_embed_backfill_03",
+    "label": "Corpus Re-Embedding Backfill",
+    "owner": "J. Moreau (Ingestion)",
+    "ownerEmail": "j.moreau@ferrow.example",
+    "costCenterCode": "CC-220",
+    "workload": "Full-corpus re-embedding backfill (v3 to v4 model migration)",
+    "resources": "text-embedding-v4-large",
+    "rpmPeak": 940,
+    "rpmBaseline": 260,
+    "batchEligiblePct": 100,
+    "spendCycleUsd": 6550,
+    "spend72hUsd": 2340,
+    "zScore": 37.1,
+    "status": "SPIKE_DETECTED"
+  },
+  "mitigation": {
+    "mode": "remediation",
+    "focusKey": {
+      "keyId": "ak_live_embed_backfill_03",
+      "label": "Corpus Re-Embedding Backfill",
+      "owner": "J. Moreau (Ingestion)",
+      "ownerEmail": "j.moreau@ferrow.example",
+      "costCenterCode": "CC-220",
+      "workload": "Full-corpus re-embedding backfill (v3 to v4 model migration)",
+      "resources": "text-embedding-v4-large",
+      "rpmPeak": 940,
+      "rpmBaseline": 260,
+      "batchEligiblePct": 100,
+      "spendCycleUsd": 6550,
+      "spend72hUsd": 2340,
+      "zScore": 37.1,
+      "status": "SPIKE_DETECTED"
+    },
+    "policy": {
+      "batchDiscountPct": 50,
+      "rpmCap": 300
+    },
+    "options": [
+      {
+        "id": "none",
+        "label": "No action",
+        "keyDailyUsd": 780,
+        "dailyRateUsd": 1423,
+        "eomUsd": 33052,
+        "capPct": 110.2,
+        "overageUsd": 3052,
+        "savingsUsd": 0,
+        "hoursUntilExhaustion": 140.5
+      },
+      {
+        "id": "batch",
+        "label": "Async Batch API (50% off 100% of calls)",
+        "keyDailyUsd": 390,
+        "dailyRateUsd": 1033,
+        "eomUsd": 29932,
+        "capPct": 99.8,
+        "overageUsd": 0,
+        "savingsUsd": 3120,
+        "hoursUntilExhaustion": null
+      },
+      {
+        "id": "rpm",
+        "label": "300 RPM token-bucket cap",
+        "keyDailyUsd": 256,
+        "dailyRateUsd": 899,
+        "eomUsd": 28857,
+        "capPct": 96.2,
+        "overageUsd": 0,
+        "savingsUsd": 4195,
+        "hoursUntilExhaustion": null
+      },
+      {
+        "id": "both",
+        "label": "Batch API + 300 RPM cap",
+        "keyDailyUsd": 128,
+        "dailyRateUsd": 771,
+        "eomUsd": 27834,
+        "capPct": 92.8,
+        "overageUsd": 0,
+        "savingsUsd": 5218,
+        "hoursUntilExhaustion": null
+      }
+    ],
+    "recommended": {
+      "id": "both",
+      "label": "Batch API + 300 RPM cap",
+      "keyDailyUsd": 128,
+      "dailyRateUsd": 771,
+      "eomUsd": 27834,
+      "capPct": 92.8,
+      "overageUsd": 0,
+      "savingsUsd": 5218,
+      "hoursUntilExhaustion": null
+    },
+    "capIncreaseUsd": 0,
+    "recommendedAction": "Move ak_live_embed_backfill_03 to the 50%-off Async Batch API and enforce a 300 RPM token-bucket cap: projected spend drops to $27,834 (92.8% of cap), back under the cap."
+  },
+  "reconciliation": {
+    "dailyLedgerUsd": 21665,
+    "costCenterLedgerUsd": 21665,
+    "apiKeyLedgerUsd": 21665,
+    "meterLedgerUsd": 21665
+  },
+  "metrics": {
+    "baselineDays": 19,
+    "baselineMeanUsd": 915.53,
+    "baselineStdDevUsd": 70.49,
+    "baselineMinUsd": 780,
+    "baselineMaxUsd": 985,
+    "baselineSpendUsd": 17395,
+    "peakDay": 22,
+    "peakDaySpendUsd": 1465,
+    "peakZScore": 7.8,
+    "anomalyDayCount": 3,
+    "last72hSpendUsd": 4270,
+    "trailingDailyVelocityUsd": 1423.33,
+    "velocityMultiplier": 1.55,
+    "currentNetSpendUsd": 21665,
+    "utilizationPct": 72.2,
+    "remainingCapUsd": 8335,
+    "hoursUntilExhaustion": 140.5,
+    "exhaustionUtcLabel": "2026-11-28 06:10 UTC",
+    "remainingDaysInCycle": 8,
+    "projectedEndOfMonthUsd": 33052,
+    "projectedOverageUsd": 3052,
+    "projectedUtilizationPct": 110.2,
+    "grossMeterTotalUsd": 24149,
+    "totalCacheSavingsUsd": 2484,
+    "blendedCacheHitPct": 42.3,
+    "slaMissed": false,
+    "slaCreditUsd": 0,
+    "subtotalBeforeTaxUsd": 21665,
+    "taxUsd": 4333,
+    "totalPayableUsd": 25998
+  },
+  "copy": {
+    "severityLabel": "WARNING",
+    "statusChip": "FORECAST WARNING // 70% ALERT LINE",
+    "kicker": "SPEND FORECAST WARNING · 70% ALERT LINE CROSSED · +7.8 SIGMA",
+    "subject": "[QuotaPulse Warning] 72.2% of cap used, breach forecast in 5.9 days",
+    "preview": "ws_prod_ferrow_02 is at 72.2% of its $30,000 cap and on pace for 110.2%. ak_live_embed_backfill_03 is the main driver.",
+    "primaryCta": {
+      "label": "Apply Batch + 300 RPM Policy",
+      "href": "https://ferrow.quotapulse.example/keys/ak_live_embed_backfill_03/policy"
+    },
+    "secondaryCta": {
+      "label": "Open Cost Explorer",
+      "href": "https://ferrow.quotapulse.example/workspaces/ws_prod_ferrow_02/explorer"
+    },
+    "headline": "72.2% OF MONTHLY CAP USED ($21,665 / $30,000)",
+    "countdownLabel": "CAP EXHAUSTS IN",
+    "countdownValue": "5.9 DAYS",
+    "eta": "5.9 DAYS",
+    "mitigationTitle": "REMEDIATION SIMULATOR"
+  }
+}

@@ -1,0 +1,97 @@
+/ QUOTAPULSE FINOPS · FERROW ANALYTICS LTD.
+
+GROWTH · MONTHLY · CYCLE 01 NOV 2026 TO 30 NOV 2026 · WORKSPACE ws_prod_ferrow_02 (eu-west-2 (London))
+
+FORECAST WARNING // 70% ALERT LINE
+
+ALERT FIN-2026-3307 · DAY 22/30
+
+SPEND FORECAST WARNING · 70% ALERT LINE CROSSED · +7.8 SIGMA
+
+72.2% OF MONTHLY CAP USED ($21,665 / $30,000)
+
+CAP EXHAUSTS IN
+
+5.9 DAYS
+
+Root cause: API key ak_live_embed_backfill_03 (CC-220 / Document Ingestion) burned $2,340 in 72h (4x its baseline). At this pace the cap is exhausted on 2026-11-28 06:10 UTC.
+
+[01] QUOTA UTILIZATION & BURN VELOCITY TELEMETRY
+
+CAP $30,000
+
+CYCLE QUOTA METER: $21,665.00 / $30,000.00 (72.2%)
+
+REMAINING: $8,335.00
+
+ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+
+■ BASELINE (DAYS 1-19): $17,395
+
+■ 72H SPIKE (DAYS 20-22): $4,270
+
+□ HEADROOM: $8,335
+
+72H BURN VELOCITY
+
+$1,423/d
+
+1.55x vs $916/d base
+
+30-DAY PROJECTION
+
+$33,052
+
++$3,052 (110.2%)
+
+PROMPT CACHE SAVED
+
+$2,484
+
+42.3% hit · 90% off cached
+
+REMEDIATION SIMULATOR · ak_live_embed_backfill_03
+
+Move ak_live_embed_backfill_03 to the 50%-off Async Batch API and enforce a 300 RPM token-bucket cap: projected spend drops to $27,834 (92.8% of cap), back under the cap.
+
+OPTION | KEY $/DAY | END OF CYCLE | SAVES
+No action | $780 | $33,052 (110.2%) | -
+Async Batch API (50% off 100% of calls) | $390 | $29,932 (99.8%) | -$3,120
+300 RPM token-bucket cap | $256 | $28,857 (96.2%) | -$4,195
+> Batch API + 300 RPM cap | $128 | $27,834 (92.8%) | -$5,218
+
+Apply Batch + 300 RPM Policy (https://ferrow.quotapulse.example/keys/ak_live_embed_backfill_03/policy)
+
+Open Cost Explorer (https://ferrow.quotapulse.example/workspaces/ws_prod_ferrow_02/explorer)
+
+[02] MODEL & GPU CLUSTER METER BREAKDOWN (DAYS 1-22)
+
+NET $21,665
+
+MODEL / CLUSTER | VOLUME | CACHE HIT | NET SPEND
+claude-4-sonnet-fast
+LLM INFERENCE · eu-west-2 | 5210M in / 690M out | 46.1% (-$2,160) | $11,915 (55%)
+text-embedding-v4-large
+EMBEDDINGS · eu-west-2 | 41800M in / 0M out | N/A | $6,500 (30%)
+gpt-5-mini
+LLM INFERENCE · eu-west-2 | 2600M in / 310M out | 34.6% (-$324) | $3,250 (15%)
+
+[03] API KEY ANOMALY & COST-CENTER ATTRIBUTION
+
+SPIKE: embed_backfill_03
+
+API KEY / OWNER | COST CENTER | 72H BURN | STATUS
+ak_live_search_rerank_01
+R. Patel (Search) · Peak 480 RPM | CC-110 | $1,155 | NOMINAL
+ak_live_embed_backfill_03
+J. Moreau (Ingestion) · Peak 940 RPM | CC-220 | $2,340 | SPIKE_DETECTED
+ak_live_analyst_copilot_02
+A. Haddad (Product) · Peak 160 RPM | CC-330 | $530 | NOMINAL
+ak_test_experiments_05
+T. Brennan (Data Science) · Peak 60 RPM | CC-440 | $245 | NOMINAL
+
+TELEMETRY DIGEST: FIN-2026-3307 · TRIGGERED 2026-11-22T09:40:00Z · SLA UPTIME 99.97% (TARGET MET)
+
+---
+
+QuotaPulse Enterprise FinOps Governance. Download CFO Chargeback PDF (https://ferrow.quotapulse.example/statements/2026-11) or configure webhook threshold rules (https://ferrow.quotapulse.example/alerts/policies).

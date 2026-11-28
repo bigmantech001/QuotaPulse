@@ -1,0 +1,219 @@
+Page 1140px: background #f7f6f0
+  Section 1140px
+    Column 1092px: background #0b0f19
+      Row 1044px: 2 side by side
+        Column 696px
+          Text 696px "/ QUOTAPULSE FINOPS · FERROW ANALYTICS LTD."
+          Text 696px "GROWTH · MONTHLY · BILLING CYCLE 01 NOV 2026 TO 30 NOV 2026 · WORKSPACE ws_prod…"
+        Column 348px
+          Text 348px "COST EXPLORER // WARNING"
+          Text 348px "ALERT FIN-2026-3307 · DAY 22/30"
+    Column 1092px: background #b45309
+      Row 1044px: 2 side by side
+        Column 756px
+          Text 756px "SPEND FORECAST WARNING · 70% ALERT LINE CROSSED · +7.8 SIGMA"
+          Heading h2 756px "72.2% OF MONTHLY CAP USED ($21,665 / $30,000)"
+        Column 276px: background #0b0f19
+          Text 252px "CAP EXHAUSTS IN"
+          Text 252px "5.9 DAYS"
+      Text 1044px "Root cause: API key ak_live_embed_backfill_03 (CC-220 / Document Ingestion) bur…"
+    Row 1092px: 2 side by side, stacked on phones
+      Column 697px: background #ffffff
+        Column 645px
+          Row 645px: 2 side by side
+            Column 430px
+              Text 430px "[01] WORKSPACE CYCLE-TO-DATE METRICS & BURN FORECAST"
+            Column 215px
+              Text 215px "DAY 22 OF 30 · HARD CAP $30,000"
+        Column 645px: background #faf9f4
+          Row 611px: 4 side by side, stacked on phones
+            Column 143px
+              Column 143px
+                Text 143px "NET CYCLE SPEND"
+                Text 143px "$21,665"
+                Text 143px "72.2% of $30,000 cap"
+            Column 142px
+              Column 142px
+                Text 142px "72H BURN VELOCITY"
+                Text 142px "$1,423/d"
+                Text 142px "1.55x vs $916/d mean"
+            Column 142px
+              Column 142px
+                Text 142px "30-DAY FORECAST"
+                Text 142px "$33,052"
+                Text 142px "+$3,052 overage (110.2%)"
+            Column 142px
+              Column 142px
+                Text 142px "CACHE DISCOUNTS"
+                Text 142px "-$2,484"
+                Text 142px "Gross usage $24,149"
+        Column 645px: background #eef2ff
+          Row 611px: 2 side by side
+            Column 446px
+              Text 446px "REMEDIATION SIMULATOR · 8 DAYS LEFT IN CYCLE"
+              Text 446px "Move ak_live_embed_backfill_03 to the 50%-off Async Batch API and enforce a 300…"
+            Column 149px
+              Button: background #3730a3 "Apply Policy Now" → https://ferrow.quotapulse.example/keys/ak_live_embed_backfill_03/policy
+          Table 611px
+            TableRow 609px: background #0b0f19
+              TableCell 153px "OPTION"
+              TableCell 152px "KEY $/DAY"
+              TableCell 152px "END OF CYCLE"
+              TableCell 152px "SAVES"
+            TableRow 609px: background #ffffff
+              TableCell 153px "No action"
+              TableCell 152px "$780"
+              TableCell 152px "$33,052 (110.2%)"
+              TableCell 152px "-"
+            TableRow 609px: background #ffffff
+              TableCell 153px "Async Batch API (50% off 100% of calls)"
+              TableCell 152px "$390"
+              TableCell 152px "$29,932 (99.8%)"
+              TableCell 152px "-$3,120"
+            TableRow 609px: background #ffffff
+              TableCell 153px "300 RPM token-bucket cap"
+              TableCell 152px "$256"
+              TableCell 152px "$28,857 (96.2%)"
+              TableCell 152px "-$4,195"
+            TableRow 609px: background #eef2ff
+              TableCell 153px "> Batch API + 300 RPM cap"
+              TableCell 152px "$128"
+              TableCell 152px "$27,834 (92.8%)"
+              TableCell 152px "-$5,218"
+      Column 375px: background #0b0f19
+        Column 323px
+          Text 323px "ROOT-CAUSE ANOMALY SIGNATURE"
+          Heading h2 323px "ak_live_embed_backfill_03"
+          Text 323px "CC-220 / Document Ingestion · j.moreau@ferrow.example"
+        Column 323px: background #1e293b
+          Row 293px: 2 side by side
+            Column 147px
+              Text 147px "RUN-RATE VS BASELINE"
+              Text 147px "3.5x"
+            Column 146px
+              Text 146px "72H KEY BURN"
+              Text 146px "$2,340"
+          Text 293px "Full-corpus re-embedding backfill (v3 to v4 model migration) · peak 940 RPM vs …"
+        Button: background #b45309 "Apply Batch + 300 RPM Policy" → https://ferrow.quotapulse.example/keys/ak_live_embed_backfill_03/policy
+    Column 1092px: background #ffffff
+      Column 1040px
+        Row 1040px: 2 side by side
+          Column 693px
+            Text 693px "[02] 30-DAY DAILY BURN BARS & CUMULATIVE SPEND TRAJECTORY"
+          Column 347px
+            Text 347px "BASELINE MEAN $916/D (SIGMA $70) · DAY 22: $1,465"
+      Svg 1040px (69 shapes)
+      Row 1040px: 3 side by side
+        Column 347px
+          Text 347px "■ INDIGO BARS: Days 1-19 nominal ($780 - $985/d)"
+        Column 347px
+          Text 347px "■ CRIMSON BARS: Days 20-22 anomaly, z >= 3 ($1,400 - $1,465/d)"
+        Column 346px
+          Text 346px "─ BLACK / AMBER CURVE: Cumulative Spend vs $30,000 Cap"
+    Column 1092px: background #ffffff
+      Column 1040px
+        Row 1040px: 2 side by side
+          Column 693px
+            Text 693px "[03] METERED LLM INFERENCE & DEDICATED GPU CLUSTER LEDGER"
+          Column 347px
+            Text 347px "GROSS $24,149 − CACHE $2,484 = NET $21,665"
+      Table 1040px
+        TableRow 1036px: background #0b0f19
+          TableCell 148px "MODEL / GPU RESOURCE"
+          TableCell 148px "PROVIDER / REGION"
+          TableCell 148px "INPUT / CACHED"
+          TableCell 148px "OUTPUT / HOURS"
+          TableCell 148px "GROSS COST"
+          TableCell 148px "CACHE SAVED"
+          TableCell 148px "NET SPEND"
+        TableRow 1036px: background #ffffff
+          TableCell 148px "claude-4-sonnet-fast"
+          TableCell 148px "Anthropic Direct · eu-west-2"
+          TableCell 148px "5210.0M (46.1% hit)"
+          TableCell 148px "690.0M tok"
+          TableCell 148px "$14,075.00"
+          TableCell 148px "-$2,160.00"
+          TableCell 148px "$11,915.00 (55%)"
+        TableRow 1036px: background #faf9f4
+          TableCell 148px "text-embedding-v4-large"
+          TableCell 148px "OpenAI Enterprise · eu-west-2"
+          TableCell 148px "41800.0M (0% hit)"
+          TableCell 148px "0.0M tok"
+          TableCell 148px "$6,500.00"
+          TableCell 148px "$0.00"
+          TableCell 148px "$6,500.00 (30%)"
+        TableRow 1036px: background #ffffff
+          TableCell 148px "gpt-5-mini"
+          TableCell 148px "OpenAI Enterprise · eu-west-2"
+          TableCell 148px "2600.0M (34.6% hit)"
+          TableCell 148px "310.0M tok"
+          TableCell 148px "$3,574.00"
+          TableCell 148px "-$324.00"
+          TableCell 148px "$3,250.00 (15%)"
+    Row 1092px: 2 side by side, stacked on phones
+      Column 536px: background #ffffff
+        Column 484px
+          Row 484px: 2 side by side
+            Column 323px
+              Text 323px "[04] DEPARTMENT COST-CENTER CHARGEBACK LEDGER"
+            Column 161px
+              Text 161px "4 COST CENTERS"
+        Table 484px
+          TableRow 482px: background #faf9f4
+            TableCell 121px "CODE / DEPT"
+            TableCell 121px "BUDGET"
+            TableCell 120px "ACTUAL"
+            TableCell 120px "UTIL %"
+          TableRow 482px: background #ffffff
+            TableCell 121px "CC-110 · Search Relevance"
+            TableCell 121px "$13,000"
+            TableCell 120px "$9,025"
+            TableCell 120px "69.4%"
+          TableRow 482px: background #ffffff
+            TableCell 121px "CC-220 · Document Ingestion"
+            TableCell 121px "$8,000"
+            TableCell 120px "$6,550"
+            TableCell 120px "81.9%"
+          TableRow 482px: background #ffffff
+            TableCell 121px "CC-330 · Analyst Copilot"
+            TableCell 121px "$6,000"
+            TableCell 120px "$4,200"
+            TableCell 120px "70%"
+          TableRow 482px: background #ffffff
+            TableCell 121px "CC-440 · Experiments"
+            TableCell 121px "$3,000"
+            TableCell 120px "$1,890"
+            TableCell 120px "63%"
+      Column 536px: background #ffffff
+        Column 484px
+          Row 484px: 2 side by side
+            Column 323px
+              Text 323px "[05] API KEY TELEMETRY & RATE-LIMIT GOVERNANCE"
+            Column 161px
+              Text 161px "4 ACTIVE KEYS"
+        Table 484px
+          TableRow 482px: background #faf9f4
+            TableCell 121px "KEY ID"
+            TableCell 121px "PEAK RPM"
+            TableCell 120px "CYCLE SPEND"
+            TableCell 120px "STATE"
+          TableRow 482px: background #ffffff
+            TableCell 121px "ak_live_search_rerank_01"
+            TableCell 121px "480"
+            TableCell 120px "$9,025"
+            TableCell 120px "NOMINAL"
+          TableRow 482px: background #fffbeb
+            TableCell 121px "ak_live_embed_backfill_03"
+            TableCell 121px "940"
+            TableCell 120px "$6,550"
+            TableCell 120px "SPIKE_DETECTED"
+          TableRow 482px: background #ffffff
+            TableCell 121px "ak_live_analyst_copilot_02"
+            TableCell 121px "160"
+            TableCell 120px "$4,200"
+            TableCell 120px "NOMINAL"
+          TableRow 482px: background #ffffff
+            TableCell 121px "ak_test_experiments_05"
+            TableCell 121px "60"
+            TableCell 120px "$1,890"
+            TableCell 120px "NOMINAL"

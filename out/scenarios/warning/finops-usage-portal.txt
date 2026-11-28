@@ -1,0 +1,116 @@
+/ QUOTAPULSE FINOPS · FERROW ANALYTICS LTD.
+
+GROWTH · MONTHLY · BILLING CYCLE 01 NOV 2026 TO 30 NOV 2026 · WORKSPACE ws_prod_ferrow_02 (eu-west-2 (London))
+
+COST EXPLORER // WARNING
+
+ALERT FIN-2026-3307 · DAY 22/30
+
+SPEND FORECAST WARNING · 70% ALERT LINE CROSSED · +7.8 SIGMA
+
+72.2% OF MONTHLY CAP USED ($21,665 / $30,000)
+
+CAP EXHAUSTS IN
+
+5.9 DAYS
+
+Root cause: API key ak_live_embed_backfill_03 (CC-220 / Document Ingestion) burned $2,340 in 72h (4x its baseline). At this pace the cap is exhausted on 2026-11-28 06:10 UTC.
+
+[01] WORKSPACE CYCLE-TO-DATE METRICS & BURN FORECAST
+
+DAY 22 OF 30 · HARD CAP $30,000
+
+NET CYCLE SPEND
+
+$21,665
+
+72.2% of $30,000 cap
+
+72H BURN VELOCITY
+
+$1,423/d
+
+1.55x vs $916/d mean
+
+30-DAY FORECAST
+
+$33,052
+
++$3,052 overage (110.2%)
+
+CACHE DISCOUNTS
+
+-$2,484
+
+Gross usage $24,149
+
+REMEDIATION SIMULATOR · 8 DAYS LEFT IN CYCLE
+
+Move ak_live_embed_backfill_03 to the 50%-off Async Batch API and enforce a 300 RPM token-bucket cap: projected spend drops to $27,834 (92.8% of cap), back under the cap.
+
+Apply Policy Now (https://ferrow.quotapulse.example/keys/ak_live_embed_backfill_03/policy)
+
+OPTION | KEY $/DAY | END OF CYCLE | SAVES
+No action | $780 | $33,052 (110.2%) | -
+Async Batch API (50% off 100% of calls) | $390 | $29,932 (99.8%) | -$3,120
+300 RPM token-bucket cap | $256 | $28,857 (96.2%) | -$4,195
+> Batch API + 300 RPM cap | $128 | $27,834 (92.8%) | -$5,218
+
+ROOT-CAUSE ANOMALY SIGNATURE
+
+AK_LIVE_EMBED_BACKFILL_03
+
+CC-220 / Document Ingestion · j.moreau@ferrow.example
+
+RUN-RATE VS BASELINE
+
+3.5x
+
+72H KEY BURN
+
+$2,340
+
+Full-corpus re-embedding backfill (v3 to v4 model migration) · peak 940 RPM vs 260 baseline
+
+Apply Batch + 300 RPM Policy (https://ferrow.quotapulse.example/keys/ak_live_embed_backfill_03/policy)
+
+[02] 30-DAY DAILY BURN BARS & CUMULATIVE SPEND TRAJECTORY
+
+BASELINE MEAN $916/D (SIGMA $70) · DAY 22: $1,465
+
+[QuotaPulse 30-day daily burn bars and cumulative spend trajectory against the $30,000 cap]
+
+■ INDIGO BARS: Days 1-19 nominal ($780 - $985/d)
+
+■ CRIMSON BARS: Days 20-22 anomaly, z >= 3 ($1,400 - $1,465/d)
+
+─ BLACK / AMBER CURVE: Cumulative Spend vs $30,000 Cap
+
+[03] METERED LLM INFERENCE & DEDICATED GPU CLUSTER LEDGER
+
+GROSS $24,149 − CACHE $2,484 = NET $21,665
+
+MODEL / GPU RESOURCE | PROVIDER / REGION | INPUT / CACHED | OUTPUT / HOURS | GROSS COST | CACHE SAVED | NET SPEND
+claude-4-sonnet-fast | Anthropic Direct · eu-west-2 | 5210.0M (46.1% hit) | 690.0M tok | $14,075.00 | -$2,160.00 | $11,915.00 (55%)
+text-embedding-v4-large | OpenAI Enterprise · eu-west-2 | 41800.0M (0% hit) | 0.0M tok | $6,500.00 | $0.00 | $6,500.00 (30%)
+gpt-5-mini | OpenAI Enterprise · eu-west-2 | 2600.0M (34.6% hit) | 310.0M tok | $3,574.00 | -$324.00 | $3,250.00 (15%)
+
+[04] DEPARTMENT COST-CENTER CHARGEBACK LEDGER
+
+4 COST CENTERS
+
+CODE / DEPT | BUDGET | ACTUAL | UTIL %
+CC-110 · Search Relevance | $13,000 | $9,025 | 69.4%
+CC-220 · Document Ingestion | $8,000 | $6,550 | 81.9%
+CC-330 · Analyst Copilot | $6,000 | $4,200 | 70%
+CC-440 · Experiments | $3,000 | $1,890 | 63%
+
+[05] API KEY TELEMETRY & RATE-LIMIT GOVERNANCE
+
+4 ACTIVE KEYS
+
+KEY ID | PEAK RPM | CYCLE SPEND | STATE
+ak_live_search_rerank_01 | 480 | $9,025 | NOMINAL
+ak_live_embed_backfill_03 | 940 | $6,550 | SPIKE_DETECTED
+ak_live_analyst_copilot_02 | 160 | $4,200 | NOMINAL
+ak_test_experiments_05 | 60 | $1,890 | NOMINAL
