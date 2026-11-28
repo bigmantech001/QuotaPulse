@@ -1,385 +1,282 @@
 /**
  * QuotaPulse - Cloud & AI FinOps Telemetry Engine (`src/data.ts`)
  *
- * One raw workspace telemetry log (19 days of daily spend records, 5 model/GPU meters,
- * 4 API keys, and 4 department cost centers for Vanguard AI Labs Inc.) drives all four
- * Hyper Elements roots (Email, Page, Document PDF, Canvas PNG/SVG) and the brand template.
+ * Turns one scenario's raw telemetry (`src/scenarios/*.ts`: daily spend per cost center, model/GPU meters,
+ * API keys, remediation policy) into the snapshot every Hyper Elements root renders from. Everything shown in
+ * the Email, Page, Document, Canvas and brand template is derived here:
  *
- * Every financial and statistical metric is computed from first principles:
- * - Baseline daily mean, standard deviation (sigma), and peak Z-score anomaly detection
- * - Cycle-to-date net spend, cap utilization %, and 72-hour trailing burn velocity
- * - Exact hours until hard cap exhaustion and projected 30-day end-of-cycle overage
- * - Prompt-cache savings, SLA uptime credit memo (5%), cost-center chargebacks, and tax
+ * - Baseline daily mean / standard deviation and per-day z-scores (anomaly at z >= 3)
+ * - Per-cost-center trailing-72h z-scores, which decide each API key's status and the offending key
+ * - Utilization, 72h burn velocity, hours until cap exhaustion and the end-of-cycle forecast
+ * - Prompt-cache savings (cached volume x list price x cache discount) and the metered ledger
+ * - A remediation simulator comparing no action, Batch API only, RPM cap only and both
+ * - SLA credit (only when the SLA was missed), tax and net payable
+ * - Severity (nominal / warning / critical), which drives every root's colors, copy and calls to action
+ *
+ * Three ledgers must agree: daily records, cost-center chargebacks / API keys (derived from the daily records)
+ * and the model meter ledger. If the meters don't tie out to the cent, the build stops.
  */
+import type { ApiKeyInput, ScenarioInput } from "./types";
+import { SCENARIOS, selectedScenarioId } from "./scenarios";
 
-export interface DailyBurnRecord {
-  day: number; // 1..19 (Nov 1..Nov 19)
-  dateLabel: string;
-  coreProductUsd: number;
-  evalPipelineUsd: number;
-  supportCopilotUsd: number;
-  sandboxUsd: number;
-}
+export type Severity = "nominal" | "warning" | "critical";
+export type MitigationOptionId = "none" | "batch" | "rpm" | "both";
 
-export interface ComputedDailyBurn extends DailyBurnRecord {
-  totalUsd: number;
-  cumulativeUsd: number;
-  isAnomaly: boolean;
-  zScore: number;
-}
-
-export interface ModelMeterRecord {
-  modelId: string;
-  provider: string;
-  workloadType: "LLM INFERENCE" | "GPU CLUSTER" | "EMBEDDINGS";
-  region: string;
-  inputUnitsM: number; // millions of tokens or GPU hours
-  cachedUnitsM: number;
-  outputUnitsM: number;
-  grossCostUsd: number;
-  cacheSavingsUsd: number;
-}
-
-export interface ComputedModelMeter extends ModelMeterRecord {
-  netCostUsd: number;
-  sharePct: number;
-  cacheHitPct: number;
-}
-
-export interface ApiKeyTelemetry {
-  keyId: string;
-  label: string;
-  owner: string;
-  costCenterCode: string;
-  rpmPeak: number;
-  spend72hUsd: number;
-  spendCycleUsd: number;
-  status: "SPIKE_DETECTED" | "NOMINAL" | "THROTTLED";
-}
-
-export interface CostCenterAllocation {
-  code: string;
-  department: string;
-  lead: string;
-  budgetCapUsd: number;
-  actualSpendUsd: number;
-  utilizationPct: number;
-  shareOfTotalPct: number;
-}
-
-export const RAW_FINOPS_LOG = {
-  alertId: "FIN-2026-8841",
-  triggeredAtUtc: "2026-11-19T22:15:00Z",
-  workspace: {
-    id: "ws_prod_vanguard_09",
-    organization: "VANGUARD AI LABS INC.",
-    tier: "ENTERPRISE COMMITTED · ANNUAL",
-    primaryRegion: "us-east-1 (N. Virginia)",
-    billingCycleLabel: "01 NOV 2026 TO 30 NOV 2026",
-    currentDay: 19,
-    totalDaysInCycle: 30,
-    monthlyCapUsd: 50000.0,
-    softAlertThresholdPct: 85.0,
-    slaTargetPct: 99.95,
-    slaActualPct: 99.92,
-    slaCreditRatePct: 5.0,
-    vatRatePct: 8.1,
-  },
-  incidentSummary: {
-    offendingKeyId: "ak_live_eval_swarm_04",
-    offendingWorkload: "Autonomous Multi-Agent SWE-Bench Evaluation Loop (Unbounded Retry)",
-    costCenter: "CC-204 / Autonomous Eval Pipeline",
-    ownerEmail: "m.chen@vanguard-ai.example",
-    recommendedAction:
-      "Migrate eval_swarm_04 to 50%-off Async Batch API and enforce 120 RPM token-bucket cap.",
-    projectedRemediationSavingsUsd: 16420.0,
-  },
-  dailyRecords: [
-    { day: 1, dateLabel: "Nov 01", coreProductUsd: 980, evalPipelineUsd: 420, supportCopilotUsd: 260, sandboxUsd: 170 },
-    { day: 2, dateLabel: "Nov 02", coreProductUsd: 940, evalPipelineUsd: 410, supportCopilotUsd: 250, sandboxUsd: 160 },
-    { day: 3, dateLabel: "Nov 03", coreProductUsd: 1020, evalPipelineUsd: 460, supportCopilotUsd: 280, sandboxUsd: 185 },
-    { day: 4, dateLabel: "Nov 04", coreProductUsd: 1050, evalPipelineUsd: 480, supportCopilotUsd: 290, sandboxUsd: 190 },
-    { day: 5, dateLabel: "Nov 05", coreProductUsd: 1010, evalPipelineUsd: 455, supportCopilotUsd: 275, sandboxUsd: 180 },
-    { day: 6, dateLabel: "Nov 06", coreProductUsd: 1060, evalPipelineUsd: 490, supportCopilotUsd: 285, sandboxUsd: 195 },
-    { day: 7, dateLabel: "Nov 07", coreProductUsd: 960, evalPipelineUsd: 430, supportCopilotUsd: 255, sandboxUsd: 165 },
-    { day: 8, dateLabel: "Nov 08", coreProductUsd: 950, evalPipelineUsd: 415, supportCopilotUsd: 245, sandboxUsd: 160 },
-    { day: 9, dateLabel: "Nov 09", coreProductUsd: 1080, evalPipelineUsd: 510, supportCopilotUsd: 295, sandboxUsd: 195 },
-    { day: 10, dateLabel: "Nov 10", coreProductUsd: 1090, evalPipelineUsd: 520, supportCopilotUsd: 300, sandboxUsd: 200 },
-    { day: 11, dateLabel: "Nov 11", coreProductUsd: 1040, evalPipelineUsd: 485, supportCopilotUsd: 280, sandboxUsd: 185 },
-    { day: 12, dateLabel: "Nov 12", coreProductUsd: 1070, evalPipelineUsd: 505, supportCopilotUsd: 290, sandboxUsd: 190 },
-    { day: 13, dateLabel: "Nov 13", coreProductUsd: 1100, evalPipelineUsd: 525, supportCopilotUsd: 305, sandboxUsd: 195 },
-    { day: 14, dateLabel: "Nov 14", coreProductUsd: 990, evalPipelineUsd: 445, supportCopilotUsd: 265, sandboxUsd: 170 },
-    { day: 15, dateLabel: "Nov 15", coreProductUsd: 970, evalPipelineUsd: 435, supportCopilotUsd: 260, sandboxUsd: 165 },
-    { day: 16, dateLabel: "Nov 16", coreProductUsd: 1110, evalPipelineUsd: 540, supportCopilotUsd: 310, sandboxUsd: 200 },
-    // 72-Hour Unbounded Agentic Eval Loop Surge (Days 17, 18, 19)
-    { day: 17, dateLabel: "Nov 17", coreProductUsd: 1120, evalPipelineUsd: 2480, supportCopilotUsd: 310, sandboxUsd: 210 },
-    { day: 18, dateLabel: "Nov 18", coreProductUsd: 1150, evalPipelineUsd: 2940, supportCopilotUsd: 315, sandboxUsd: 215 },
-    { day: 19, dateLabel: "Nov 19", coreProductUsd: 1165, evalPipelineUsd: 3425, supportCopilotUsd: 320, sandboxUsd: 220 },
-  ] satisfies DailyBurnRecord[],
-  modelMeters: [
-    {
-      modelId: "claude-4-opus-202608",
-      provider: "Anthropic Direct",
-      workloadType: "LLM INFERENCE",
-      region: "us-east-1",
-      inputUnitsM: 1280.4,
-      cachedUnitsM: 742.0,
-      outputUnitsM: 318.6,
-      grossCostUsd: 25490.0,
-      cacheSavingsUsd: 5820.0,
-    },
-    {
-      modelId: "H100-80GB-SXM5 (8x Node)",
-      provider: "QuotaPulse Dedicated GPU",
-      workloadType: "GPU CLUSTER",
-      region: "us-east-1",
-      inputUnitsM: 4.12, // 4,120 GPU hours represented in table
-      cachedUnitsM: 0,
-      outputUnitsM: 4.12,
-      grossCostUsd: 13840.0,
-      cacheSavingsUsd: 0.0,
-    },
-    {
-      modelId: "gpt-5-turbo-preview",
-      provider: "OpenAI Enterprise",
-      workloadType: "LLM INFERENCE",
-      region: "us-east-1",
-      inputUnitsM: 1840.0,
-      cachedUnitsM: 1210.0,
-      outputUnitsM: 420.5,
-      grossCostUsd: 10945.0,
-      cacheSavingsUsd: 3180.0,
-    },
-    {
-      modelId: "claude-4-sonnet-fast",
-      provider: "Anthropic Direct",
-      workloadType: "LLM INFERENCE",
-      region: "eu-central-1",
-      inputUnitsM: 2190.0,
-      cachedUnitsM: 1580.0,
-      outputUnitsM: 510.0,
-      grossCostUsd: 4510.0,
-      cacheSavingsUsd: 1340.0,
-    },
-    {
-      modelId: "text-embedding-v4-large",
-      provider: "OpenAI Enterprise",
-      workloadType: "EMBEDDINGS",
-      region: "us-east-1",
-      inputUnitsM: 8420.0,
-      cachedUnitsM: 0,
-      outputUnitsM: 0,
-      grossCostUsd: 880.0,
-      cacheSavingsUsd: 0.0,
-    },
-  ] satisfies ModelMeterRecord[],
-  apiKeys: [
-    {
-      keyId: "ak_live_eval_swarm_04",
-      label: "SWE-Bench Agentic Eval Runner",
-      owner: "M. Chen (Eval Infra)",
-      costCenterCode: "CC-204",
-      rpmPeak: 1480,
-      spend72hUsd: 8845.0,
-      spendCycleUsd: 16365.0,
-      status: "SPIKE_DETECTED",
-    },
-    {
-      keyId: "ak_live_prod_orchestrator_01",
-      label: "Production SaaS Agent Router",
-      owner: "S. Kovács (Core Platform)",
-      costCenterCode: "CC-101",
-      rpmPeak: 620,
-      spend72hUsd: 3435.0,
-      spendCycleUsd: 19855.0,
-      status: "NOMINAL",
-    },
-    {
-      keyId: "ak_live_zendesk_copilot_02",
-      label: "Tier-1 Support Resolution Agent",
-      owner: "L. Okafor (CX Ops)",
-      costCenterCode: "CC-302",
-      rpmPeak: 210,
-      spend72hUsd: 945.0,
-      spendCycleUsd: 5395.0,
-      status: "NOMINAL",
-    },
-    {
-      keyId: "ak_test_research_sandbox_07",
-      label: "R&D Prompt & Fine-Tune Sandbox",
-      owner: "D. Lindqvist (Applied AI)",
-      costCenterCode: "CC-409",
-      rpmPeak: 95,
-      spend72hUsd: 645.0,
-      spendCycleUsd: 3550.0,
-      status: "NOMINAL",
-    },
-  ] satisfies ApiKeyTelemetry[],
-  costCenterMeta: [
-    { code: "CC-101", department: "Core Product Inference", lead: "S. Kovács", budgetCapUsd: 24000 },
-    { code: "CC-204", department: "Autonomous Eval Pipeline", lead: "M. Chen", budgetCapUsd: 12000 },
-    { code: "CC-302", department: "Customer Support Copilot", lead: "L. Okafor", budgetCapUsd: 8000 },
-    { code: "CC-409", department: "Applied AI R&D Sandbox", lead: "D. Lindqvist", budgetCapUsd: 6000 },
-  ],
+const round2 = (n: number) => Math.round(n * 100) / 100;
+const round1 = (n: number) => Math.round(n * 10) / 10;
+const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
+const mean = (xs: number[]) => sum(xs) / xs.length;
+const stdDev = (xs: number[]) => {
+  const m = mean(xs);
+  return Math.sqrt(mean(xs.map((x) => (x - m) ** 2)));
 };
+const usd0 = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;
 
-// --- Deterministic Statistical & Financial Engine ---
+/** "25.1 HOURS" under two days, else "4.6 DAYS". */
+export function formatDuration(hours: number): string {
+  return hours < 48 ? `${round1(hours)} HOURS` : `${round1(hours / 24)} DAYS`;
+}
 
-export function buildComputedFinOpsSnapshot() {
-  const { workspace, dailyRecords, modelMeters, apiKeys, costCenterMeta, incidentSummary } =
-    RAW_FINOPS_LOG;
+export function buildSnapshot(input: ScenarioInput) {
+  const { workspace, dailyRecords, modelMeters, costCenters: ccInput, apiKeys: keyInput, policy } = input;
+  const cap = workspace.monthlyCapUsd;
+  const ccCodes = ccInput.map((c) => c.code);
 
-  // 1. Baseline statistics across Days 1..16 (pre-spike)
-  const baselineTotals = dailyRecords
-    .slice(0, 16)
-    .map((r) => r.coreProductUsd + r.evalPipelineUsd + r.supportCopilotUsd + r.sandboxUsd);
-  const baselineMeanUsd =
-    baselineTotals.reduce((acc, v) => acc + v, 0) / baselineTotals.length;
-  const baselineVariance =
-    baselineTotals.reduce((acc, v) => acc + (v - baselineMeanUsd) ** 2, 0) /
-    baselineTotals.length;
-  const baselineStdDevUsd = Math.sqrt(baselineVariance);
+  if (dailyRecords.length !== workspace.currentDay) {
+    throw new Error(`${input.id}: ${dailyRecords.length} daily records for currentDay ${workspace.currentDay}`);
+  }
 
-  // 2. Daily records with cumulative spend & Z-score
-  let runningCumulative = 0;
-  const computedDaily: ComputedDailyBurn[] = dailyRecords.map((r) => {
-    const totalUsd = r.coreProductUsd + r.evalPipelineUsd + r.supportCopilotUsd + r.sandboxUsd;
-    runningCumulative += totalUsd;
-    const zScore = Number(((totalUsd - baselineMeanUsd) / baselineStdDevUsd).toFixed(2));
-    return {
-      ...r,
-      totalUsd,
-      cumulativeUsd: runningCumulative,
-      isAnomaly: zScore >= 3.0,
-      zScore,
-    };
+  // 1. Baseline window = every day before the trailing 72h.
+  const trailingDays = 3;
+  const baselineDays = workspace.currentDay - trailingDays;
+  const dayTotal = (r: (typeof dailyRecords)[number]) => sum(ccCodes.map((c) => r.spend[c] ?? 0));
+  const totals = dailyRecords.map(dayTotal);
+  const baselineTotals = totals.slice(0, baselineDays);
+  const baselineMeanUsd = mean(baselineTotals);
+  const baselineStdDevUsd = stdDev(baselineTotals);
+
+  let running = 0;
+  const computedDaily = dailyRecords.map((r, i) => {
+    const totalUsd = totals[i];
+    running += totalUsd;
+    const zScore = round2((totalUsd - baselineMeanUsd) / baselineStdDevUsd);
+    return { ...r, totalUsd, cumulativeUsd: running, zScore, isAnomaly: zScore >= 3 };
   });
+  const currentNetSpendUsd = running;
+  const last = computedDaily[computedDaily.length - 1];
+  const anomalyDays = computedDaily.filter((d) => d.isAnomaly);
 
-  const currentNetSpendUsd = runningCumulative;
-  const peakDayRecord = computedDaily[computedDaily.length - 1];
-  const peakZScore = peakDayRecord.zScore;
-
-  // 3. Trailing 72h burn velocity vs baseline & exhaustion forecast
-  const last72hSpendUsd = computedDaily
-    .slice(-3)
-    .reduce((acc, r) => acc + r.totalUsd, 0);
-  const trailingDailyVelocityUsd = Number((last72hSpendUsd / 3).toFixed(2));
-  const velocityMultiplier = Number((trailingDailyVelocityUsd / baselineMeanUsd).toFixed(2));
-
-  const utilizationPct = Number(
-    ((currentNetSpendUsd / workspace.monthlyCapUsd) * 100).toFixed(1)
-  );
-  const remainingCapUsd = Math.max(0, workspace.monthlyCapUsd - currentNetSpendUsd);
-  const hoursUntilExhaustion = Number(
-    ((remainingCapUsd / trailingDailyVelocityUsd) * 24).toFixed(1)
-  );
-  const remainingDaysInCycle = workspace.totalDaysInCycle - workspace.currentDay;
-  const projectedEndOfMonthUsd = Math.round(
-    currentNetSpendUsd + trailingDailyVelocityUsd * remainingDaysInCycle
-  );
-  const projectedOverageUsd = Math.max(0, projectedEndOfMonthUsd - workspace.monthlyCapUsd);
-  const projectedUtilizationPct = Number(
-    ((projectedEndOfMonthUsd / workspace.monthlyCapUsd) * 100).toFixed(1)
-  );
-  const postRemediationProjectedUsd = 48540;
-  const projectedRemediationSavingsUsd = projectedEndOfMonthUsd - postRemediationProjectedUsd;
-  const postRemediationCapPct = Number(
-    ((postRemediationProjectedUsd / workspace.monthlyCapUsd) * 100).toFixed(1)
-  );
-
-  // Exhaustion timestamp from triggeredAtUtc
-  const triggerMs = Date.parse(RAW_FINOPS_LOG.triggeredAtUtc);
-  const exhaustionDate = new Date(triggerMs + hoursUntilExhaustion * 3600 * 1000);
-  const exhaustionUtcLabel = `${exhaustionDate.toISOString().slice(0, 10)} ${exhaustionDate
-    .toISOString()
-    .slice(11, 16)} UTC`;
-
-  // 4. Model meter totals & prompt cache savings
-  const grossMeterTotalUsd = modelMeters.reduce((s, m) => s + m.grossCostUsd, 0);
-  const totalCacheSavingsUsd = modelMeters.reduce((s, m) => s + m.cacheSavingsUsd, 0);
-  const netMeterTotalUsd = grossMeterTotalUsd - totalCacheSavingsUsd;
-
-  const computedModels: ComputedModelMeter[] = modelMeters.map((m) => {
-    const netCostUsd = m.grossCostUsd - m.cacheSavingsUsd;
-    const sharePct = Number(((netCostUsd / netMeterTotalUsd) * 100).toFixed(1));
-    const cacheHitPct =
-      m.inputUnitsM > 0 && m.cachedUnitsM > 0
-        ? Number(((m.cachedUnitsM / m.inputUnitsM) * 100).toFixed(1))
-        : 0;
-    return {
-      ...m,
-      netCostUsd,
-      sharePct,
-      cacheHitPct,
-    };
-  });
-
-  // 5. Department Cost-Center Chargeback Allocation
-  const ccTotals = {
-    "CC-101": dailyRecords.reduce((s, r) => s + r.coreProductUsd, 0),
-    "CC-204": dailyRecords.reduce((s, r) => s + r.evalPipelineUsd, 0),
-    "CC-302": dailyRecords.reduce((s, r) => s + r.supportCopilotUsd, 0),
-    "CC-409": dailyRecords.reduce((s, r) => s + r.sandboxUsd, 0),
-  } as Record<string, number>;
-
-  const costCenters: CostCenterAllocation[] = costCenterMeta.map((cc) => {
-    const actualSpendUsd = ccTotals[cc.code] ?? 0;
+  // 2. Cost centers (chargeback ledger) with their own baseline and trailing-72h z-scores.
+  const costCenters = ccInput.map((cc) => {
+    const series = dailyRecords.map((r) => r.spend[cc.code] ?? 0);
+    const base = series.slice(0, baselineDays);
+    const trailing = series.slice(-trailingDays);
+    const ccMean = mean(base);
+    const ccStd = stdDev(base) || 1;
+    const actualSpendUsd = sum(series);
     return {
       ...cc,
       actualSpendUsd,
-      utilizationPct: Number(((actualSpendUsd / cc.budgetCapUsd) * 100).toFixed(1)),
-      shareOfTotalPct: Number(((actualSpendUsd / currentNetSpendUsd) * 100).toFixed(1)),
+      spend72hUsd: sum(trailing),
+      baselineDailyUsd: ccMean,
+      trailingDailyUsd: mean(trailing),
+      trailingZScore: round2((trailing[trailing.length - 1] - ccMean) / ccStd),
+      utilizationPct: round1((actualSpendUsd / cc.budgetCapUsd) * 100),
+      shareOfTotalPct: round1((actualSpendUsd / currentNetSpendUsd) * 100),
     };
   });
+  const ccByCode = Object.fromEntries(costCenters.map((c) => [c.code, c]));
 
-  // 6. CFO Statement Financial Ledger (Gross -> Cache Discount -> SLA Credit -> VAT -> Net)
-  const slaCreditUsd = Number(
-    (currentNetSpendUsd * (workspace.slaCreditRatePct / 100)).toFixed(2)
-  );
-  const subtotalBeforeTaxUsd = Number((currentNetSpendUsd - slaCreditUsd).toFixed(2));
-  const vatTaxUsd = Number(
-    (subtotalBeforeTaxUsd * (workspace.vatRatePct / 100)).toFixed(2)
-  );
-  const totalPayableUsd = Number((subtotalBeforeTaxUsd + vatTaxUsd).toFixed(2));
+  // 3. API keys: spend comes from their cost center, so the key audit always ties to the chargeback ledger.
+  const apiKeys = keyInput.map((k) => {
+    const cc = ccByCode[k.costCenterCode];
+    if (!cc) throw new Error(`${input.id}: key ${k.keyId} has unknown cost center ${k.costCenterCode}`);
+    const status: "SPIKE_DETECTED" | "NOMINAL" = cc.trailingZScore >= 3 ? "SPIKE_DETECTED" : "NOMINAL";
+    return { ...k, spendCycleUsd: cc.actualSpendUsd, spend72hUsd: cc.spend72hUsd, zScore: cc.trailingZScore, status };
+  });
+  const offendingKey =
+    [...apiKeys].filter((k) => k.status === "SPIKE_DETECTED").sort((a, b) => b.zScore - a.zScore)[0] ?? null;
+
+  // 4. Velocity, utilization and exhaustion forecast.
+  const last72hSpendUsd = sum(totals.slice(-trailingDays));
+  const trailingDailyVelocityUsd = round2(last72hSpendUsd / trailingDays);
+  const velocityMultiplier = round2(trailingDailyVelocityUsd / baselineMeanUsd);
+  const utilizationPct = round1((currentNetSpendUsd / cap) * 100);
+  const remainingCapUsd = Math.max(0, cap - currentNetSpendUsd);
+  const remainingDaysInCycle = workspace.totalDaysInCycle - workspace.currentDay;
+  const projectedEndOfMonthUsd = Math.round(currentNetSpendUsd + trailingDailyVelocityUsd * remainingDaysInCycle);
+  const projectedOverageUsd = Math.max(0, projectedEndOfMonthUsd - cap);
+  const projectedUtilizationPct = round1((projectedEndOfMonthUsd / cap) * 100);
+  const hoursUntilExhaustion =
+    projectedEndOfMonthUsd > cap ? round1((remainingCapUsd / trailingDailyVelocityUsd) * 24) : null;
+  const triggerMs = Date.parse(input.triggeredAtUtc);
+  const exhaustionUtcLabel =
+    hoursUntilExhaustion === null
+      ? "NOT PROJECTED THIS CYCLE"
+      : new Date(triggerMs + hoursUntilExhaustion * 3_600_000).toISOString().slice(0, 16).replace("T", " ") + " UTC";
+
+  // 5. Severity.
+  const severity: Severity =
+    hoursUntilExhaustion !== null && hoursUntilExhaustion <= 72
+      ? "critical"
+      : utilizationPct >= workspace.softAlertThresholdPct || projectedOverageUsd > 0 || offendingKey
+      ? "warning"
+      : "nominal";
+
+  // 6. Remediation simulator. Focus key: the offending key, or (healthy month) the biggest optional Batch saving.
+  const focusKey: (typeof apiKeys)[number] =
+    offendingKey ??
+    [...apiKeys].sort(
+      (a, b) =>
+        ccByCode[b.costCenterCode].trailingDailyUsd * b.batchEligiblePct -
+        ccByCode[a.costCenterCode].trailingDailyUsd * a.batchEligiblePct
+    )[0];
+  const focusCc = ccByCode[focusKey.costCenterCode];
+  const keyRunRate = focusCc.trailingDailyUsd;
+  const othersRunRate = trailingDailyVelocityUsd - keyRunRate;
+  const batchFactor = 1 - (policy.batchDiscountPct / 100) * (focusKey.batchEligiblePct / 100);
+  // A token bucket at `rpmCap` lets the key run at most cap / baseline RPM times its baseline spend.
+  const rpmCappedRate = Math.min(keyRunRate, focusCc.baselineDailyUsd * (policy.rpmCap / focusKey.rpmBaseline));
+  const optionRate: Record<MitigationOptionId, number> = {
+    none: keyRunRate,
+    batch: keyRunRate * batchFactor,
+    rpm: rpmCappedRate,
+    both: rpmCappedRate * batchFactor,
+  };
+  const optionLabel: Record<MitigationOptionId, string> = {
+    none: "No action",
+    batch: `Async Batch API (${policy.batchDiscountPct}% off ${focusKey.batchEligiblePct}% of calls)`,
+    rpm: `${policy.rpmCap} RPM token-bucket cap`,
+    both: `Batch API + ${policy.rpmCap} RPM cap`,
+  };
+  const unmitigatedEom = currentNetSpendUsd + (othersRunRate + keyRunRate) * remainingDaysInCycle;
+  const mitigationOptions = (Object.keys(optionRate) as MitigationOptionId[]).map((id) => {
+    const dailyRateUsd = othersRunRate + optionRate[id];
+    const eomUsd = Math.round(currentNetSpendUsd + dailyRateUsd * remainingDaysInCycle);
+    return {
+      id,
+      label: optionLabel[id],
+      keyDailyUsd: Math.round(optionRate[id]),
+      dailyRateUsd: Math.round(dailyRateUsd),
+      eomUsd,
+      capPct: round1((eomUsd / cap) * 100),
+      overageUsd: Math.max(0, eomUsd - cap),
+      savingsUsd: Math.max(0, Math.round(unmitigatedEom) - eomUsd),
+      hoursUntilExhaustion: eomUsd > cap ? round1((remainingCapUsd / dailyRateUsd) * 24) : null,
+    };
+  });
+  // Spike: throttle and batch. Healthy month: a rate cap changes nothing, so recommend Batch alone.
+  const recommended = mitigationOptions.find((o) => o.id === (offendingKey ? "both" : "batch"))!;
+  // If even the full policy can't land under the cap, ask for a temporary cap raise covering the gap + 5%.
+  const capIncreaseUsd = recommended.overageUsd > 0 ? Math.ceil((recommended.overageUsd * 1.05) / 500) * 500 : 0;
+  const mitigation = {
+    mode: offendingKey ? ("remediation" as const) : ("optimization" as const),
+    focusKey,
+    policy,
+    options: mitigationOptions,
+    recommended,
+    capIncreaseUsd,
+    recommendedAction: offendingKey
+      ? `Move ${focusKey.keyId} to the ${policy.batchDiscountPct}%-off Async Batch API and enforce a ${policy.rpmCap} RPM token-bucket cap` +
+        (capIncreaseUsd > 0
+          ? `, then raise the cycle cap by ${usd0(capIncreaseUsd)}: even mitigated, spend lands at ${usd0(recommended.eomUsd)} (${recommended.capPct}% of cap).`
+          : `: projected spend drops to ${usd0(recommended.eomUsd)} (${recommended.capPct}% of cap), back under the cap.`)
+      : `Optional: move ${focusKey.keyId} (${focusKey.label}) to the Async Batch API to save ${usd0(recommended.savingsUsd)} over the rest of the cycle.`,
+  };
+
+  // 7. Meter ledger: cache savings are computed, and the meters must tie out to the daily ledger.
+  const computedModels = modelMeters.map((m) => {
+    const cacheSavingsUsd = round2(m.cachedTokensM * m.inputUsdPerM * (workspace.cacheDiscountPct / 100));
+    return {
+      ...m,
+      cacheSavingsUsd,
+      netCostUsd: round2(m.grossCostUsd - cacheSavingsUsd),
+      cacheHitPct: m.inputTokensM > 0 && m.cachedTokensM > 0 ? round1((m.cachedTokensM / m.inputTokensM) * 100) : 0,
+    };
+  });
+  const grossMeterTotalUsd = round2(sum(computedModels.map((m) => m.grossCostUsd)));
+  const totalCacheSavingsUsd = round2(sum(computedModels.map((m) => m.cacheSavingsUsd)));
+  const netMeterTotalUsd = round2(grossMeterTotalUsd - totalCacheSavingsUsd);
+  const models = computedModels.map((m) => ({ ...m, sharePct: round1((m.netCostUsd / netMeterTotalUsd) * 100) }));
+  const cachedTokens = sum(modelMeters.map((m) => m.cachedTokensM));
+  const cacheableTokens = sum(modelMeters.filter((m) => m.cachedTokensM > 0).map((m) => m.inputTokensM));
+  const blendedCacheHitPct = cacheableTokens > 0 ? round1((cachedTokens / cacheableTokens) * 100) : 0;
+
+  const reconciliation = {
+    dailyLedgerUsd: currentNetSpendUsd,
+    costCenterLedgerUsd: sum(costCenters.map((c) => c.actualSpendUsd)),
+    apiKeyLedgerUsd: sum(apiKeys.map((k) => k.spendCycleUsd)),
+    meterLedgerUsd: netMeterTotalUsd,
+  };
+  for (const [ledger, value] of Object.entries(reconciliation)) {
+    if (Math.abs(value - currentNetSpendUsd) > 0.005) {
+      throw new Error(
+        `${input.id}: ${ledger} is ${value.toFixed(2)} but the daily ledger is ${currentNetSpendUsd.toFixed(2)}; the ledgers must tie out`
+      );
+    }
+  }
+
+  // 8. CFO statement: metered subtotal -> SLA credit (only if missed) -> tax -> net payable.
+  const slaMissed = workspace.slaActualPct < workspace.slaTargetPct;
+  const slaCreditUsd = slaMissed ? round2(currentNetSpendUsd * (workspace.slaCreditRatePct / 100)) : 0;
+  const subtotalBeforeTaxUsd = round2(currentNetSpendUsd - slaCreditUsd);
+  const taxUsd = round2(subtotalBeforeTaxUsd * (workspace.taxRatePct / 100));
+  const totalPayableUsd = round2(subtotalBeforeTaxUsd + taxUsd);
+
+  const metrics = {
+    baselineDays,
+    baselineMeanUsd: round2(baselineMeanUsd),
+    baselineStdDevUsd: round2(baselineStdDevUsd),
+    baselineMinUsd: Math.min(...baselineTotals),
+    baselineMaxUsd: Math.max(...baselineTotals),
+    baselineSpendUsd: sum(baselineTotals),
+    peakDay: last.day,
+    peakDaySpendUsd: last.totalUsd,
+    peakZScore: last.zScore,
+    anomalyDayCount: anomalyDays.length,
+    last72hSpendUsd,
+    trailingDailyVelocityUsd,
+    velocityMultiplier,
+    currentNetSpendUsd,
+    utilizationPct,
+    remainingCapUsd,
+    hoursUntilExhaustion,
+    exhaustionUtcLabel,
+    remainingDaysInCycle,
+    projectedEndOfMonthUsd,
+    projectedOverageUsd,
+    projectedUtilizationPct,
+    grossMeterTotalUsd,
+    totalCacheSavingsUsd,
+    blendedCacheHitPct,
+    slaMissed,
+    slaCreditUsd,
+    subtotalBeforeTaxUsd,
+    taxUsd,
+    totalPayableUsd,
+  };
 
   return {
-    ...RAW_FINOPS_LOG,
-    incidentSummary: {
-      ...incidentSummary,
-      projectedRemediationSavingsUsd,
-    },
+    scenarioId: input.id,
+    scenarioLabel: input.label,
+    alertId: input.alertId,
+    triggeredAtUtc: input.triggeredAtUtc,
+    workspace,
+    severity,
     computedDaily,
-    computedModels,
+    computedModels: models,
     costCenters,
     apiKeys,
-    metrics: {
-      baselineMeanUsd: Number(baselineMeanUsd.toFixed(2)),
-      baselineStdDevUsd: Number(baselineStdDevUsd.toFixed(2)),
-      peakDaySpendUsd: peakDayRecord.totalUsd,
-      peakZScore,
-      last72hSpendUsd,
-      trailingDailyVelocityUsd,
-      velocityMultiplier,
-      currentNetSpendUsd,
-      utilizationPct,
-      remainingCapUsd,
-      hoursUntilExhaustion,
-      exhaustionUtcLabel,
-      remainingDaysInCycle,
-      projectedEndOfMonthUsd,
-      projectedOverageUsd,
-      projectedUtilizationPct,
-      postRemediationProjectedUsd,
-      postRemediationCapPct,
-      grossMeterTotalUsd,
-      totalCacheSavingsUsd,
-      slaCreditUsd,
-      subtotalBeforeTaxUsd,
-      vatTaxUsd,
-      totalPayableUsd,
-    },
+    offendingKey,
+    mitigation,
+    reconciliation,
+    metrics,
+    /** Absolute link into this tenant's QuotaPulse console. */
+    url: (path: string) => `${workspace.appBaseUrl}${path}`,
   };
 }
 
-export const FINOPS_SNAPSHOT = buildComputedFinOpsSnapshot();
-export type FinOpsSnapshot = typeof FINOPS_SNAPSHOT;
+export type FinOpsSnapshot = ReturnType<typeof buildSnapshot>;
+export type ApiKeyTelemetry = FinOpsSnapshot["apiKeys"][number] & ApiKeyInput;
+
+export const FINOPS_SNAPSHOT: FinOpsSnapshot = buildSnapshot(SCENARIOS[selectedScenarioId()]);
