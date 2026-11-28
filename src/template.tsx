@@ -45,16 +45,19 @@ export default template({
       required: true,
       maxLength: 40,
       pattern: "^ws_[a-z0-9_]+$",
+      guidance: "The workspace's ID exactly as the billing system writes it, e.g. ws_prod_vanguard_09.",
     }),
     utilizationLabel: prop.text({
       label: "Quota utilization summary",
       required: true,
       maxLength: 60,
+      guidance: "Share of the cap used, then spend over cap: 89.8% ($44,875 / $50,000).",
     }),
     statusLine: prop.text({
       label: "Exhaustion countdown or forecast",
       required: true,
       maxLength: 60,
+      guidance: "When the cap runs out (CAP EXHAUSTS IN 17 HOURS), or the end-of-cycle forecast if it won't.",
     }),
     mitigationSlot: field.slot({
       label: "FinOps Mitigation & Rate-Limit Slot",
