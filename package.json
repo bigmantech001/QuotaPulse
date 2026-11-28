@@ -7,7 +7,9 @@
     "build": "tsx src/run-scenarios.ts render",
     "check": "tsx src/run-scenarios.ts check",
     "guardrails": "tsx src/guardrails.tsx",
-    "screenshots": "tsx src/screenshots.ts"
+    "screenshots": "tsx src/screenshots.ts",
+    "slack": "tsx src/send-slack.ts",
+    "unlayer:verify": "tsx src/unlayer-verify.ts"
   },
   "keywords": [
     "hyper-elements",
