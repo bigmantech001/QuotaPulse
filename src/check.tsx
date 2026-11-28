@@ -2,6 +2,9 @@ import React from "react";
 import { formatDiagnostics, outline, validate, type Diagnostic } from "@hyper-elements/react";
 import { EMAIL_CLIENTS, emailClients, type EmailClient } from "@hyper-elements/email-clients";
 import { FINOPS_SNAPSHOT } from "./data";
+import { DEFAULT_SCENARIO } from "./scenarios";
+import { checkSlackPayload, slackPayload } from "./slack";
+import { unlayerRoundTrip } from "./unlayer";
 
 import QuotaThresholdAlertEmail from "./email";
 import FinOpsUsagePortalPage from "./page";
@@ -66,6 +69,27 @@ async function main() {
     if (formatted && (c.errors > 0 || c.warnings > 0)) {
       console.log(formatted);
     }
+  }
+
+  // Slack payload within Block Kit's limits.
+  const cardPath =
+    (s.scenarioId === DEFAULT_SCENARIO ? "out/" : `out/scenarios/${s.scenarioId}/`) + "slack-finops-spike-card.png";
+  const slackProblems = checkSlackPayload(slackPayload(s, cardPath));
+  totalErrors += slackProblems.length;
+  console.log(`[Slack payload (Block Kit limits)] errors=${slackProblems.length}`);
+  for (const p of slackProblems) console.log("  " + p);
+
+  // Unlayer editor round trip and the two simulated editor sessions.
+  const unlayer = await unlayerRoundTrip();
+  for (const r of unlayer.results) {
+    if (!r.pass) totalErrors++;
+    console.log(
+      `[Unlayer round trip: ${r.id}] ${r.pass ? "ok" : "FAILED"} · back as ${r.cameBackAs} · ${r.roundTripErrors} errors, ${r.roundTripWarnings} warnings${r.strict ? "" : " (editor has no page numbers yet)"} · ${r.editableBlocks} editable, ${r.htmlBlocks} move-only blocks`
+    );
+  }
+  for (const x of unlayer.sessions) {
+    if (!x.ok) totalErrors++;
+    console.log(`[Unlayer editor session] ${x.ok ? "ok" : "FAILED"} · ${x.name}: ${x.detail}`);
   }
 
   console.log("\n--- Structural Outline (Email Root) ---");
