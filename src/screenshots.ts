@@ -13,6 +13,7 @@
 import { chromium, type BrowserContext } from "playwright";
 import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
+import { spawnSync } from "node:child_process";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { writeCompatibilityReport, type PreviewFindings, type PreviewManifest } from "./compat-report";
@@ -99,6 +100,20 @@ async function main() {
     join(shotsDir, "scenarios.png")
   );
   console.log("wrote docs/screenshots/scenarios.png");
+
+  // 2b. A GIF that cycles the three scenarios' Slack cards: ffmpeg, else ImageMagick, else skipped with a note.
+  const frames = Object.keys(SCENARIOS).map((id) => join(scenarioDir(id), "slack-finops-spike-card.png"));
+  const gifPath = join(shotsDir, "scenarios.gif");
+  const list = join(work, "frames.txt");
+  await writeFile(list, [...frames.flatMap((f) => [`file '${f}'`, "duration 2.6"]), `file '${frames[frames.length - 1]}'`].join("\n") + "\n");
+  const attempts: [string, string[]][] = [
+    ["ffmpeg", ["-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", list, "-vf",
+      "fps=8,scale=960:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=96[p];[b][p]paletteuse=dither=bayer:bayer_scale=4",
+      "-loop", "0", gifPath]],
+    ["magick", [...frames, "-resize", "960x", "-set", "delay", "260", "-loop", "0", "-colors", "128", "-layers", "Optimize", gifPath]],
+  ];
+  const made = attempts.find(([cmd, args]) => spawnSync(cmd, args, { stdio: "ignore" }).status === 0);
+  console.log(made ? `wrote docs/screenshots/scenarios.gif (${made[0]})` : "skipped docs/screenshots/scenarios.gif (needs ffmpeg or ImageMagick)");
 
   // 3. Every email client preview, drawn in Chromium; collect each preview's findings
   const manifest: PreviewManifest = JSON.parse(await readFile(join(outDir, "email-clients", "manifest.json"), "utf8"));
