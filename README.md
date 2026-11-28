@@ -1,12 +1,14 @@
 # QuotaPulse
 
-**A FinOps (financial operations for cloud and AI spend) alert template: one workspace's billing telemetry in, a severity-aware alert email, cost explorer page, CFO statement PDF, Slack card and agent-safe brand template out.**
+**A FinOps (financial operations for cloud and AI spend) alert template: one workspace's billing telemetry in, a severity-aware alert email, cost explorer page, CFO statement PDF, Slack card, Unlayer editor design and agent-safe brand template out.**
 
 QuotaPulse reads one scenario file of raw telemetry (daily spend per cost center, model and GPU meters, API keys, a remediation policy) and renders five outputs with Hyper Elements. It computes every figure on them and picks a severity (critical, warning or nominal) that sets each output's colors, copy, calls to action and remediation plan. Everything is judged by one rule: **every number on every output is computed from the telemetry file, and the four ledgers (daily spend, cost-center chargebacks, API key audit and model meters) must agree to the cent, or the build stops.**
 
-Built for the Hyper Elements Template Challenge (November 2026) · **Not affiliated with Unlayer or Hyper Elements** · Live app: none needed, every output is committed in [`out/`](out/) · Code: [github.com/bigmantech001/QuotaPulse](https://github.com/bigmantech001/QuotaPulse) (public, MIT)
+Built for the Hyper Elements Template Challenge (November 2026) · **Not affiliated with Unlayer or Hyper Elements** · Live preview: [bigmantech001.github.io/QuotaPulse](https://bigmantech001.github.io/QuotaPulse/) · Code: [github.com/bigmantech001/QuotaPulse](https://github.com/bigmantech001/QuotaPulse) (public, MIT)
 
-**Judges, start here:** [`docs/screenshots/scenarios.png`](docs/screenshots/scenarios.png) shows one template rendered from three telemetry files. Next, the 2-page CFO statement [`out/cfo-finops-statement.pdf`](out/cfo-finops-statement.pdf), the agent guardrail results [`out/guardrails-report.md`](out/guardrails-report.md), and the email tested in 22 client renderings [`out/email-clients/COMPATIBILITY.md`](out/email-clients/COMPATIBILITY.md). To run it yourself: `npm install && npm run check` (under 3 seconds after install).
+**Judges, start here:** the [live preview](https://bigmantech001.github.io/QuotaPulse/) links every output of all three scenarios and the 22 email client previews, no install needed. [`docs/screenshots/scenarios.png`](docs/screenshots/scenarios.png) shows one template rendered from three telemetry files. Next, the 2-page CFO statement [`out/cfo-finops-statement.pdf`](out/cfo-finops-statement.pdf), the agent guardrail results [`out/guardrails-report.md`](out/guardrails-report.md), and the email tested in 22 client renderings [`out/email-clients/COMPATIBILITY.md`](out/email-clients/COMPATIBILITY.md). To run it yourself: `npm install && npm run check` (under 3 seconds after install).
+
+![The Slack card for each scenario in turn: a critical breach, a forecast warning, a healthy month](docs/screenshots/scenarios.gif)
 
 ![QuotaPulse: one telemetry file to five outputs](docs/screenshots/hero-composite.png)
 
@@ -32,16 +34,38 @@ Built for the Hyper Elements Template Challenge (November 2026) · **Not affilia
 | **Email client testing** | The email is checked against all 26 clients `@hyper-elements/email-clients` knows and rendered in 22 client previews, light and dark, on Windows, Mac and iPhone. Each preview's findings (what that client removed or changed) are collected into a report. | [`out/email-clients/COMPATIBILITY.md`](out/email-clients/COMPATIBILITY.md), [grid](docs/screenshots/email-clients-grid.png) |
 | **Engine snapshot** | Every computed figure and the copy the outputs used, as JSON, for agents and tests. | [`out/snapshot.json`](out/snapshot.json) |
 | **Outlines** | Structural text trees of the email and page from `outline()`, so an agent can read the layout without a browser. | [`out/quota-threshold-email.outline.txt`](out/quota-threshold-email.outline.txt) |
+| **Unlayer editor round trip** | Each output as Unlayer design JSON, loaded into the hosted Unlayer editor, and back as a template with generated JSX. Edits coming back are re-checked ([below](#open-it-in-unlayers-editor)). | [`out/unlayer/`](out/unlayer/) |
+| **Slack webhook payload** | A Block Kit message per scenario with the same figures, the card image (served by the live preview) and both calls to action. `npm run slack` posts it to your incoming webhook, or prints it. | [`out/slack-payload.json`](out/slack-payload.json) |
+| **Agent brief** | What an agent is given before it fills the brand template: `describe()`'s JSON Schema per field, the rules, and how to use `check()`. | [`out/agent/AGENT-BRIEF.md`](out/agent/AGENT-BRIEF.md) |
+| **Live preview** | [`index.html`](index.html), itself a Hyper Elements `<Page>` built from every scenario's snapshot and validated like the other outputs, served by GitHub Pages. | [bigmantech001.github.io/QuotaPulse](https://bigmantech001.github.io/QuotaPulse/) |
 
 The kit runs from four npm scripts: `build` renders every scenario, `check` validates and gates, `guardrails` runs the agent suite alone, and `screenshots` redraws the images and email client findings in Chrome. A scenario is picked with `--scenario=<id>` or `QUOTAPULSE_SCENARIO`.
 
 ![One template, three telemetry files](docs/screenshots/scenarios.png)
+
+## Open it in Unlayer's editor
+
+`toDesign()` from `@hyper-elements/react/builder` turns each output into Unlayer design JSON. `fromDesign()` turns a design, edited in the editor or not, back into a template and its JSX. [`src/unlayer.tsx`](src/unlayer.tsx) does both on every build, and `npm run check` fails if a round trip loses a figure or comes back as the wrong root.
+
+| Output (breach) | Editable blocks | Move-only HTML blocks | Back through `fromDesign()` | In the hosted Unlayer editor |
+| :-- | --: | --: | :-- | :-- |
+| Brand template | 6 | 0 | 0 errors, 0 warnings | loads; its export keeps every figure |
+| Alert email | 5 | 5 | 0 errors, 0 warnings | loads; its export keeps every figure |
+| Cost explorer page | 4 | 12 | 0 errors, 0 warnings | loads; its export keeps every figure |
+| CFO statement | 7 | 5 | 0 errors, 5 warnings (the editor has no page numbers yet) | **not verified:** `document` mode loaded no content in the public embed |
+
+The brand template is the one meant for editing, and it arrives with every block a native editor tool (heading, paragraphs, button). The richer email and page arrive whole, but their layout cards become HTML blocks the editor can move and not edit. Sources: [`out/unlayer/REPORT.md`](out/unlayer/REPORT.md) (written by every build) and [`out/unlayer/EDITOR-CHECK.md`](out/unlayer/EDITOR-CHECK.md) (written by `npm run unlayer:verify`, which loads each design into Unlayer's public editor embed and exports HTML from it).
+
+**Edited in the editor, re-checked on the way back.** A design coming back is re-checked with lint's transactional rules and the brand template's link domains. Two simulated editor sessions run on every build: rewriting the heading is accepted and the new heading appears in the re-rendered email; swapping the button to `https://quotapulse-billing.example/pay` is rejected.
+
+![The QuotaPulse brand template open in the hosted Unlayer editor](docs/screenshots/unlayer-editor.png)
 
 ## Why Hyper Elements is essential
 
 - **No Hyper Elements, no single source.** The email, page, PDF and PNG are four roots built from the same components and one `defineTheme()` ([`src/theme.ts`](src/theme.ts)). The burn chart is one component made of `<Svg>`, `<Rect>`, `<Line>`, `<Circle>` and `<Polygon>` ([`src/components.tsx`](src/components.tsx)) that renders in the page, the PDF and the Slack PNG. Without it, the numbers would be re-implemented per format and drift.
 - **No Hyper Elements, no gate.** `validate()` runs on every root in every scenario, and any error or warning fails `npm run check` ([`src/check.tsx`](src/check.tsx)). It caught a chart 2px wider than its PDF container during development (`layout/overflow: This Svg is 700px wide, wider than the 698px it's in`).
 - **No Hyper Elements, no agent guardrails.** `template()`, `field.slot({ allow, styles: "none" })`, `prop.text({ pattern })`, link-domain rules and `@hyper-elements/lint` are what reject the bad fills ([`src/template.tsx`](src/template.tsx), [`src/guardrails.tsx`](src/guardrails.tsx)).
+- **No Hyper Elements, no Unlayer round trip.** `toDesign()` and `fromDesign()` carry the same template into Unlayer's editor and back as JSX ([`src/unlayer.tsx`](src/unlayer.tsx)), so marketing can edit in the editor while engineering keeps code.
 - **No Hyper Elements, no client evidence.** `emailClients()` checks the email against 26 clients, and `renderInEmailClients()` draws it with each client's model ([`src/render.tsx`](src/render.tsx)). On an iPhone the quota meter's three-column legend collided, which led to the one-entry-per-line legend the email has now.
 
 ## Architecture
@@ -86,6 +110,7 @@ flowchart TB
     R2["renderPdf()<br/>document"]
     R3["renderImage()<br/>canvas png + svg"]
     R4["renderInEmailClients()<br/>email, 22 previews"]
+    R5["toDesign() · fromDesign()<br/>Unlayer design JSON"]
   end
 
   subgraph Gates["Gates"]
@@ -94,7 +119,7 @@ flowchart TB
     GR["guardrails.tsx<br/>template.check()"]
   end
 
-  OUT[("out/<br/>files · previews · reports")]
+  OUT[("out/ + index.html<br/>files · previews · reports<br/>Slack payload · live preview")]
   SHOT["screenshots.ts<br/>Chrome via Playwright"]
 
   Data --> Engine
@@ -249,10 +274,15 @@ The meter grosses must tie to the daily spend after the cache discount. If they 
 - **Ledgers or nothing.** [`src/data.ts`](src/data.ts) compares the daily, cost-center, API key and meter ledgers to the cent, and throws if they disagree. API key spend is derived from its cost center, so the key audit can't drift from the chargeback ledger. An example error: `breach: meterLedgerUsd is 45035.00 but the daily ledger is 44875.00; the ledgers must tie out`.
 - **Honest remediation.** The simulator never claims a mitigation lands under the cap when it can't. In `breach` the spike has already used the headroom, so it recommends a cap raise sized to the remaining overage plus 5%, rounded up to $500. An SLA credit is applied only when actual uptime missed the target.
 - **Warnings fail the check.** `npm run check` exits 1 on any error or warning in any root of any scenario, or if any guardrail case doesn't get its expected verdict ([`src/check.tsx`](src/check.tsx), [`src/run-scenarios.ts`](src/run-scenarios.ts)).
-- **Nothing is sent.** No step sends an email or calls a webhook. Every link uses a reserved `.example` domain.
+- **Edits from the editor are re-checked.** A design coming back from Unlayer goes through lint's transactional rules and the brand's link domains before it counts ([`src/unlayer.tsx`](src/unlayer.tsx)).
+- **Slack's limits are checked.** Every Slack payload is checked against Block Kit's documented limits (header 150 characters, 10 fields, button text 75, https image) before it's written ([`src/slack.ts`](src/slack.ts)).
+- **Nothing is sent unless you ask.** No build or check step sends an email or calls a webhook. `npm run slack` posts only when you set `SLACK_WEBHOOK_URL`. Every link inside the outputs uses a reserved `.example` domain.
 - **Test status (Nov 28, 2026 UTC, Node v26.5.0):**
   - 3 scenarios x 5 targets validated, with 0 errors and 0 warnings each.
   - 10 of 10 guardrail cases decided as expected.
+  - 4 of 4 Unlayer round trips and 2 of 2 editor sessions passed in each scenario, and 3 Slack payloads were within Block Kit's limits.
+  - The live-preview site validated with 0 errors and 0 warnings.
+  - In the hosted Unlayer editor (`npm run unlayer:verify`, Nov 28, 2026), 3 of 4 designs loaded and exported every key figure. The CFO statement did not.
   - 4 ledgers tied in each scenario.
   - The email was checked against 26 clients with 0 errors and 0 warnings, and 21 informational notes (button corners in classic Outlook, `lang` dropped by 5 webmail clients). The 22 previews opened in Chrome: 16 `ok` and 6 `incomplete`. Every incomplete one is a Mac webmail preview drawn on a Mac without Archivo, Inter and JetBrains Mono installed, which falls back to Arial and Courier as a reader's Mac would.
 
@@ -264,15 +294,17 @@ The meter grosses must tie to the daily spend after the cache discount. If they 
 | Validation and lint results, and `template.check()` verdicts | Model names (`claude-4-opus-202608`, `gpt-5-turbo-preview` and others) and their per-token prices, which are invented for the scenarios |
 | Email client previews drawn with Hyper Elements' client models. They are approximations: classic Outlook, Outlook for Mac, AOL and the Gmail apps are marked `approximate` in each file | The remediation simulator: it assumes spend scales with request rate under a token bucket, and that the Batch API discount applies to the key's batch-eligible share |
 | The engine's arithmetic: every figure follows from the scenario file and is checked by reconciliation | Severity thresholds and the alert line, which are product choices set per workspace |
-| | Every link (`*.quotapulse.example`) and every button target. Nothing is hosted. |
+| Unlayer design JSON written by Hyper Elements' builder adapter, loaded into the hosted Unlayer editor for 3 of 4 outputs | The two editor sessions: they edit the design JSON in code, as an editor edit would, rather than clicking in the editor |
+| The live preview on GitHub Pages, serving the committed outputs | The Slack payload is checked against Block Kit's documented limits; it was not posted to a real Slack workspace during this build |
+| | Every link inside the outputs (`*.quotapulse.example`) and every button target |
 
 ## Tech stack
 
-TypeScript 5.9 on Node (tested on v26.5.0) with tsx 4.23, React 18.3, `@hyper-elements/react` 0.5.2 (core, `/pdf`, `/image`, `/template`), `@hyper-elements/email-clients` 0.5.3 with `@hyper-elements/email-client-models` 1.12.5, and `@hyper-elements/lint` 0.1.11. Underneath: `@react-pdf/renderer` 4.9, satori 0.33 and `@resvg/resvg-js` 2.6. Playwright 1.65 with Google Chrome draws the screenshots and opens the previews. Fonts: Archivo, Inter and JetBrains Mono.
+TypeScript 5.9 on Node (tested on v26.5.0) with tsx 4.23, React 18.3, `@hyper-elements/react` 0.5.2 (core, `/pdf`, `/image`, `/template`), `@hyper-elements/email-clients` 0.5.3 with `@hyper-elements/email-client-models` 1.12.5, and `@hyper-elements/lint` 0.1.11. Underneath: `@react-pdf/renderer` 4.9, satori 0.33 and `@resvg/resvg-js` 2.6. Playwright 1.65 with Google Chrome draws the screenshots, opens the previews and drives the hosted Unlayer editor. ffmpeg or ImageMagick makes the GIF. Fonts: Archivo, Inter and JetBrains Mono.
 
 ## Run it locally
 
-**Prerequisites:** Node.js 20 or newer. For `npm run screenshots` only: Google Chrome, and network access for the previews' stand-in fonts.
+**Prerequisites:** Node.js 20 or newer. For `npm run screenshots` and `npm run unlayer:verify` only: Google Chrome and network access (the previews' stand-in fonts, the Unlayer editor). The GIF also needs ffmpeg or ImageMagick, and is skipped with a note without them.
 
 ```bash
 npm install
@@ -280,31 +312,36 @@ npm run build                        # all scenarios: breach -> out/, others -> 
 npm run build -- --scenario=healthy  # one scenario
 npm run check                        # validate every root in every scenario, reconcile ledgers, run the guardrail suite
 npm run guardrails                   # the agent guardrail suite alone
-npm run screenshots                  # docs/screenshots/ and the findings in out/email-clients/COMPATIBILITY.md
+npm run screenshots                  # docs/screenshots/ (incl. the GIF) and the findings in out/email-clients/COMPATIBILITY.md
+npm run unlayer:verify               # load each design into the hosted Unlayer editor -> out/unlayer/EDITOR-CHECK.md
+npm run slack -- --scenario=warning  # print the Slack payload, or post it when SLACK_WEBHOOK_URL is set
 ```
 
 | Variable | What it does |
 | --- | --- |
 | `--scenario=<id>` | Picks the scenario for `build` or `check` (`breach`, `warning`, `healthy`). Unset: `build` and `check` run all three. |
 | `QUOTAPULSE_SCENARIO` | Same choice for running `src/render.tsx` or `src/check.tsx` directly. Unset means `breach`. An unknown ID stops with the list of known ones. |
+| `SLACK_WEBHOOK_URL` | A Slack incoming webhook (`https://hooks.slack.com/...`) for `npm run slack`. Unset means a dry run that prints the payload. |
+| `QUOTAPULSE_SITE_URL` | Where the live preview is served, for the Slack card image and the site's links. Unset means `https://bigmantech001.github.io/QuotaPulse`. |
 
-No API keys or secrets are used.
+No API keys are needed. `SLACK_WEBHOOK_URL` is optional.
 
 **Test status (Nov 28, 2026 UTC):**
 
 ```text
 === SUMMARY: 0 errors, 0 warnings ===        (printed once per scenario: breach, warning, healthy)
-10/10 guardrails hold · wrote out/guardrails-report.md
+10/10 guardrails hold · wrote out/guardrails-report.md and out/agent/
+[site (index.html, <Page>)] errors=0 warnings=0
 === CHECK: 3 scenario(s), all passed ===
 ```
 
 ## Using it in a pipeline
 
-There is no hosted app: the challenge doesn't require one, and every output is committed. To use QuotaPulse for real:
+The live preview on GitHub Pages serves the committed outputs; there is no backend. To use QuotaPulse for real:
 
 1. **Feed it telemetry.** Write a scenario file from your billing export, or build the `ScenarioInput` object in code and call `buildSnapshot()` from [`src/data.ts`](src/data.ts).
 2. **Gate in CI (continuous integration).** Run `npm run check`. It exits 1 on any validation error or warning, a ledger mismatch, or a guardrail that doesn't hold.
-3. **Send.** Take `render()`'s `html` and `text` for the email to your email service provider. Post the Canvas PNG to a Slack or PagerDuty webhook, and attach the PDF for finance. QuotaPulse sends nothing itself.
+3. **Send.** Take `render()`'s `html` and `text` for the email to your email service provider. Post `slack-payload.json` to a Slack incoming webhook (`npm run slack` does it), and attach the PDF for finance. QuotaPulse sends nothing unless you set `SLACK_WEBHOOK_URL`.
 4. **Let an agent write alerts.** Pass its values through `SpendAlertTemplate.check()` and send only when `valid` is true.
 
 No first live run exists: QuotaPulse has not sent an alert to a real recipient.
@@ -313,11 +350,15 @@ No first live run exists: QuotaPulse has not sent an alert to a real recipient.
 
 ```text
 assets/fonts/            Archivo, Inter, JetBrains Mono WOFF files for deterministic PDF and PNG rendering
-docs/screenshots/        hero-composite, scenarios, email-clients-grid, canvas-card, page-full, email-preview, document-print
+docs/screenshots/        scenarios.gif, hero-composite, scenarios, email-clients-grid, unlayer-editor, canvas-card, page-full,
+                         email-preview, document-print
+index.html, .nojekyll    the live preview (a Hyper Elements <Page> from src/site.tsx), served by GitHub Pages
 out/                     breach outputs: email (.html, .txt, outline), page, PDF + print HTML, PNG, SVG, brand template,
-                         snapshot.json, guardrails-report.md
+                         snapshot.json, slack-payload.json, guardrails-report.md
+out/unlayer/             Unlayer design JSON per output, round-trip JSX, REPORT.md, EDITOR-CHECK.md
+out/agent/               spend-alert.describe.json and AGENT-BRIEF.md: what an agent is given
 out/email-clients/       22 client previews, manifest.json, findings.json, COMPATIBILITY.md
-out/scenarios/           warning/ and healthy/ outputs (no client previews)
+out/scenarios/           warning/ and healthy/ outputs, incl. Slack payload and Unlayer designs (no client previews)
 src/types.ts             the scenario input contract
 src/scenarios/           breach.ts, warning.ts, healthy.ts (raw telemetry) and index.ts (registry, --scenario parsing)
 src/data.ts              engine: baseline, z-scores, key status, forecast, severity, simulator, cache savings,
@@ -330,12 +371,18 @@ src/page.tsx             <Page> root
 src/document.tsx         <Document> root (2-page A4)
 src/canvas.tsx           <Canvas> root (1200x630)
 src/template.tsx         quotapulse.SpendAlert brand template
-src/guardrails.tsx       agent guardrail suite (10 cases through template.check)
+src/guardrails.tsx       agent guardrail suite (10 cases through template.check) and the agent brief
 src/render.tsx           build pipeline for one scenario
 src/check.tsx            validation and reconciliation for one scenario
-src/run-scenarios.ts     runs render or check once per scenario, then the guardrails
+src/run-scenarios.ts     runs render or check once per scenario, then the guardrails and the site
 src/compat-report.ts     writes out/email-clients/COMPATIBILITY.md
-src/screenshots.ts       Playwright screenshots, scenario composite, client grid, preview findings
+src/screenshots.ts       Playwright screenshots, scenario composite and GIF, client grid, preview findings
+src/unlayer.tsx          Unlayer round trip: toDesign/fromDesign, re-check of edited designs, REPORT.md
+src/unlayer-verify.ts    loads each design into the hosted Unlayer editor (npm run unlayer:verify)
+src/slack.ts             Slack Block Kit payload and its limit checks
+src/send-slack.ts        npm run slack: dry run, or post to SLACK_WEBHOOK_URL
+src/site.tsx             the live preview page (index.html)
+src/site-config.ts       live preview, repo and submission URLs
 LICENSE                  MIT
 ```
 
