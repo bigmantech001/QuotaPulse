@@ -20,13 +20,27 @@ import {
   FinOpsKpi,
   FinOpsMasthead,
   formatUsd,
+  MitigationOptionsTable,
+  primaryButtonVariant,
   SectionHeader,
-  SpendAnomalyBanner,
+  SpendStatusBanner,
+  tone,
 } from "./components";
+import { alertCopy } from "./copy";
 
 export default function FinOpsUsagePortalPage() {
   const s = FINOPS_SNAPSHOT;
   const m = s.metrics;
+  const c = alertCopy();
+  const over = m.projectedOverageUsd > 0;
+  const fk = s.mitigation.focusKey;
+  const fkCc = s.costCenters.find((x) => x.code === fk.costCenterCode)!;
+  const nominalDays = s.computedDaily.filter((d) => !d.isAnomaly);
+  const anomalyDays = s.computedDaily.filter((d) => d.isAnomaly);
+  const range = (xs: typeof nominalDays) =>
+    `${formatUsd(Math.min(...xs.map((d) => d.totalUsd)), 0)} - ${formatUsd(Math.max(...xs.map((d) => d.totalUsd)), 0)}/d`;
+  const dayList = (xs: typeof nominalDays) =>
+    xs.length === 1 ? `Day ${xs[0].day}` : `Days ${xs[0].day}-${xs[xs.length - 1].day}`;
 
   return (
     <Page
@@ -34,7 +48,7 @@ export default function FinOpsUsagePortalPage() {
       width={1140}
       lang="en"
       title={`QuotaPulse FinOps Cost Explorer & Anomaly Telemetry · ${s.workspace.organization}`}
-      description={`Real-time token and GPU compute burn rate, +${m.peakZScore} sigma anomaly diagnostics, prompt-cache savings, and cost-center chargebacks for ${s.workspace.id}.`}
+      description={`Token and GPU burn rate, anomaly diagnostics, a remediation simulator, prompt-cache savings and cost-center chargebacks for ${s.workspace.id}.`}
       style={{
         backgroundColor: COLORS.paper,
         gap: 24,
@@ -43,12 +57,12 @@ export default function FinOpsUsagePortalPage() {
       <Section style={{ padding: [28, 24], gap: 22 }}>
         {/* 1. Masthead */}
         <FinOpsMasthead
-          badge="QUOTAPULSE // FINOPS COST EXPLORER & ANOMALY PORTAL"
+          badge={`COST EXPLORER // ${c.severityLabel}`}
           subtitle={`${s.workspace.tier} · BILLING CYCLE ${s.workspace.billingCycleLabel}`}
         />
 
-        {/* 2. Crimson Spend Anomaly Alert Banner */}
-        <SpendAnomalyBanner />
+        {/* 2. Severity banner */}
+        <SpendStatusBanner />
 
         {/* 3. Executive FinOps KPI Strip + Remediation Control Card */}
         <Row style={{ gap: 20, alignItems: "stretch" }}>
@@ -68,7 +82,7 @@ export default function FinOpsUsagePortalPage() {
                 s.workspace.monthlyCapUsd,
                 0
               )}`}
-              accentColor={COLORS.crimson}
+              accentColor={tone().accent}
             />
 
             <Grid
@@ -84,19 +98,23 @@ export default function FinOpsUsagePortalPage() {
                 label="NET CYCLE SPEND"
                 value={formatUsd(m.currentNetSpendUsd, 0)}
                 subvalue={`${m.utilizationPct}% of ${formatUsd(s.workspace.monthlyCapUsd, 0)} cap`}
-                tone="crimson"
+                tone="accent"
               />
               <FinOpsKpi
                 label="72H BURN VELOCITY"
                 value={`${formatUsd(m.trailingDailyVelocityUsd, 0)}/d`}
                 subvalue={`${m.velocityMultiplier}x vs ${formatUsd(m.baselineMeanUsd, 0)}/d mean`}
-                tone="crimson"
+                tone="accent"
               />
               <FinOpsKpi
                 label="30-DAY FORECAST"
                 value={formatUsd(m.projectedEndOfMonthUsd, 0)}
-                subvalue={`+${formatUsd(m.projectedOverageUsd, 0)} overage (${m.projectedUtilizationPct}%)`}
-                tone="crimson"
+                subvalue={
+                  over
+                    ? `+${formatUsd(m.projectedOverageUsd, 0)} overage (${m.projectedUtilizationPct}%)`
+                    : `${m.projectedUtilizationPct}% of cap`
+                }
+                tone={over ? "crimson" : "emerald"}
               />
               <FinOpsKpi
                 label="CACHE DISCOUNTS"
@@ -106,36 +124,31 @@ export default function FinOpsUsagePortalPage() {
               />
             </Grid>
 
-            <Row
-              stackOnMobile={false}
+            <Column
               style={{
                 backgroundColor: COLORS.indigoSoft,
                 border: { width: 1, style: "solid", color: COLORS.indigo },
                 padding: 16,
-                alignItems: "center",
-                gap: 16,
+                gap: 10,
               }}
             >
-              <Column style={{ flex: 3, gap: 4 }}>
-                <Text style={{ fontFamily: FONTS.mono, fontSize: 11, fontWeight: 600, color: COLORS.indigo }}>
-                  BATCH API & PROMPT-CACHE ARBITRAGE SIMULATOR
-                </Text>
-                <Text style={{ fontFamily: FONTS.body, fontSize: 13, color: COLORS.ink }}>
-                  Switching <Span style={{ fontFamily: FONTS.mono, fontWeight: 600 }}>{s.incidentSummary.offendingKeyId}</Span>{" "}
-                  to Async Batch Inference (50% discount) + 120 RPM rate limit saves{" "}
-                  <Span style={{ fontWeight: 700, color: COLORS.emerald }}>
-                    {formatUsd(s.incidentSummary.projectedRemediationSavingsUsd, 0)}
-                  </Span>{" "}
-                  over the remaining 11 days, reducing projected EOM spend to{" "}
-                  <Span style={{ fontWeight: 700 }}>{formatUsd(m.postRemediationProjectedUsd, 0)}</Span> (within cap).
-                </Text>
-              </Column>
-              <Column style={{ flex: 1 }}>
-                <Button variant="indigo" href="https://quotapulse.vanguard.example/remediate/batch-policy">
-                  Apply Policy Now
-                </Button>
-              </Column>
-            </Row>
+              <Row stackOnMobile={false} style={{ alignItems: "center", gap: 16 }}>
+                <Column style={{ flex: 3, gap: 4 }}>
+                  <Text style={{ fontFamily: FONTS.mono, fontSize: 11, fontWeight: 600, color: COLORS.indigo }}>
+                    {c.mitigationTitle} · {m.remainingDaysInCycle} DAYS LEFT IN CYCLE
+                  </Text>
+                  <Text style={{ fontFamily: FONTS.body, fontSize: 13, color: COLORS.ink }}>
+                    {s.mitigation.recommendedAction}
+                  </Text>
+                </Column>
+                <Column style={{ flex: 1 }}>
+                  <Button variant="indigo" href={s.url(`/keys/${fk.keyId}/policy`)}>
+                    Apply Policy Now
+                  </Button>
+                </Column>
+              </Row>
+              <MitigationOptionsTable fontSize={11} />
+            </Column>
           </Column>
 
           {/* Right: Offending Key Incident Card */}
@@ -151,14 +164,14 @@ export default function FinOpsUsagePortalPage() {
             }}
           >
             <Column style={{ gap: 6 }}>
-              <Text style={{ fontFamily: FONTS.mono, fontSize: 11, fontWeight: 600, color: "#F87171" }}>
-                ROOT-CAUSE ANOMALY SIGNATURE
+              <Text style={{ fontFamily: FONTS.mono, fontSize: 11, fontWeight: 600, color: tone().onDark }}>
+                {s.offendingKey ? "ROOT-CAUSE ANOMALY SIGNATURE" : "LARGEST BATCH-ELIGIBLE WORKLOAD"}
               </Text>
               <Heading level={2} style={{ fontSize: 22, color: COLORS.white }}>
-                {s.incidentSummary.offendingKeyId}
+                {fk.keyId}
               </Heading>
               <Text style={{ fontFamily: FONTS.mono, fontSize: 11, color: "#94A3B8" }}>
-                {s.incidentSummary.costCenter} · {s.incidentSummary.ownerEmail}
+                {fkCc.code} / {fkCc.department} · {fk.ownerEmail}
               </Text>
             </Column>
 
@@ -172,25 +185,25 @@ export default function FinOpsUsagePortalPage() {
             >
               <Row stackOnMobile={false}>
                 <Column style={{ flex: 1 }}>
-                  <Text style={{ fontFamily: FONTS.mono, fontSize: 10, color: "#94A3B8" }}>ANOMALY Z-SCORE</Text>
-                  <Text style={{ fontFamily: FONTS.heading, fontSize: 24, fontWeight: 900, color: "#F87171" }}>
-                    +{m.peakZScore} sigma
+                  <Text style={{ fontFamily: FONTS.mono, fontSize: 10, color: "#94A3B8" }}>RUN-RATE VS BASELINE</Text>
+                  <Text style={{ fontFamily: FONTS.heading, fontSize: 24, fontWeight: 900, color: tone().onDark }}>
+                    {(fkCc.trailingDailyUsd / fkCc.baselineDailyUsd).toFixed(1)}x
                   </Text>
                 </Column>
                 <Column style={{ flex: 1 }}>
-                  <Text style={{ fontFamily: FONTS.mono, fontSize: 10, color: "#94A3B8" }}>72H SPIKE BURN</Text>
+                  <Text style={{ fontFamily: FONTS.mono, fontSize: 10, color: "#94A3B8" }}>72H KEY BURN</Text>
                   <Text style={{ fontFamily: FONTS.heading, fontSize: 24, fontWeight: 900, color: COLORS.white }}>
-                    {formatUsd(8845, 0)}
+                    {formatUsd(fk.spend72hUsd, 0)}
                   </Text>
                 </Column>
               </Row>
               <Text style={{ fontFamily: FONTS.body, fontSize: 12, color: "#CBD5E1" }}>
-                {s.incidentSummary.offendingWorkload}
+                {fk.workload} · peak {fk.rpmPeak} RPM vs {fk.rpmBaseline} baseline
               </Text>
             </Column>
 
-            <Button href="https://quotapulse.vanguard.example/keys/ak_live_eval_swarm_04/throttle">
-              Throttle Key to 120 RPM
+            <Button variant={primaryButtonVariant()} href={c.primaryCta.href}>
+              {c.primaryCta.label}
             </Button>
           </Column>
         </Row>
@@ -206,11 +219,11 @@ export default function FinOpsUsagePortalPage() {
         >
           <SectionHeader
             num="02"
-            title="30-DAY DAILY BURN BARS & CUMULATIVE CAP EXHAUSTION TRAJECTORY"
+            title={`${s.workspace.totalDaysInCycle}-DAY DAILY BURN BARS & CUMULATIVE SPEND TRAJECTORY`}
             rightTag={`BASELINE MEAN ${formatUsd(m.baselineMeanUsd, 0)}/D (SIGMA ${formatUsd(
               m.baselineStdDevUsd,
               0
-            )}) · PEAK DAY 19: ${formatUsd(m.peakDaySpendUsd, 0)}`}
+            )}) · DAY ${m.peakDay}: ${formatUsd(m.peakDaySpendUsd, 0)}`}
             accentColor={COLORS.indigo}
           />
 
@@ -219,17 +232,19 @@ export default function FinOpsUsagePortalPage() {
           <Row stackOnMobile={false}>
             <Column style={{ flex: 1 }}>
               <Text style={{ fontFamily: FONTS.mono, fontSize: 11, color: COLORS.indigo, fontWeight: 600 }}>
-                ■ INDIGO BARS: Days 1-16 Nominal Daily Burn ($1,760 - $2,160/d)
+                ■ INDIGO BARS: {dayList(nominalDays)} nominal ({range(nominalDays)})
               </Text>
             </Column>
             <Column style={{ flex: 1 }}>
               <Text style={{ fontFamily: FONTS.mono, fontSize: 11, color: COLORS.crimson, fontWeight: 600, textAlign: "center" }}>
-                ■ CRIMSON BARS: Days 17-19 Eval Swarm Surge ($4,120 - $5,130/d)
+                {anomalyDays.length
+                  ? `■ CRIMSON BARS: ${dayList(anomalyDays)} anomaly, z >= 3 (${range(anomalyDays)})`
+                  : "■ NO ANOMALY DAYS (z >= 3) THIS CYCLE"}
               </Text>
             </Column>
             <Column style={{ flex: 1 }}>
               <Text style={{ fontFamily: FONTS.mono, fontSize: 11, color: COLORS.inkSecondary, fontWeight: 600, textAlign: "right" }}>
-                ─ BLACK / AMBER CURVE: Cumulative Spend vs $50,000 Cap Ceiling
+                ─ BLACK / AMBER CURVE: Cumulative Spend vs {formatUsd(s.workspace.monthlyCapUsd, 0)} Cap
               </Text>
             </Column>
           </Row>
@@ -320,8 +335,8 @@ export default function FinOpsUsagePortalPage() {
                   }}
                 >
                   {mod.workloadType === "GPU CLUSTER"
-                    ? "8x H100 SXM5"
-                    : `${mod.inputUnitsM.toFixed(1)}M (${mod.cacheHitPct}% hit)`}
+                    ? mod.modelId.replace(/^.*\((.*)\)$/, "$1")
+                    : `${mod.inputTokensM.toFixed(1)}M (${mod.cacheHitPct}% hit)`}
                 </TableCell>
                 <TableCell
                   style={{
@@ -331,7 +346,9 @@ export default function FinOpsUsagePortalPage() {
                     border: { bottom: { width: 1, style: "solid", color: COLORS.borderSoft } },
                   }}
                 >
-                  {mod.workloadType === "GPU CLUSTER" ? "4,120.0 GPU-h" : `${mod.outputUnitsM.toFixed(1)}M tok`}
+                  {mod.workloadType === "GPU CLUSTER"
+                    ? `${(mod.gpuHours ?? 0).toLocaleString("en-US")} GPU-h`
+                    : `${mod.outputTokensM.toFixed(1)}M tok`}
                 </TableCell>
                 <TableCell
                   style={{
@@ -385,7 +402,7 @@ export default function FinOpsUsagePortalPage() {
             <SectionHeader
               num="04"
               title="DEPARTMENT COST-CENTER CHARGEBACK LEDGER"
-              rightTag="4 ENGINEERING UNITS"
+              rightTag={`${s.costCenters.length} COST CENTERS`}
               accentColor={COLORS.emerald}
             />
 
@@ -479,8 +496,8 @@ export default function FinOpsUsagePortalPage() {
             <SectionHeader
               num="05"
               title="API KEY TELEMETRY & RATE-LIMIT GOVERNANCE"
-              rightTag="4 ACTIVE KEYS"
-              accentColor={COLORS.crimson}
+              rightTag={`${s.apiKeys.length} ACTIVE KEYS`}
+              accentColor={tone().accent}
             />
 
             <Table
@@ -509,7 +526,7 @@ export default function FinOpsUsagePortalPage() {
                   <TableRow
                     key={k.keyId}
                     style={{
-                      backgroundColor: isSpike ? COLORS.crimsonSoft : COLORS.surface,
+                      backgroundColor: isSpike ? tone().soft : COLORS.surface,
                     }}
                   >
                     <TableCell
@@ -548,7 +565,7 @@ export default function FinOpsUsagePortalPage() {
                         fontFamily: FONTS.mono,
                         fontSize: 10,
                         fontWeight: 600,
-                        color: isSpike ? COLORS.crimson : COLORS.emerald,
+                        color: isSpike ? tone().accent : COLORS.emerald,
                         textAlign: "right",
                         border: { top: { width: 1, style: "solid", color: COLORS.borderSoft } },
                       }}
